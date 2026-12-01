@@ -5,10 +5,6 @@
  */
 package com.github.alessandroaccardo.unihub;
 
-/**
- *
- * @author alessandro
- */
 public class UniHubApp {
 
     /**

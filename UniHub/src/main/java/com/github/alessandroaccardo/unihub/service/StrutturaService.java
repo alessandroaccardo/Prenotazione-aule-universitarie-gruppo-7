@@ -5,10 +5,6 @@
  */
 package com.github.alessandroaccardo.unihub.service;
 
-/**
- *
- * @author alessandro
- */
 public class StrutturaService {
     
 }

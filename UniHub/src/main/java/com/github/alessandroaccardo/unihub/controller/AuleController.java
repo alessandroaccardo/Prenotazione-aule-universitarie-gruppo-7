@@ -5,10 +5,6 @@
  */
 package com.github.alessandroaccardo.unihub.controller;
 
-/**
- *
- * @author alessandro
- */
 public class AuleController {
     
 }

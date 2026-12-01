@@ -5,10 +5,6 @@
  */
 package com.github.alessandroaccardo.unihub.persistence;
 
-/**
- *
- * @author alessandro
- */
 public class PrenotazioneFileDao {
     
 }
