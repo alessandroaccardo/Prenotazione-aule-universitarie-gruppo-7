@@ -1,28 +1,61 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file CredenzialiNonValideException.java
+ * @brief Definizione dell'eccezione per errori di presenza di caratteri non ammessi negli input testuali.
+ *
+ * @details Viene sollevata dallo strato di autenticazione/servizio (SessioneService) quando le credenziali
+ * fornite dall'operatore della segreteria didattica (username o password) non corrispondono a quelle
+ * memorizzate in modo sicuro nell'archivio di sistema.
+ * Estende DatiNonValidiException per consentire la gestione polimorfica delle eccezioni di validazione.
+ *
+ * @see com.github.alessandroaccardo.unihub.exception.UniHubException
+ * @see com.github.alessandroaccardo.unihub.service.SessioneService
+ * 
+ * @author Alessandro Accardo
  */
 package com.github.alessandroaccardo.unihub.exception;
 
 /**
- *
- * @author alessandro
+ * @class CaratteriNonValidiException
+ * @brief Eccezione lanciata per tentativi di autenticazione con credenziali errate.
  */
-public class CredenzialiNonValideException {
+public class CredenzialiNonValideException extends DatiNonValidiException {
 
     /**
-     * Creates a new instance of <code>CredenzialiNonValideException</code> without detail message.
-     */
+    * @brief Costruttore di default privo di parametri.
+    *
+    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    */
     public CredenzialiNonValideException() {
+	super("Credenziali errate.");
     }
 
     /**
-     * Constructs an instance of <code>CredenzialiNonValideException</code> with the specified detail message.
-     *
-     * @param msg the detail message.
-     */
+    * @brief Costruttore con messaggio descrittivo dell'anomalia.
+    *
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    */
     public CredenzialiNonValideException(String msg) {
 	super(msg);
+    }
+    
+    /**
+    * @brief Costruttore con causa scatenante.
+    *
+    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    *
+    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    */
+    public CredenzialiNonValideException(Throwable causa) {
+	super("Credenziali errate: impossibile verificare l'autenticazione dell'operatore.", causa);
+    }
+    
+    /**
+    * @brief Costruttore completo con messaggio descrittivo e causa scatenante.
+    *
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    */
+    public CredenzialiNonValideException(String msg, Throwable causa) {
+	super(msg, causa);
     }
 }

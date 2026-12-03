@@ -22,7 +22,7 @@ public class Aula implements Serializable {
     private final Set<Strumentazione> strumentazioni; //final giustamente riferito a set, così possiamo svuotare le checkbox senza sostituire la collezione
     private boolean agibile;
     
-    //Costruttore
+    // Costruttore
     
     public Aula(
             String id,

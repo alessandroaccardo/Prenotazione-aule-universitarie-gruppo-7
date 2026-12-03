@@ -30,7 +30,7 @@ public class UniHubException extends RuntimeException {
     /**
     * @brief Costruttore con messaggio descrittivo dell'anomalia.
     *
-    * @param[in] messaggio Stringa contenente la descrizione dell'errore.
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
     */
     public UniHubException(String msg) {
 	super(msg);
@@ -50,7 +50,7 @@ public class UniHubException extends RuntimeException {
     /**
     * @brief Costruttore completo con messaggio descrittivo e causa scatenante.
     *
-    * @param[in] messaggio Stringa contenente la descrizione dell'errore.
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public UniHubException(String msg, Throwable causa) {

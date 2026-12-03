@@ -1,28 +1,59 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file PersistenceException.java
+ * @brief Definizione dell'eccezione per la gestione degli errori di persistenza.
+ *
+ * @details Viene sollevata dai Data Access Object (DAO) quando si verificano anomalie durante
+ * le operazioni di lettura/scrittura su file locale, serializzazione, corruzione dell'archivio
+ * o file non trovato. Estende UniHubException per l'incapsulamento delle eccezioni I/O native.
+ *
+ * @see com.github.alessandroaccardo.unihub.exception.UniHubException
+ * 
+ * @author Alessandro Accardo
  */
 package com.github.alessandroaccardo.unihub.exception;
 
 /**
- *
- * @author alessandro
+ * @class PersistenceException
+ * @brief Eccezione lanciata a fronte di fallimenti nelle operazioni di I/O o persistenza dati.
  */
-public class PersistenceException {
+public class PersistenceException extends UniHubException {
 
     /**
-     * Creates a new instance of <code>PersistenceException</code> without detail message.
-     */
+    * @brief Costruttore di default privo di parametri.
+    *
+    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    */
     public PersistenceException() {
+	super("Si è verificato un errore durante l'accesso al sistema di persistenza dei dati.");
     }
 
     /**
-     * Constructs an instance of <code>PersistenceException</code> with the specified detail message.
-     *
-     * @param msg the detail message.
-     */
+    * @brief Costruttore con messaggio descrittivo dell'anomalia.
+    *
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    */
     public PersistenceException(String msg) {
 	super(msg);
+    }
+    
+    /**
+    * @brief Costruttore con causa scatenante.
+    *
+    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    *
+    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    */
+    public PersistenceException(Throwable causa) {
+	super("Errore di persistenza dei dati: " + (causa != null ? causa.getMessage() : ""), causa);
+    }
+    
+    /**
+    * @brief Costruttore completo con messaggio descrittivo e causa scatenante.
+    *
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    */
+    public PersistenceException(String msg, Throwable causa) {
+	super(msg, causa);
     }
 }

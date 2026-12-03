@@ -1,28 +1,63 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file DatiNonValidiException.java
+ * @brief Definizione dell'eccezione base per gli errori di validazione degli input e delle invarianti.
+ *
+ * @details Viene sollevata quando i dati inseriti dall'operatore o forniti a un metodo del dominio
+ * non rispettano i vincoli sintattici, le precondizioni o i formati richiesti (es. campi obbligatori
+ * vuoti, stringhe non valide). Funge da superclasse per le eccezioni di validazione più specifiche
+ * (CaratteriNonValidiException, FormatoEmailNonValidoException, CapienzaNonValidaException).
+ * 
+ * @see com.github.alessandroaccardo.unihub.exception.UniHubException
+ * @see com.github.alessandroaccardo.unihub.exception.CaratteriNonValidiException
+ * @see com.github.alessandroaccardo.unihub.exception.FormatoEmailNonValidoException
+ * @see com.github.alessandroaccardo.unihub.exception.CapienzaNonValidaException
+ * 
+ * @author Alessandro Accardo
  */
 package com.github.alessandroaccardo.unihub.exception;
 
 /**
- *
- * @author alessandro
+ * @class DatiNonValidiException
+ * @brief Eccezione lanciata a fronte di input sintatticamente errati o incompleti.
  */
-public class DatiNonValidiException {
+public class DatiNonValidiException extends UniHubException {
 
     /**
-     * Creates a new instance of <code>DatiNonValidiException</code> without detail message.
-     */
+    * @brief Costruttore di default privo di parametri.
+    *
+    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    */
     public DatiNonValidiException() {
+	super("I dati forniti non sono validi o non rispettano i vincoli del sistema.");
     }
 
     /**
-     * Constructs an instance of <code>DatiNonValidiException</code> with the specified detail message.
-     *
-     * @param msg the detail message.
-     */
+    * @brief Costruttore con messaggio descrittivo dell'anomalia.
+    *
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    */
     public DatiNonValidiException(String msg) {
 	super(msg);
+    }
+    
+    /**
+    * @brief Costruttore con causa scatenante.
+    *
+    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    *
+    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    */
+    public DatiNonValidiException(Throwable causa) {
+	super("I dati inseriti contengono errori sintattici o di formato.", causa);
+    }
+    
+    /**
+    * @brief Costruttore completo con messaggio descrittivo e causa scatenante.
+    *
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    */
+    public DatiNonValidiException(String msg, Throwable causa) {
+	super(msg, causa);
     }
 }
