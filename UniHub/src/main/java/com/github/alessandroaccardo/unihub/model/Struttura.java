@@ -4,7 +4,7 @@
  * 
  * Rappresenta l'astrazione di livello più alto per le strutture dell'ateneo (Campus, Edificio, Piano).
  * Fattorizza l'attributo comune della denominazione (nome), ne garantisce l'immutabilità e l'incapsulamento
- * stretto, e definisce i contratti per la validazione delle precondizioni e l'uguaglianza concettuale.
+ * e definisce i contratti per la validazione delle precondizioni e l'uguaglianza concettuale.
  * 
  * @see com.github.alessandroaccardo.unihub.model.StrutturaContenitore
  * 
@@ -16,9 +16,8 @@ package com.github.alessandroaccardo.unihub.model;
  * @class Struttura
  * @brief Superclasse astratta ed entità base per la gerarchia delle strutture dell'ateneo.
  *
- * @details Garantisce l'invariante di classe per cui ogni struttura possiede una denominazione valida,
+ * @details Garantisce che ogni struttura possieda una denominazione valida,
  * non nulla e non vuota, mantenendola immutabile durante l'intero ciclo di vita dell'oggetto.
- * Implementa Serializable per consentire la persistenza dello stato su file locale.
  */
 public abstract class Struttura {
     private final String nome;
@@ -26,10 +25,10 @@ public abstract class Struttura {
     /**
     * @brief Costruttore che inizializza una nuova struttura con la denominazione specificata.
     *
-    * @details Esegue la validazione difensiva sulla precondizione del nome: verifica che la
-    * stringa non sia null o vuota e rimuove gli eventuali spazi bianchi ai margini tramite trim().
+    * @details Esegue la validazione sulla precondizione del nome: verifica che la stringa
+    * non sia null o vuota e rimuove gli eventuali spazi bianchi ai margini tramite trim().
     *
-    * @param[in] nome La denominazione ufficiale della struttura (non null, non vuota).
+    * @param[in] nome La denominazione della struttura (non null, non vuota).
     *
     * @throws IllegalArgumentException Se la stringa fornita è null o composta unicamente da spazi vuoti.
     */
@@ -81,8 +80,8 @@ public abstract class Struttura {
     /**
     * @brief Restituisce la rappresentazione testuale della struttura.
     *
-    * @details Invocato nativamente dai componenti grafici JavaFX (es. ComboBox, TreeView)
-    * per visualizzare il nome della struttura nelle maschere dell'interfaccia.
+    * @details Invocato dai componenti grafici per visualizzare
+    * il nome della struttura nelle maschere dell'interfaccia.
     *
     * @return La denominazione della struttura.
     */

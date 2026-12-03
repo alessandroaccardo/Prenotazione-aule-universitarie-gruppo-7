@@ -26,7 +26,8 @@ public enum TipoAttivita {
     ESAME("Esame"),
     SEMINARIO("Seminario"),
     CONVEGNO("Convegno"),
-    LAUREA("Laurea");
+    LAUREA("Laurea"),
+    ALTRO("Altro");
 
     private final String descrizione;
 
@@ -50,7 +51,6 @@ public enum TipoAttivita {
 
     /**
      * @brief Restituisce la rappresentazione testuale dell'attività per l'interfaccia grafica.
-     * 
      * 
      * @return La descrizione formattata dell'attività.
      */
