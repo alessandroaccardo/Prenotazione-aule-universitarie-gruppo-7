@@ -5,6 +5,7 @@
  * @details Viene sollevata dallo strato dei servizi applicativi (Service Layer) quando si tenta
  * di inserire o registrare un'entità di dominio (Docente, Aula, Campus, Edificio, Piano)
  * il cui identificatore univoco (e-mail, codice aula, nome) risulta già registrato in archivio.
+ * Estende UniHubException.
  * 
  * @see com.github.alessandroaccardo.unihub.exception.UniHubException
  * 
@@ -17,6 +18,7 @@ package com.github.alessandroaccardo.unihub.exception;
  * @brief Eccezione lanciata per violazione dei vincoli di unicità delle entità di dominio.
  */
 public class EntitaGiaEsistenteException extends UniHubException {
+    private static final String MESSAGGIO_DEFAULT = "Entità già esistente: l'entità risulta già presente all'interno dell'archivio di sistema.";
 
     /**
     * @brief Costruttore di default privo di parametri.
@@ -24,7 +26,7 @@ public class EntitaGiaEsistenteException extends UniHubException {
     * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public EntitaGiaEsistenteException() {
-	super("L'entità risulta già presente all'interno dell'archivio di sistema.");
+	super(MESSAGGIO_DEFAULT);
     }
 
     /**
@@ -44,7 +46,7 @@ public class EntitaGiaEsistenteException extends UniHubException {
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public EntitaGiaEsistenteException(Throwable causa) {
-	super("Impossibile registrare l'entità: rilevato un conflitto di unicità.", causa);
+	super(MESSAGGIO_DEFAULT, causa);
     }
     
     /**

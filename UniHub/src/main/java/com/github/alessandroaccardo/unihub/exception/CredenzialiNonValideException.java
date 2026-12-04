@@ -19,6 +19,7 @@ package com.github.alessandroaccardo.unihub.exception;
  * @brief Eccezione lanciata per tentativi di autenticazione con credenziali errate.
  */
 public class CredenzialiNonValideException extends DatiNonValidiException {
+    private static final String MESSAGGIO_DEFAULT = "Credenziali errate: impossibile verificare l'autenticazione dell'operatore.";
 
     /**
     * @brief Costruttore di default privo di parametri.
@@ -26,7 +27,7 @@ public class CredenzialiNonValideException extends DatiNonValidiException {
     * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public CredenzialiNonValideException() {
-	super("Credenziali errate.");
+	super(MESSAGGIO_DEFAULT);
     }
 
     /**
@@ -46,7 +47,7 @@ public class CredenzialiNonValideException extends DatiNonValidiException {
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public CredenzialiNonValideException(Throwable causa) {
-	super("Credenziali errate: impossibile verificare l'autenticazione dell'operatore.", causa);
+	super(MESSAGGIO_DEFAULT, causa);
     }
     
     /**

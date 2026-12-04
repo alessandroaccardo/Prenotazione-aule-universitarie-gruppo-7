@@ -4,7 +4,8 @@
  *
  * @details Viene sollevata dai Data Access Object (DAO) quando si verificano anomalie durante
  * le operazioni di lettura/scrittura su file locale, serializzazione, corruzione dell'archivio
- * o file non trovato. Estende UniHubException per l'incapsulamento delle eccezioni I/O native.
+ * o file non trovato.
+ * Estende UniHubException.
  *
  * @see com.github.alessandroaccardo.unihub.exception.UniHubException
  * 
@@ -17,14 +18,15 @@ package com.github.alessandroaccardo.unihub.exception;
  * @brief Eccezione lanciata a fronte di fallimenti nelle operazioni di I/O o persistenza dati.
  */
 public class PersistenceException extends UniHubException {
-
+    private static final String MESSAGGIO_DEFAULT = "Errore di persistenza: si è verificato un errore durante l'accesso al sistema di persistenza dei dati.";
+    
     /**
     * @brief Costruttore di default privo di parametri.
     *
     * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public PersistenceException() {
-	super("Si è verificato un errore durante l'accesso al sistema di persistenza dei dati.");
+	super(MESSAGGIO_DEFAULT);
     }
 
     /**
@@ -44,7 +46,7 @@ public class PersistenceException extends UniHubException {
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public PersistenceException(Throwable causa) {
-	super("Errore di persistenza dei dati: " + (causa != null ? causa.getMessage() : ""), causa);
+	super(MESSAGGIO_DEFAULT, causa);
     }
     
     /**

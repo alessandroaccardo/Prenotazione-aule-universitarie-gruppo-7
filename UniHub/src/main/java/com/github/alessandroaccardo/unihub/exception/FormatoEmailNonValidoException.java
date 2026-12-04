@@ -4,7 +4,7 @@
  *
  * @details Viene sollevata quando una stringa fornita come indirizzo e-mail istituzionale (es. per l'entità Docente)
  * non rispetta l'espressione regolare di validazione sintattica standard.
- * Estende DatiNonValidiException per consentire la gestione polimorfica delle eccezioni di validazione.
+ * Estende UniHubException.
  *
  * @see com.github.alessandroaccardo.unihub.exception.DatiNonValidiException
  * @see com.github.alessandroaccardo.unihub.model.Docente
@@ -18,6 +18,7 @@ package com.github.alessandroaccardo.unihub.exception;
  * @brief Eccezione lanciata a fronte dell'inserimento di caratteri alfabetici non ammessi.
  */
 public class FormatoEmailNonValidoException extends DatiNonValidiException {
+    private static final String MESSAGGIO_DEFAULT = "Formato e-mail non valido: l'indirizzo inserito non rispetta la sintassi richiesta.";
 
     /**
     * @brief Costruttore di default privo di parametri.
@@ -25,7 +26,7 @@ public class FormatoEmailNonValidoException extends DatiNonValidiException {
     * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public FormatoEmailNonValidoException() {
-	super("Formato e-mail non valido: l'indirizzo inserito non rispetta la sintassi richiesta.");
+	super(MESSAGGIO_DEFAULT);
     }
 
     /**
@@ -45,7 +46,7 @@ public class FormatoEmailNonValidoException extends DatiNonValidiException {
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public FormatoEmailNonValidoException(Throwable causa) {
-	super("L'indirizzo e-mail fornito non è sintatticamente valido.", causa);
+	super(MESSAGGIO_DEFAULT, causa);
     }
     
     /**

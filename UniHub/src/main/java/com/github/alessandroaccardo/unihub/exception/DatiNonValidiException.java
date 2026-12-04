@@ -4,7 +4,8 @@
  *
  * @details Viene sollevata quando i dati inseriti dall'operatore o forniti a un metodo del dominio
  * non rispettano i vincoli sintattici, le precondizioni o i formati richiesti (es. campi obbligatori
- * vuoti, stringhe non valide). Funge da superclasse per le eccezioni di validazione più specifiche
+ * vuoti, stringhe non valide).
+ * Funge da superclasse per le eccezioni di validazione più specifiche
  * (CaratteriNonValidiException, FormatoEmailNonValidoException, CapienzaNonValidaException).
  * 
  * @see com.github.alessandroaccardo.unihub.exception.UniHubException
@@ -21,6 +22,7 @@ package com.github.alessandroaccardo.unihub.exception;
  * @brief Eccezione lanciata a fronte di input sintatticamente errati o incompleti.
  */
 public class DatiNonValidiException extends UniHubException {
+    private static final String MESSAGGIO_DEFAULT = "Dati non validi: i dati forniti non sono validi o non rispettano i vincoli del sistema.";
 
     /**
     * @brief Costruttore di default privo di parametri.
@@ -28,7 +30,7 @@ public class DatiNonValidiException extends UniHubException {
     * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public DatiNonValidiException() {
-	super("I dati forniti non sono validi o non rispettano i vincoli del sistema.");
+	super(MESSAGGIO_DEFAULT);
     }
 
     /**
@@ -48,7 +50,7 @@ public class DatiNonValidiException extends UniHubException {
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public DatiNonValidiException(Throwable causa) {
-	super("I dati inseriti contengono errori sintattici o di formato.", causa);
+	super(MESSAGGIO_DEFAULT, causa);
     }
     
     /**

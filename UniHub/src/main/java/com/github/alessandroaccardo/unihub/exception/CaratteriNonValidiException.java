@@ -18,6 +18,7 @@ package com.github.alessandroaccardo.unihub.exception;
  * @brief Eccezione lanciata a fronte dell'inserimento di caratteri alfabetici non ammessi.
  */
 public class CaratteriNonValidiException extends DatiNonValidiException {
+    private static final String MESSAGGIO_DEFAULT = "Caratteri non validi: il testo contiene numeri o simboli non ammessi.";
 
     /**
     * @brief Costruttore di default privo di parametri.
@@ -25,7 +26,7 @@ public class CaratteriNonValidiException extends DatiNonValidiException {
     * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public CaratteriNonValidiException() {
-	super("Caratteri non validi: il testo contiene numeri o simboli non ammessi.");
+	super(MESSAGGIO_DEFAULT);
     }
 
     /**
@@ -45,7 +46,7 @@ public class CaratteriNonValidiException extends DatiNonValidiException {
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public CaratteriNonValidiException(Throwable causa) {
-	super("Inseriti caratteri non validi all'interno del campo testuale.", causa);
+	super(MESSAGGIO_DEFAULT, causa);
     }
     
     /**

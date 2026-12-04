@@ -5,6 +5,7 @@
  * @details Viene sollevata dallo strato dei servizi applicativi (Service Layer) quando un'operazione
  * di consultazione, aggiornamento o cancellazione fa riferimento a una chiave primaria o a un identificatore
  * (e-mail docente, codice aula, ID prenotazione) non corrispondente ad alcuna entità registrata.
+ * Estende UniHubException.
  * 
  * @see com.github.alessandroaccardo.unihub.exception.UniHubException
  * 
@@ -17,14 +18,15 @@ package com.github.alessandroaccardo.unihub.exception;
  * @brief Eccezione lanciata a fronte di fallimenti nelle operazioni di I/O o persistenza dati.
  */
 public class EntitaNonTrovataException extends UniHubException  {
-
+    private static final String MESSAGGIO_DEFAULT = "Entità non trovata: l'entità richiesta non è stata trovata all'interno dell'archivio di sistema.";
+    
     /**
     * @brief Costruttore di default privo di parametri.
     *
     * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public EntitaNonTrovataException() {
-	super("L'entità richiesta non è stata trovata all'interno dell'archivio di sistema.");
+	super(MESSAGGIO_DEFAULT);
     }
 
     /**
@@ -44,7 +46,7 @@ public class EntitaNonTrovataException extends UniHubException  {
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public EntitaNonTrovataException(Throwable causa) {
-	super("Impossibile recuperare l'entità richiesta.", causa);
+	super(MESSAGGIO_DEFAULT, causa);
     }
     
     /**

@@ -1,0 +1,62 @@
+/**
+ * @file AulaInagibileException.java
+ * @brief Definizione dell'eccezione lanciata in caso di tentata prenotazione di un'aula contrassegnata come inagibile.
+ *
+ * @details Viene sollevata dallo strato dei servizi applicativi (PrenotazioneService) quando si tenta di registrare
+ * o confermare una prenotazione per un'aula il cui stato di agibilità risulta disattivato.
+ * Estende UniHubException.
+ *
+ * @see com.github.alessandroaccardo.unihub.exception.UniHubException
+ * @see com.github.alessandroaccardo.unihub.model.Aula
+ * @see com.github.alessandroaccardo.unihub.service.PrenotazioneService
+ * 
+ * @author Alessandro Accardo
+ */
+package com.github.alessandroaccardo.unihub.exception;
+
+/**
+ * @class AulaInagibileException
+ * @brief Eccezione lanciata a fronte di tentativi di prenotazione di aule inagibili.
+ */
+public class AulaInagibileException extends UniHubException {
+private static final String MESSAGGIO_DEFAULT = "Prenotazione scaduta: orario/giorno superato.";
+    
+    /**
+    * @brief Costruttore di default privo di parametri.
+    *
+    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    */
+    public AulaInagibileException() {
+	super(MESSAGGIO_DEFAULT);
+    }
+
+    /**
+    * @brief Costruttore con messaggio descrittivo dell'anomalia.
+    *
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    */
+    public AulaInagibileException(String msg) {
+	super(msg);
+    }
+    
+    /**
+    * @brief Costruttore con causa scatenante.
+    *
+    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    *
+    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    */
+    public AulaInagibileException(Throwable causa) {
+	super(MESSAGGIO_DEFAULT, causa);
+    }
+    
+    /**
+    * @brief Costruttore completo con messaggio descrittivo e causa scatenante.
+    *
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    */
+    public AulaInagibileException(String msg, Throwable causa) {
+	super(msg, causa);
+    }
+}

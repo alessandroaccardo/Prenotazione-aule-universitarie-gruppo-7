@@ -1,28 +1,62 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file OperatoreNonAutenticatoException.java
+ * @brief Definizione dell'eccezione per la gestione degli errori di persistenza.
+ *
+ * @details Viene sollevata dallo strato dei servizi applicativi (Service Layer) quando un metodo di business
+ * viene invocato senza che sia stata previamente stabilita una sessione di autenticazione valida
+ * per l'operatore della segreteria didattica.
+ * Estende UniHubException.
+ * 
+ * @see com.github.alessandroaccardo.unihub.exception.UniHubException
+ * @see com.github.alessandroaccardo.unihub.service.SessioneService
+ * 
+ * @author Alessandro Accardo
  */
 package com.github.alessandroaccardo.unihub.exception;
 
 /**
- *
- * @author alessandro
+ * @class OperatoreNonAutenticatoException
+ * @brief Eccezione lanciata a fronte di tentativi di esecuzione di operazioni senza sessione attiva.
  */
-public class OperatoreNonAutenticatoException {
+public class OperatoreNonAutenticatoException extends UniHubException {
+    private static final String MESSAGGIO_DEFAULT = "Accesso negato: operatore della segreteria didattica non autenticato o sessione scaduta.";
 
     /**
-     * Creates a new instance of <code>OperatoreNonAutenticatoException</code> without detail message.
-     */
+    * @brief Costruttore di default privo di parametri.
+    *
+    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    */
     public OperatoreNonAutenticatoException() {
+	super(MESSAGGIO_DEFAULT);
     }
 
     /**
-     * Constructs an instance of <code>OperatoreNonAutenticatoException</code> with the specified detail message.
-     *
-     * @param msg the detail message.
-     */
+    * @brief Costruttore con messaggio descrittivo dell'anomalia.
+    *
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    */
     public OperatoreNonAutenticatoException(String msg) {
 	super(msg);
+    }
+    
+    /**
+    * @brief Costruttore con causa scatenante.
+    *
+    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    *
+    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    */
+    public OperatoreNonAutenticatoException(Throwable causa) {
+	super(MESSAGGIO_DEFAULT, causa);
+    }
+    
+    /**
+    * @brief Costruttore completo con messaggio descrittivo e causa scatenante.
+    *
+    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    */
+    public OperatoreNonAutenticatoException(String msg, Throwable causa) {
+	super(msg, causa);
     }
 }

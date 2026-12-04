@@ -14,18 +14,19 @@
 package com.github.alessandroaccardo.unihub.exception;
 
 /**
- * @class CaratteriNonValidiException
+ * @class CapienzaNonValidaException
  * @brief Eccezione lanciata in caso di capienza aula minore o uguale a 0 o formato numerico errato.
  */
 public class CapienzaNonValidaException extends DatiNonValidiException {
-
+    private static final String MESSAGGIO_DEFAULT = "Capienza non valida: la capienza dell'aula deve essere un numero intero strettamente positivo (> 0).";
+    
     /**
     * @brief Costruttore di default privo di parametri.
     *
     * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public CapienzaNonValidaException() {
-	super("Capienza non valida: la capienza dell'aula deve essere un numero intero strettamente positivo (> 0).");
+	super(MESSAGGIO_DEFAULT);
     }
 
     /**
@@ -45,7 +46,7 @@ public class CapienzaNonValidaException extends DatiNonValidiException {
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public CapienzaNonValidaException(Throwable causa) {
-	super("Capienza non valida: inserire un numero intero valido strettamente maggiore di zero.", causa);
+	super(MESSAGGIO_DEFAULT, causa);
     }
     
     /**
