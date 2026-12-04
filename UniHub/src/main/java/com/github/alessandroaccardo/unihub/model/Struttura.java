@@ -1,8 +1,9 @@
 /**
  * @file Struttura.java
+ * 
  * @brief Definizione della superclasse astratta base per gli elementi della gerarchia delle strutture dell'ateneo.
  * 
- * Rappresenta l'astrazione di livello più alto per le strutture dell'ateneo (Campus, Edificio, Piano).
+ * @details Rappresenta l'astrazione di livello più alto per le strutture dell'ateneo (Campus, Edificio, Piano).
  * Fattorizza l'attributo comune della denominazione (nome), ne garantisce l'immutabilità e l'incapsulamento
  * e definisce i contratti per la validazione delle precondizioni e l'uguaglianza concettuale.
  * 

@@ -1,5 +1,6 @@
 /**
  * @file Campus.java
+ * 
  * @brief Definizione della classe concreta Campus per la gestione del livello primario dell'ateneo.
  *
  * @details Rappresenta la radice della gerarchia delle strutture dell'ateneo (Campus -> Edificio -> Piano -> Aula).

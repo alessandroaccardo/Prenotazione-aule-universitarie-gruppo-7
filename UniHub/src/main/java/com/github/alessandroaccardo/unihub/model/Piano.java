@@ -1,5 +1,6 @@
 /**
  * @file Piano.java
+ * 
  * @brief Definizione della classe entità Piano per la gerarchia delle strutture dell'ateneo.
  * 
  * @see com.github.alessandroaccardo.unihub.model.Struttura

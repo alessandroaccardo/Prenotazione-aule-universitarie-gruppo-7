@@ -1,8 +1,9 @@
  /**
  * @file Strumentazione.java
+ * 
  * @brief Definizione dell'enumerazione per le dotazioni strumentali disponibili nelle aule.
  * 
- * Rappresenta l'insieme finito delle apparecchiature tecniche e multimediali associabili
+ * @details Rappresenta l'insieme finito delle apparecchiature tecniche e multimediali associabili
  * a un'aula universitaria (Proiettore, Impianto audio, Prese elettriche), fornendo una
  * rappresentazione testuale formattata per i componenti dell'interfaccia grafica JavaFX.
  * 
@@ -13,12 +14,13 @@
 package com.github.alessandroaccardo.unihub.model;
 
 /**
- * @enum Strumentazione
+ * @enum Strumentazione.java
+ * 
  * @brief Enumerazione delle dotazioni strumentali delle aule didattiche.
  * 
  * @details Ogni costante incapsula la propria descrizione testuale leggibile, restituita
  * nativamente dal metodo toString() per popolare checkbox, menu a tendina e schede
- * di dettaglio nell'interfaccia grafica (requisiti FI3.3, FI3.5, FI4.6).
+ * di dettaglio nell'interfaccia grafica.
  * Le enumerazioni in Java implementano nativamente java.io.Serializable.
  */
 public enum Strumentazione {

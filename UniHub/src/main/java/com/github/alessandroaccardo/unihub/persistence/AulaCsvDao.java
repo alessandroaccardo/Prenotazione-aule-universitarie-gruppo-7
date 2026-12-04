@@ -5,6 +5,6 @@
  */
 package com.github.alessandroaccardo.unihub.persistence;
 
-public class DocenteFileDao {
+public class AulaCsvDao {
     
 }

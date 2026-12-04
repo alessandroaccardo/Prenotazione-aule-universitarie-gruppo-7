@@ -1,8 +1,9 @@
 /**
  * @file Docente.java
+ * 
  * @brief Definizione della classe entità Docente per l'anagrafica dei docenti universitari.
  * 
- * Modella un singolo docente dell'ateneo, gestendone l'indirizzo e-mail istituzionale univoco
+ * @details Modella un singolo docente dell'ateneo, gestendone l'indirizzo e-mail istituzionale univoco
  * e immutabile, i dati anagrafici obbligatori (nome, cognome) con validazione sintattica,
  * le informazioni professionali facoltative (dipartimento, descrizione, percorso foto profilo)
  * e l'ordinamento alfabetico naturale.
