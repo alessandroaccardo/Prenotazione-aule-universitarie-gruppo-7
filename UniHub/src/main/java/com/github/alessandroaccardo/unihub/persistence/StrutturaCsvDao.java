@@ -56,7 +56,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     * @throws EntitaGiaEsistenteException Se esiste già un Campus registrato con lo stesso nome.
     */
     @Override
-    public void salva(Campus campus) throws PersistenceException, EntitaGiaEsistenteException {
+    public void save(Campus campus) throws PersistenceException, EntitaGiaEsistenteException {
 	// DA IMPLEMENTARE
     }
 
@@ -69,7 +69,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     * @throws EntitaNonTrovataException Se il Campus non risulta presente nell'archivio.
     */
     @Override
-    public void aggiorna(Campus campus) throws PersistenceException, EntitaNonTrovataException {
+    public void update(Campus campus) throws PersistenceException, EntitaNonTrovataException {
 	// DA IMPLEMENTARE
     }
 
@@ -82,7 +82,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     * @throws EntitaNonTrovataException Se il Campus richiesto non esiste in archivio.
     */
     @Override
-    public void elimina(String id) throws PersistenceException, EntitaNonTrovataException {
+    public void delete(String id) throws PersistenceException, EntitaNonTrovataException {
 	// DA IMPLEMENTARE
     }
 
@@ -96,7 +96,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     * @throws PersistenceException In caso di errore I/O durante la lettura del file.
     */
     @Override
-    public Optional<Campus> trovaPerId(String id) throws PersistenceException {
+    public Optional<Campus> findById(String id) throws PersistenceException {
 	// DA IMPLEMENTARE
     }
 
@@ -108,7 +108,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     * @throws PersistenceException In caso di errore durante la deserializzazione del file.
     */
     @Override
-    public List<Campus> trovaTutti() throws PersistenceException {
+    public List<Campus> findAll() throws PersistenceException {
 	// DA IMPLEMENTARE
     }
     
@@ -117,21 +117,21 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     /**
     * @brief Verifica l'esistenza del file su disco; se assente, lo crea e vi scrive una lista vuota.
     */
-    private void creaCsv() {
+    private void createCsv() {
 	// DA IMPLEMENTARE
     }
     
     /**
     * @brief Legge e deserializza dal file la collezione completa dei Campus.
     */
-    private List<Campus> caricaListaDaCsv() throws PersistenceException {
+    private List<Campus> loadListFromCsv() throws PersistenceException {
 	// DA IMPLEMENTARE
     }
     
     /**
     * @brief Serializza e sovrascrive la lista aggiornata di Campus sul file locale.
     */
-    private void salvaListaSuCsv(List<Campus> lista) throws PersistenceException {
+    private void saveListToCsv(List<Campus> lista) throws PersistenceException {
 	// DA IMPLEMENTARE
     }
     

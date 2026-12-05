@@ -28,7 +28,6 @@ import java.util.Set;
  * e collocazione strutturale, i filtri multi-criterio e la persistenza su archivio locale.
  */
 public class AulaService {
-
     private final Dao<Aula, String> aulaDao;
 
     /**
@@ -72,7 +71,7 @@ public class AulaService {
      * @throws DatiNonValidiException Se i campi aggiornati non sono validi.
      * @throws EntitaNonTrovataException Se l'aula da modificare non esiste in archivio.
      */
-    public Aula editAula(Aula aulaModificata) throws OperatoreNonAutenticatoException, DatiNonValidiException, EntitaNonTrovataException {
+    public Aula updateAula(Aula aulaModificata) throws OperatoreNonAutenticatoException, DatiNonValidiException, EntitaNonTrovataException {
         // DA IMPLEMENTARE
     }
 
@@ -114,10 +113,10 @@ public class AulaService {
     /**
      * @brief Ricerca le aule filtrando per codice ID o denominazione.
      *
-     * @param[in] chiave Chiave di ricerca testuale (codice ID o nome aula).
+     * @param[in] id Chiave di ricerca testuale (codice ID o nome aula).
      * @return Lista delle aule corrispondenti ai criteri di ricerca.
      */
-    public List<Aula> findAula(String chiave) {
+    public List<Aula> findAula(String id) {
         // DA IMPLEMENTARE
     }
 
@@ -129,10 +128,10 @@ public class AulaService {
      * @param[in] nomePiano Nome del Piano (opzionale, null per ignorare il filtro).
      * @param[in] capienzaMinima Capienza minima richiesta (0 o negativo per ignorare il filtro).
      * @param[in] strumentazioniRichieste Insieme delle strumentazioni richieste (opzionale, null o vuoto per ignorare).
-     * @param[in] soloAgibili Se true restituisce solo le aule agibili; se false include anche le non agibili.
+     * @param[in] agibile Se true restituisce solo le aule agibili; se false include anche le non agibili.
      * @return Lista delle aule che soddisfano tutti i filtri impostati.
      */
-    public List<Aula> filterAule(String nomeCampus, String nomeEdificio, String nomePiano, int capienzaMinima, Set<Strumentazione> strumentazioniRichieste, boolean soloAgibili) {
+    public List<Aula> filterAule(String nomeCampus, String nomeEdificio, String nomePiano, int capienzaMinima, Set<Strumentazione> strumentazioniRichieste, boolean agibile) {
         // DA IMPLEMENTARE
     }
 }

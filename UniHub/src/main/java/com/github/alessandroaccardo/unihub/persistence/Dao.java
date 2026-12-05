@@ -38,7 +38,7 @@ public interface Dao<T, K> {
     * @throws PersistenceException Se si verifica un errore durante l'operazione di I/O su file.
     * @throws EntitaGiaEsistenteException Se esiste già un'entità nell'archivio con la medesima chiave primaria.
     */
-    void salva(T entita) throws PersistenceException, EntitaGiaEsistenteException;
+    void save(T entita) throws PersistenceException, EntitaGiaEsistenteException;
     
     /**
     * @brief Aggiorna lo stato di un'entità già esistente nell'archivio di persistenza.
@@ -48,7 +48,7 @@ public interface Dao<T, K> {
     * @throws PersistenceException Se si verifica un errore durante l'operazione di I/O su file.
     * @throws EntitaNonTrovataException Se l'entità da aggiornare non viene trovata nell'archivio.
     */
-    void aggiorna(T entita) throws PersistenceException, EntitaNonTrovataException;
+    void update(T entita) throws PersistenceException, EntitaNonTrovataException;
     
     /**
     * @brief Rimuove un'entità dall'archivio di persistenza tramite il suo identificativo univoco.
@@ -58,7 +58,7 @@ public interface Dao<T, K> {
     * @throws PersistenceException Se si verifica un errore durante l'operazione di I/O su file.
     * @throws EntitaNonTrovataException Se la chiave fornita non corrisponde ad alcuna entità in archivio.
     */
-    void elimina(K id) throws PersistenceException, EntitaNonTrovataException;
+    void delete(K id) throws PersistenceException, EntitaNonTrovataException;
     
     /**
     * @brief Ricerca un'entità specifica nell'archivio tramite la sua chiave primaria.
@@ -69,7 +69,7 @@ public interface Dao<T, K> {
     * 
     * @throws PersistenceException Se si verifica un errore durante la lettura dall'archivio.
     */
-    Optional<T> trovaPerId(K id) throws PersistenceException;
+    Optional<T> findById(K id) throws PersistenceException;
     
     /**
     * @brief Restituisce la lista completa di tutte le entità memorizzate nell'archivio.
@@ -78,5 +78,5 @@ public interface Dao<T, K> {
     * 
     * @throws PersistenceException Se si verifica un errore durante la lettura del file di archivio.
     */
-    List<T> trovaTutti() throws PersistenceException;
+    List<T> findAll() throws PersistenceException;
 }

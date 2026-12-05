@@ -4,6 +4,8 @@
  *
  * @details Include le operazioni di validazione, inserimento, modifica, ricerca, ordinamento
  * ed eliminazione dei docenti, il controllo di disponibilità e la persistenza tramite DocenteCsvDao.
+ * 
+ * @author Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.service;
 
@@ -21,7 +23,6 @@ import java.util.List;
  * e il coordinamento con il modulo prenotazioni e con l'archivio locale CSV.
  */
 public class DocenteService {
-
     private final DocenteCsvDao docenteDao;
 
     /**

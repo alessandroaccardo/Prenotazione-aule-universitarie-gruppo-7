@@ -1,4 +1,4 @@
-/**
++/**
  * @file StrutturaService.java
  * @brief Servizio applicativo per la gestione dell'anagrafica gerarchica delle strutture (Campus, Edifici e Piani).
  *

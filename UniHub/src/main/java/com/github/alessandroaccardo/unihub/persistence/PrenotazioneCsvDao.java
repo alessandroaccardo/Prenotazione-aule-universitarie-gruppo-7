@@ -18,7 +18,6 @@ import com.github.alessandroaccardo.unihub.exception.EntitaGiaEsistenteException
 import com.github.alessandroaccardo.unihub.exception.EntitaNonTrovataException;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
 import com.github.alessandroaccardo.unihub.model.Prenotazione;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 /**
@@ -27,12 +26,7 @@ import java.util.List;
  * @brief Componente di persistenza su file CSV per l'agenda delle prenotazioni dipartimentali.
  */
 public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
-
     private static final String DEFAULT_PATH = "prenotazioni.csv";
- 
-    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ISO_LOCAL_DATE;
-    private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ISO_LOCAL_TIME;
-
     private final String filePath;
 
     /**
@@ -60,7 +54,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws EntitaGiaEsistenteException Se l'ID univoco della prenotazione risulta già presente.
      */
     @Override
-    public void salva(Prenotazione prenotazione) throws PersistenceException, EntitaGiaEsistenteException {
+    public void save(Prenotazione prenotazione) throws PersistenceException, EntitaGiaEsistenteException {
        //DA IMPLEMENTARE
     }
 
@@ -73,7 +67,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws EntitaNonTrovataException Se l'ID della prenotazione non viene trovato nell'archivio.
      */
     @Override
-    public void aggiorna(Prenotazione prenotazione) throws PersistenceException, EntitaNonTrovataException {
+    public void update(Prenotazione prenotazione) throws PersistenceException, EntitaNonTrovataException {
        //DA IMPLEMENTARE
     }
 
@@ -86,7 +80,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws EntitaNonTrovataException Se l'ID non corrisponde ad alcuna prenotazione in archivio.
      */
     @Override
-    public void elimina(String id) throws PersistenceException, EntitaNonTrovataException {
+    public void delete(String id) throws PersistenceException, EntitaNonTrovataException {
         //DA IMPLEMENTARE
     }
 
@@ -100,7 +94,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws PersistenceException In caso di errore I/O durante la lettura.
      */
     @Override
-    public Optional<Prenotazione> trovaPerId(String id) throws PersistenceException {
+    public Optional<Prenotazione> findById(String id) throws PersistenceException {
        //DA IMPLEMENTARE
     }
 
@@ -112,7 +106,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws PersistenceException In caso di errore I/O durante la lettura del file.
      */
     @Override
-    public List<Prenotazione> trovaTutti() throws PersistenceException {
+    public List<Prenotazione> findAll() throws PersistenceException {
         return caricaListaDaCsv();
     }
   
@@ -121,21 +115,21 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     /**
      * @brief Inizializza il file CSV inserendo l'intestazione se assente su disco.
      */
-    private void creaCsv() {
+    private void createCsv() {
        //DA IMPLEMENTARE
     }
 
     /**
      * @brief Legge e ricostruisce la lista di oggetti Prenotazione dal file CSV.
      */
-    private List<Prenotazione> caricaListaDaCsv() throws PersistenceException {
+    private List<Prenotazione> loadListFromCsv() throws PersistenceException {
        //DA IMPLEMENTARE
     }
 
     /**
      * @brief Scrive l'intera lista di prenotazioni sul file CSV sovrascrivendone il contenuto.
      */
-    private void salvaListaSuCsv(List<Prenotazione> lista) throws PersistenceException {
+    private void saveListToCsv(List<Prenotazione> lista) throws PersistenceException {
        //DA IMPLEMENTARE
     }
     

@@ -56,7 +56,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws EntitaGiaEsistenteException Se il codice univoco dell'aula è già registrato.
      */
     @Override
-    public void salva(Aula aula) throws PersistenceException, EntitaGiaEsistenteException {
+    public void save(Aula aula) throws PersistenceException, EntitaGiaEsistenteException {
 	// DA IMPLEMENTARE
     }
 
@@ -69,7 +69,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws EntitaNonTrovataException Se il codice dell'aula non risulta presente in archivio.
      */
     @Override
-    public void aggiorna(Aula aula) throws PersistenceException, EntitaNonTrovataException {
+    public void update(Aula aula) throws PersistenceException, EntitaNonTrovataException {
 	// DA IMPLEMENTARE
     }
 
@@ -82,7 +82,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws EntitaNonTrovataException Se il codice non corrisponde ad alcuna aula in archivio.
      */
     @Override
-    public void elimina(String id) throws PersistenceException, EntitaNonTrovataException {
+    public void delete(String id) throws PersistenceException, EntitaNonTrovataException {
 	// DA IMPLEMENTARE
     }
 
@@ -95,7 +95,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws PersistenceException In caso di errore I/O di lettura.
      */
     @Override
-    public Optional<Aula> trovaPerId(String id) throws PersistenceException {
+    public Optional<Aula> findById(String id) throws PersistenceException {
         return Optional.empty();
     }
 
@@ -107,7 +107,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws PersistenceException In caso di errore durante la lettura e parsing del file.
      */
     @Override
-    public List<Aula> trovaTutti() throws PersistenceException {
+    public List<Aula> findAll() throws PersistenceException {
         // DA IMPLEMENTARE
     }
 
@@ -116,7 +116,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
     /**
      * @brief Verifica l'esistenza del file su disco e lo inizializza con l'intestazione CSV se assente.
      */
-    private void creaCsv() {
+    private void createCsv() {
 	// DA IMPLEMENTARE
     }
 
@@ -127,7 +127,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * 
      * @throws PersistenceException In caso di errore di lettura o parsing.
      */
-    private List<Aula> caricaListaDaCsv() throws PersistenceException {
+    private List<Aula> loadListFromCsv() throws PersistenceException {
         // DA IMPLEMENTARE
     }
 
@@ -138,7 +138,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * 
      * @throws PersistenceException In caso di errore di scrittura su file.
      */
-    private void salvaListaSuCsv(List<Aula> lista) throws PersistenceException {
+    private void saveListToCsv(List<Aula> lista) throws PersistenceException {
 	// DA IMPLEMENTARE
     }
 
