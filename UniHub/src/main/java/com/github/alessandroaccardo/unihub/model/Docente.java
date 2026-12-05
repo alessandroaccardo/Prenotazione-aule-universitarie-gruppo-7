@@ -27,13 +27,13 @@ import java.util.Objects;
  * e implementa Comparable<Docente> per l'ordinamento alfabetico predefinito
  * per cognome e nome . Implementa Serializable per la persistenza su file locale.
  */
-public class Docente implements Serializable, Comparable<Docente> {
+public class Docente implements Serializable {
     
     /** Espressione regolare per la validazione di nome e cognome (lettere, accenti, spazi, apostrofi). */
     private static final String REGEX_NOME_COGNOME = "^[a-zA-ZÀ-ÿ'\\s]+$";
 
     /** Espressione regolare per la validazione del formato e-mail istituzionale @unisa.it . */
-    private static final String REGEX_EMAIL = "^[a-zA-Z0-9._%+-]+@unisa\\.it$";
+    private static final String REGEX_EMAIL = "^[a-zA-Z0-9._-]+@unisa\\.it$";
 
     private final String email;
     private String nome;
@@ -62,12 +62,13 @@ public class Docente implements Serializable, Comparable<Docente> {
             throw new FormatoEmailNonValidoException("Formato e-mail non valido: deve essere un indirizzo @unisa.it.");
         }
         this.email = email.trim().toLowerCase();
+        this.nome = nome.trim();
+        this.cognome = cognome.trim();
+        this.dipartimento = (dipartimento != null) ? dipartimento.trim() : "";
+        this.percorsoFoto = (percorsoFoto != null) ? percorsoFoto.trim() : "";
+        this.descrizione = (descrizione != null) ? descrizione.trim() : "";
 
-        setNome(nome);
-        setCognome(cognome);
-        setDipartimento(dipartimento);
-        setDescrizione(descrizione);
-        setPercorsoFoto(percorsoFoto);
+        
     }
 
     /**
@@ -178,24 +179,7 @@ public class Docente implements Serializable, Comparable<Docente> {
         this.percorsoFoto = (percorsoFoto == null || percorsoFoto.trim().isEmpty()) ? null : percorsoFoto.trim();
     }
 
-    /**
-     * @brief Confronta due docenti per l'ordinamento alfabetico crescente (cognome, poi nome).
-     * 
-     * @details Implementa il criterio di ordinamento predefinito.
-     * 
-     * @param[in] altro Il docente da confrontare.
-     * 
-     * @return Un valore negativo, zero o positivo in base all'ordine alfabetico case-insensitive.
-     */
-    @Override
-    public int compareTo(Docente altro) {
-        int cmpCognome = this.cognome.compareToIgnoreCase(altro.cognome);
-        if (cmpCognome != 0) {
-            return cmpCognome;
-        }
-        return this.nome.compareToIgnoreCase(altro.nome);
-    }
-
+    
     /**
      * @brief Verifica l'uguaglianza logica tra due docenti basandosi sull'e-mail istituzionale.
      * 
