@@ -1,5 +1,6 @@
 /**
  * @file StrutturaContenitore.java
+ * 
  * @brief Definizione della classe astratta generica per la gestione delle strutture contenitore nell'ateneo.
  *
  * @details Estende la superclasse Struttura introducendo la gestione di una collezione dinamica di elementi figli di tipo T.

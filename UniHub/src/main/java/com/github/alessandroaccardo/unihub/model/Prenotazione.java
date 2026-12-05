@@ -14,15 +14,14 @@ public class Prenotazione {
     private final Docente docente;
     private final TipoAttivita tipoAttivita;
     private final String nomeAttivita;
-    private final String id;
+    private final String id;	// Associamo un ID univoco alla prenotazione
     private final LocalDate data;
     private final LocalTime oraInizio;
     private final LocalTime oraFine;
     private boolean ricorrenza;
     private final LocalDate dataFineRicorrenza;
     
-    public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita, String nomeAttivita,
-	    String id, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrenza, LocalDate dataFineRicorrenza) {
+    public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita, String nomeAttivita, String id, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrenza, LocalDate dataFineRicorrenza) {
 	// IMPLEMENTARE CONTROLLI
 	
 	this.aula = aula;

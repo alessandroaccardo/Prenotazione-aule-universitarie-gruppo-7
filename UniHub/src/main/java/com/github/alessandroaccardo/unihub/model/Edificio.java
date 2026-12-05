@@ -1,27 +1,71 @@
 /**
  * @file Edificio.java
- * @brief
- * 
- * @author 
+ * @brief Definizione della classe che rappresenta un Edificio appartenente a un Campus.
+ *
+ * @details Un edificio incapsula una collezione ordinata di piani (List<Piano>)
+ * ed espone i metodi per la ricerca e la gestione interna dei piani.
+ *
+ * @author Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.model;
 
 import java.util.List;
 
 public class Edificio extends StrutturaContenitore<Piano> {
+    
+    /**
+    * @brief Costruttore che inizializza un nuovo Edificio con la denominazione specificata.
+    *
+    * @details Invoca il costruttore della superclasse Struttura (tramite StrutturaContenitore)
+    * per l'esecuzione dei controlli sulle precondizioni del nome e per la creazione
+    * della lista interna dei piani.
+    *
+    * @param[in] nome La denominazione ufficiale dell'edificio.
+    *
+    * @throws IllegalArgumentException Se la stringa del nome è null o composta unicamente da spazi vuoti.
+    */
     public Edificio(String nome) {
         super(nome);
     }
 
+    /**
+    * @brief Restituisce la collezione dei piani afferenti all'edificio.
+    *
+    * @details Metodo che richiama il metodo ereditato getStrutture().
+    *
+    * @return La List contenente gli oggetti Piano appartenenti all'edificio.
+    */
     public List<Piano> getPiani() {
         return getStrutture();
     }
 
+    /**
+    * @brief Aggiunge un nuovo piano alla collezione dell'edificio.
+    *
+    * @details Metodo delegato che richiama addStruttura(Piano) ereditato dalla superclasse.
+    * L'inserimento è soggetto ai controlli di unicità del nome e alla validazione dell'oggetto.
+    *
+    * @param[in] piano L'istanza di Piano da associare all'Edificio.
+    *
+    * @return true se l'aggiunta ha avuto successo; false se il piano è null o è già presente
+    * un piano con la medesima denominazione nell'edificio.
+    */
     public boolean addPiano(Piano piano) {
         return addStruttura(piano);
     }
 
+    /**
+    * @brief Rimuove un piano dalla collezione dell'edificio.
+    *
+    * @details Metodo che richiama removeStruttura(Piano) ereditato dalla superclasse.
+    * L'inserimento è soggetto ai controlli di unicità del nome e alla validazione dell'oggetto.
+    *
+    * @param[in] piano L'istanza di Piano da disassociare dall'edificio.
+    *
+    * @return true se il piano era presente ed è stato rimosso con successo; false altrimenti.
+    */
     public boolean removePiano(Piano piano) {
         return removeStruttura(piano);
     }
+    
 }

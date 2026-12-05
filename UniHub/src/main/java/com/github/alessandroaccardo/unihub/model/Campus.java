@@ -1,5 +1,6 @@
 /**
  * @file Campus.java
+ * 
  * @brief Definizione della classe concreta Campus per la gestione del livello primario dell'ateneo.
  *
  * @details Rappresenta la radice della gerarchia delle strutture dell'ateneo (Campus -> Edificio -> Piano -> Aula).
@@ -17,6 +18,7 @@ import java.util.List;
 
 /**
  * @class Campus
+ * 
  * @brief Rappresenta un Campus universitario dell'Ateneo (contenitore di Edifici).
  *
  * @details Specializza StrutturaContenitore per la gestione degli edifici afferenti al campus. 
@@ -78,4 +80,5 @@ public class Campus extends StrutturaContenitore<Edificio> {
     public boolean removeEdificio(Edificio edificio) {
 	return removeStruttura(edificio);
     }
+    
 }

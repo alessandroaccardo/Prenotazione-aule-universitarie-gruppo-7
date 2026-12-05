@@ -2,7 +2,7 @@
  * @file Aula.java
  * @brief
  * 
- * @author 
+ * @author Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.model;
 
@@ -12,28 +12,17 @@ import java.util.EnumSet;
 import java.util.Objects;
 import java.util.Set;
 
-public class Aula implements Serializable {
-    private final String id; //id univoco aula settato su final perchè non deve cambiare
-    private String nome;
+public class Aula {
     private Campus campus;
     private Edificio edificio;
     private Piano piano;
+    private String nome;
+    private final String id; //id univoco aula settato su final perchè non deve cambiare
     private int capienza;
     private final Set<Strumentazione> strumentazioni; //final giustamente riferito a set, così possiamo svuotare le checkbox senza sostituire la collezione
     private boolean agibile;
     
-    // Costruttore
-    
-    public Aula(
-            String id,
-            String nome,
-            Campus campus,
-            Edificio edificio,
-            Piano piano,
-            int capienza,
-            Set<Strumentazione> strumentazioni,
-            boolean agibile
-    ) {
+    public Aula(Campus campus, Edificio edificio, Piano piano, String nome, String id, int capienza, Set<Strumentazione> strumentazioni, boolean agibile) {
 	//questo if controlla che id non sia null o vuoto e lo salva pulito in trim()
         if (id == null || id.trim().isEmpty()) { 
             throw new IllegalArgumentException("Il codice identificativo dell'aula non può essere vuoto.");
@@ -51,15 +40,7 @@ public class Aula implements Serializable {
         this.agibile = agibile; //per impostare lo stato iniziale di agibilità
     }
     
-    // Getter
-
-    public String getId() {
-        return id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
+    // GETTER
 
     public Campus getCampus() {
         return campus;
@@ -71,6 +52,14 @@ public class Aula implements Serializable {
 
     public Piano getPiano() {
         return piano;
+    }
+    
+    public String getNome() {
+        return nome;
+    }
+    
+    public String getId() {
+        return id;
     }
 
     public int getCapienza() {
@@ -85,7 +74,7 @@ public class Aula implements Serializable {
         return agibile;
     }
 
-    // Setter
+    // SETTER
 
     public void setNome(String nome) {
         if (nome == null || nome.trim().isEmpty()) { // Controlla se il nome è vuoto o null prima di poterlo salvare con trim

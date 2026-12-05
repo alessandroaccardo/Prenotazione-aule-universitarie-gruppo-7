@@ -57,8 +57,8 @@ public class SessioneService {
     *
     * @param[in] username Lo username inserito dall'operatore (non null, non vuoto).
     * @param[in] password La password in chiaro inserita dall'operatore (non null, non vuota).
-    * @param[in] usernameAtteso Lo username valido registrato nell'archivio locale (ED1).
-    * @param[in] passwordHashAtteso L'hash SHA-256 della password registrata nell'archivio locale (NF2).
+    * @param[in] usernameAtteso Lo username valido registrato nell'archivio locale.
+    * @param[in] passwordHashAtteso L'hash della password registrata nell'archivio locale.
     *
     * @return true se l'autenticazione è avvenuta con successo.
     *
@@ -117,4 +117,5 @@ public class SessioneService {
     public String getUsernameCorrente() {
 	return usernameCorrente;
     }
+    
 }
