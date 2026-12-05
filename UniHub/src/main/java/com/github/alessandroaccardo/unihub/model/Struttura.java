@@ -15,6 +15,7 @@ package com.github.alessandroaccardo.unihub.model;
 
 /**
  * @class Struttura
+ * 
  * @brief Superclasse astratta ed entità base per la gerarchia delle strutture dell'ateneo.
  *
  * @details Garantisce che ogni struttura possieda una denominazione valida,

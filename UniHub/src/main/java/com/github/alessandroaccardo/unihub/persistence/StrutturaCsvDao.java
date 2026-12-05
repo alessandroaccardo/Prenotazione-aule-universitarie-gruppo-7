@@ -112,24 +112,26 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
 	// DA IMPLEMENTARE
     }
     
+    /* METODI PRIVATI (per il corretto funzionamento della classe) */
+    
     /**
     * @brief Verifica l'esistenza del file su disco; se assente, lo crea e vi scrive una lista vuota.
     */
-    private void creaCSV() {
+    private void creaCsv() {
 	// DA IMPLEMENTARE
     }
     
     /**
     * @brief Legge e deserializza dal file la collezione completa dei Campus.
     */
-    private List<Campus> caricaListaDaCSV() throws PersistenceException {
+    private List<Campus> caricaListaDaCsv() throws PersistenceException {
 	// DA IMPLEMENTARE
     }
     
     /**
     * @brief Serializza e sovrascrive la lista aggiornata di Campus sul file locale.
     */
-    private void salvaListaSuCSV(List<Campus> lista) throws PersistenceException {
+    private void salvaListaSuCsv(List<Campus> lista) throws PersistenceException {
 	// DA IMPLEMENTARE
     }
     

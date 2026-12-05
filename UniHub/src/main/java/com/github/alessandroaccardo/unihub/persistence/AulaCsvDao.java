@@ -26,11 +26,9 @@ import java.util.Set;
  * @brief Componente di persistenza su file CSV per l'anagrafica delle aule dipartimentali.
  */
 public class AulaCsvDao implements Dao<Aula, String> {
-
     private static final String DEFAULT_PATH = "aule.csv";
-
     private final String filePath;
-
+    
     /**
      * @brief Costruttore di default che impiega il file "aule.csv".
      */
@@ -41,11 +39,11 @@ public class AulaCsvDao implements Dao<Aula, String> {
     /**
      * @brief Costruttore con percorso file personalizzato.
      *
-     * @param[in] percorsoFile Il percorso del file CSV su disco.
+     * @param[in] filePath Il percorso del file CSV su disco.
      * 
      * @throws IllegalArgumentException Se il percorso è nullo o vuoto.
      */
-    public AulaCsvDao(String percorsoFile) {
+    public AulaCsvDao(String filePath) {
         // DA IMPLEMENTARE
     }
 
@@ -113,6 +111,8 @@ public class AulaCsvDao implements Dao<Aula, String> {
         // DA IMPLEMENTARE
     }
 
+    /* METODI PRIVATI (per il corretto funzionamento della classe) */
+    
     /**
      * @brief Verifica l'esistenza del file su disco e lo inizializza con l'intestazione CSV se assente.
      */

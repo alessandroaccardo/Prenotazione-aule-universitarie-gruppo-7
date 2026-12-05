@@ -14,6 +14,8 @@
  */
 package com.github.alessandroaccardo.unihub.model;
 
+import com.github.alessandroaccardo.unihub.exception.CaratteriNonValidiException;
+import com.github.alessandroaccardo.unihub.exception.FormatoEmailNonValidoException;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -22,7 +24,7 @@ import java.util.Objects;
  * @brief Entità che rappresenta un docente registrato nel sistema UniHub.
  * 
  * @details Garantisce che l'indirizzo e-mail istituzionale funga da chiave primaria immutabile
- *  e implementa Comparable<Docente> per l'ordinamento alfabetico predefinito
+ * e implementa Comparable<Docente> per l'ordinamento alfabetico predefinito
  * per cognome e nome . Implementa Serializable per la persistenza su file locale.
  */
 public class Docente implements Serializable, Comparable<Docente> {
@@ -53,12 +55,11 @@ public class Docente implements Serializable, Comparable<Docente> {
      * @param[in] descrizione Note descrittive sul docente (facoltativo, può essere null o vuoto).
      * @param[in] percorsoFoto Percorso sul file system dell'immagine profilo (facoltativo, può essere null o vuoto).
      * 
-     * @throws IllegalArgumentException Se email, nome o cognome non rispettano i vincoli sintattici.
+     * @throws FormatoEmailNonValidoException Se email, nome o cognome non rispettano i vincoli sintattici.
      */
-    public Docente(String email, String nome, String cognome, 
-                   String dipartimento, String descrizione, String percorsoFoto) {
+    public Docente(String email, String nome, String cognome, String dipartimento, String descrizione, String percorsoFoto) {
         if (email == null || !email.trim().toLowerCase().matches(REGEX_EMAIL)) {
-            throw new IllegalArgumentException("Formato e-mail non valido: deve essere un indirizzo @unisa.it.");
+            throw new FormatoEmailNonValidoException("Formato e-mail non valido: deve essere un indirizzo @unisa.it.");
         }
         this.email = email.trim().toLowerCase();
 
@@ -71,6 +72,7 @@ public class Docente implements Serializable, Comparable<Docente> {
 
     /**
      * @brief Restituisce l'indirizzo e-mail istituzionale univoco del docente.
+     * 
      * @return La stringa contenente l'e-mail istituzionale in minuscolo.
      */
     public String getEmail() {
@@ -79,6 +81,7 @@ public class Docente implements Serializable, Comparable<Docente> {
 
     /**
      * @brief Restituisce il nome del docente.
+     * 
      * @return La stringa contenente il nome.
      */
     public String getNome() {
@@ -87,18 +90,21 @@ public class Docente implements Serializable, Comparable<Docente> {
 
     /**
      * @brief Aggiorna il nome del docente previa validazione sintattica.
+     * 
      * @param[in] nome Il nuovo nome (non null, non vuoto, solo lettere, spazi e apostrofi).
-     * @throws IllegalArgumentException Se il nome è vuoto o contiene numeri/simboli non ammessi.
+     * 
+     * @throws CaratteriNonValidiException Se il nome è vuoto o contiene numeri/simboli non ammessi.
      */
     public void setNome(String nome) {
         if (nome == null || nome.trim().isEmpty() || !nome.trim().matches(REGEX_NOME_COGNOME)) {
-            throw new IllegalArgumentException("Caratteri non validi nel nome del docente.");
+            throw new CaratteriNonValidiException("Caratteri non validi nel nome del docente.");
         }
         this.nome = nome.trim();
     }
 
     /**
      * @brief Restituisce il cognome del docente.
+     * 
      * @return La stringa contenente il cognome.
      */
     public String getCognome() {
@@ -107,18 +113,21 @@ public class Docente implements Serializable, Comparable<Docente> {
 
     /**
      * @brief Aggiorna il cognome del docente previa validazione sintattica.
+     * 
      * @param[in] cognome Il nuovo cognome (non null, non vuoto, solo lettere, spazi e apostrofi).
-     * @throws IllegalArgumentException Se il cognome è vuoto o contiene numeri/simboli non ammessi.
+     * 
+     * @throws CaratteriNonValidiException Se il cognome è vuoto o contiene numeri/simboli non ammessi.
      */
     public void setCognome(String cognome) {
         if (cognome == null || cognome.trim().isEmpty() || !cognome.trim().matches(REGEX_NOME_COGNOME)) {
-            throw new IllegalArgumentException("Caratteri non validi nel cognome del docente.");
+            throw new CaratteriNonValidiException("Caratteri non validi nel cognome del docente.");
         }
         this.cognome = cognome.trim();
     }
 
     /**
      * @brief Restituisce il dipartimento di appartenenza del docente.
+     * 
      * @return Il nome del dipartimento, oppure null se non specificato.
      */
     public String getDipartimento() {
@@ -127,11 +136,11 @@ public class Docente implements Serializable, Comparable<Docente> {
 
     /**
      * @brief Aggiorna il dipartimento di appartenenza del docente.
+     * 
      * @param[in] dipartimento Il nuovo dipartimento (se null o vuoto viene memorizzato come null).
      */
     public void setDipartimento(String dipartimento) {
-        this.dipartimento = (dipartimento == null || dipartimento.trim().isEmpty()) 
-                            ? null : dipartimento.trim();
+        this.dipartimento = (dipartimento == null || dipartimento.trim().isEmpty()) ? null : dipartimento.trim();
     }
 
     /**
@@ -144,15 +153,16 @@ public class Docente implements Serializable, Comparable<Docente> {
 
     /**
      * @brief Aggiorna la descrizione del docente.
+     * 
      * @param[in] descrizione La nuova descrizione (se null o vuota viene memorizzata come null).
      */
     public void setDescrizione(String descrizione) {
-        this.descrizione = (descrizione == null || descrizione.trim().isEmpty()) 
-                           ? null : descrizione.trim();
+        this.descrizione = (descrizione == null || descrizione.trim().isEmpty()) ? null : descrizione.trim();
     }
 
     /**
      * @brief Restituisce il percorso sul file system dell'immagine profilo del docente.
+     * 
      * @return Il path dell'immagine profilo, oppure null se non impostata.
      */
     public String getPercorsoFoto() {
@@ -161,17 +171,20 @@ public class Docente implements Serializable, Comparable<Docente> {
 
     /**
      * @brief Aggiorna il percorso dell'immagine profilo del docente.
+     * 
      * @param[in] percorsoFoto Il nuovo path del file immagine (se null o vuoto viene memorizzato come null).
      */
     public void setPercorsoFoto(String percorsoFoto) {
-        this.percorsoFoto = (percorsoFoto == null || percorsoFoto.trim().isEmpty()) 
-                            ? null : percorsoFoto.trim();
+        this.percorsoFoto = (percorsoFoto == null || percorsoFoto.trim().isEmpty()) ? null : percorsoFoto.trim();
     }
 
     /**
      * @brief Confronta due docenti per l'ordinamento alfabetico crescente (cognome, poi nome).
-     * @details Implementa il criterio di ordinamento predefinito richiesto da FI2.1.
+     * 
+     * @details Implementa il criterio di ordinamento predefinito.
+     * 
      * @param[in] altro Il docente da confrontare.
+     * 
      * @return Un valore negativo, zero o positivo in base all'ordine alfabetico case-insensitive.
      */
     @Override
@@ -185,7 +198,9 @@ public class Docente implements Serializable, Comparable<Docente> {
 
     /**
      * @brief Verifica l'uguaglianza logica tra due docenti basandosi sull'e-mail istituzionale.
+     * 
      * @param[in] o L'oggetto da confrontare.
+     * 
      * @return true se le e-mail istituzionali coincidono (case-insensitive); false altrimenti.
      */
     @Override
@@ -198,6 +213,7 @@ public class Docente implements Serializable, Comparable<Docente> {
 
     /**
      * @brief Calcola l'hashCode del docente basandosi sull'e-mail istituzionale.
+     * 
      * @return Il codice hash del docente.
      */
     @Override
@@ -207,6 +223,7 @@ public class Docente implements Serializable, Comparable<Docente> {
 
     /**
      * @brief Restituisce la rappresentazione testuale del docente per i componenti JavaFX.
+     * 
      * @return Una stringa nel formato "Cognome Nome (email)" (es. "Rossi Mario (m.rossi@unisa.it)").
      */
     @Override
