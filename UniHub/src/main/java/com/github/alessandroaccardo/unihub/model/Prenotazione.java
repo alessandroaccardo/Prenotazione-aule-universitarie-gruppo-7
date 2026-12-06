@@ -12,9 +12,10 @@ import java.time.LocalTime;
 
 /**
  * @class Prenotazione
+ * 
  * @brief Rappresenta una prenotazione di un'aula universitaria o scolastica.
  * 
- * La classe è immutabile e gestisce i dettagli di una singola prenotazione,
+ * @details La classe è immutabile e gestisce i dettagli di una singola prenotazione,
  * inclusi l'aula assegnata, il docente responsabile, il tipo e il nome dell'attività,
  * i riferimenti temporali e l'eventuale ricorrenza periodica.
  */

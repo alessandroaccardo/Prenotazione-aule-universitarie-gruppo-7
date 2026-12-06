@@ -19,6 +19,7 @@ import java.util.Optional;
 
 /**
  * @class StrutturaContenitore
+ * 
  * @brief Astrazione generica per i nodi contenitori intermedi della gerarchia delle strutture.
  *
  * @details Classe astratta che gestisce una lista di strutture figlie di tipo T,

@@ -1,5 +1,6 @@
 /**
  * @file Operatore.java
+ * 
  * @brief Entità di dominio che rappresenta l'operatore unico della segreteria didattica.
  *
  * @details Incapsula le credenziali di accesso al sistema UniHub (username e password hashata).

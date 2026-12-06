@@ -5,6 +5,12 @@
  *
  * @details Un edificio incapsula una collezione ordinata di piani (List<Piano>)
  * ed espone i metodi per la ricerca e la gestione interna dei piani.
+ * 
+ * @see com.github.alessandroaccardo.unihub.model.Struttura
+ * @see com.github.alessandroaccardo.unihub.model.StrutturaContenitore
+ * @see com.github.alessandroaccardo.unihub.model.Campus
+ * @see com.github.alessandroaccardo.unihub.model.Piano
+ * @see com.github.alessandroaccardo.unihub.model.Aula
  *
  * @author Francesco D'Amora
  */
@@ -13,6 +19,14 @@ package com.github.alessandroaccardo.unihub.model;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * @class Edificio
+ * 
+ * @brief Classe entità che rappresenta un edificio del campus e il contenitore dei suoi piani.
+ *
+ * @details Specializza StrutturaContenitore per il tipo Piano, fornendo i metodi specifici di dominio
+ * per la consultazione, l'inserimento e la rimozione dei piani.
+ */
 public class Edificio extends StrutturaContenitore<Piano> {
     
     /**
