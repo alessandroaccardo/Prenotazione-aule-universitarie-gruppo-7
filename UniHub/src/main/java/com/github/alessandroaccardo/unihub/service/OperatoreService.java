@@ -17,6 +17,7 @@
 package com.github.alessandroaccardo.unihub.service;
 
 import com.github.alessandroaccardo.unihub.exception.CredenzialiNonValideException;
+import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import com.github.alessandroaccardo.unihub.exception.OperatoreNonAutenticatoException;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
 import com.github.alessandroaccardo.unihub.model.Operatore;
@@ -55,11 +56,11 @@ public class OperatoreService {
      *
      * @param[in] operatoreDao Il DAO per l'accesso ai dati dell'operatore.
      * 
-     * @throws IllegalArgumentException Se il DAO fornito è nullo.
+     * @throws DatiNonValidiException Se il DAO fornito è nullo.
      */
     public void init(Dao<Operatore, String> operatoreDao) {
         if (operatoreDao == null) {
-            throw new IllegalArgumentException("Il DAO fornito a OperatoreService non può essere nullo.");
+            throw new DatiNonValidiException("Il DAO fornito a OperatoreService non può essere nullo.");
         }
         
         this.operatoreDao = operatoreDao;
@@ -79,7 +80,7 @@ public class OperatoreService {
      * @throws CredenzialiNonValideException Se i campi sono incompleti o le credenziali errate.
      * @throws PersistenceException Se si verifica un errore durante l'accesso al file di persistenza.
      */
-    public Operatore login(String username, String passwordInserita) throws CredenzialiNonValideException, PersistenceException {
+    public Operatore login(String username, String passwordInserita) {
         // DA IMPLEMENTARE
     }
 
@@ -117,7 +118,7 @@ public class OperatoreService {
      *
      * @throws OperatoreNonAutenticatoException Se non vi è alcuna sessione attiva.
      */
-    public void verificaAutenticazione() throws OperatoreNonAutenticatoException {
+    public void verificaAutenticazione() {
         if (!isAutenticato()) {
             throw new OperatoreNonAutenticatoException("Accesso negato: operatore della segreteria didattica non autenticato o sessione scaduta.");
         }
@@ -132,7 +133,7 @@ public class OperatoreService {
      */
     public String hashPassword(String password) {
         if (password == null) {
-            throw new IllegalArgumentException("La password non può essere vuota");
+            throw new DatiNonValidiException("La password non può essere vuota");
         }
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");

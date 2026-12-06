@@ -8,6 +8,7 @@
 
 package com.github.alessandroaccardo.unihub.model;
 
+import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import java.util.Objects;
 
 /**
@@ -25,14 +26,14 @@ public class Operatore {
      * @param[in] username Username univoco fornito dall'Ateneo.
      * @param[in] passwordHash Hash della password.
      *
-     * @throws IllegalArgumentException Se lo username o la password sono nulli o vuoti.
+     * @throws DatiNonValidiException Se lo username o la password sono nulli o vuoti.
      */
     public Operatore(String username, String passwordHash) {
         if (username == null || username.trim().isEmpty()) {
-            throw new IllegalArgumentException("Lo username dell'operatore non può essere nullo o vuoto.");
+            throw new DatiNonValidiException("Lo username dell'operatore non può essere nullo o vuoto.");
         }
         if (passwordHash == null || passwordHash.trim().isEmpty()) {
-            throw new IllegalArgumentException("L'hash della password non può essere nullo o vuoto.");
+            throw new DatiNonValidiException("L'hash della password non può essere nullo o vuoto.");
         }
         
         this.username = username.trim();

@@ -10,6 +10,7 @@ import com.github.alessandroaccardo.unihub.model.Aula;
 import com.github.alessandroaccardo.unihub.model.Docente;
 import com.github.alessandroaccardo.unihub.model.Prenotazione;
 import com.github.alessandroaccardo.unihub.model.Strumentazione;
+import com.github.alessandroaccardo.unihub.model.TipoAttivita;
 import com.github.alessandroaccardo.unihub.persistence.Dao;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -23,7 +24,7 @@ public class PrenotazioneService {
     
     public PrenotazioneService(Dao<Prenotazione, String> prenotazioneDao, Dao<Aula,String> aulaDao, Dao<Docente, String> docenteDao) {
 	if (prenotazioneDao == null || aulaDao == null || docenteDao == null) {
-	    throw new IllegalArgumentException("I DAO forniti a PrenotazioneService non possono essere nulli.");
+	    throw new DatiNonValidiException("I DAO forniti a PrenotazioneService non possono essere nulli.");
 	}
 	
 	this.prenotazioneDao = prenotazioneDao;
@@ -50,6 +51,14 @@ public class PrenotazioneService {
     }
     
     public void removePrenotazioneRicorrente(String idSerieRicorrente) throws OperatoreNonAutenticatoException, EntitaNonTrovataException {
+        // DA IMPLEMENTARE
+    }
+    
+    public void removePrenotazioniPerAula(String idAula) {
+        // DA IMPLEMENTARE
+    }
+    
+    public void removePrenotazioniPerDocente(String emailDocente) {
         // DA IMPLEMENTARE
     }
     
@@ -100,4 +109,5 @@ public class PrenotazioneService {
     private boolean isFasceSovrapposte(LocalTime inizio1, LocalTime fine1, LocalTime inizio2, LocalTime fine2) {
         // DA IMPLEMENTARE
     }
+    
 }

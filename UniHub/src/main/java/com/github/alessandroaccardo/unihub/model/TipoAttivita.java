@@ -1,5 +1,5 @@
  /**
- * @file Attivita.java
+ * @file TipoAttivita.java
  * 
  * @brief Definizione dell'enumerazione per le tipologie di attività didattiche e accademiche prenotabili.
  * 
@@ -14,7 +14,7 @@
 package com.github.alessandroaccardo.unihub.model;
 
 /**
- * @enum Attivita
+ * @enum TipoAttivita
  * 
  * @brief Enumerazione delle tipologie di attività associabili a una prenotazione.
  * 

@@ -15,6 +15,7 @@
 package com.github.alessandroaccardo.unihub.model;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @class Campus
@@ -34,7 +35,7 @@ public class Campus extends StrutturaContenitore<Edificio> {
     *
     * @param[in] nome La denominazione ufficiale del campus.
     *
-    * @throws IllegalArgumentException Se la stringa del nome è null o composta unicamente da spazi vuoti.
+    * @throws DatiNonValidiException Se la stringa del nome è null o composta unicamente da spazi vuoti.
     *
     */
     public Campus(String nome) {
@@ -50,6 +51,13 @@ public class Campus extends StrutturaContenitore<Edificio> {
     */
     public List<Edificio> getEdifici() {
 	return getStrutture();
+    }
+    
+    /**
+     * @brief Ricerca un edificio all'interno del campus in base al nome (case-insensitive).
+     */
+    public Optional<Edificio> getEdificio(String nomeEdificio) {
+        return getStruttura(nomeEdificio); // Delega al metodo generico di StrutturaContenitore
     }
     
     /**

@@ -13,6 +13,7 @@
  */
 package com.github.alessandroaccardo.unihub.persistence;
 
+import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import com.github.alessandroaccardo.unihub.exception.EntitaGiaEsistenteException;
 import com.github.alessandroaccardo.unihub.exception.EntitaNonTrovataException;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
@@ -28,19 +29,27 @@ public class DocenteCsvDao implements Dao<Docente, String> {
     private static final String DEFAULT_PATH = "docenti.csv";
     private final String filePath;
     
+    /**
+     * @brief Costruttore di default legato al file predefinito "docenti.csv".
+     */
     public DocenteCsvDao() {
-        // DA IMPLEMENTARE
+        this(DEFAULT_PATH);
     }
 
     /**
-     * @brief Costruttore con percorso file personalizzato.
+     * @brief Costruttore che accetta un percorso personalizzato del file CSV (utilizzato anche nei test JUnit).
      *
-     * @param[in] percorsoFile Il percorso del file CSV su disco.
-     * @throws IllegalArgumentException Se il percorso è nullo o vuoto.
+     * @param[in] percorsoFile Il percorso relativo o assoluto del file CSV dei docenti.
+     * @throws DatiNonValidiException Se il percorso fornito è nullo o vuoto.
      */
-    public DocenteCsvDao(String percorsoFile) {
-        // DA IMPLEMENTARE
-        this.filePath = percorsoFile;
+    public DocenteCsvDao(String filePath) {
+        if (filePath == null || filePath.trim().isEmpty()) {
+            throw new DatiNonValidiException("Il percorso del file docenti.csv non può essere nullo o vuoto.");
+        }
+        
+        this.filePath = filePath.trim();
+        
+        createCsv(); // Assicura l'esistenza del file al primo avvio del sistema
     }
 
     /**

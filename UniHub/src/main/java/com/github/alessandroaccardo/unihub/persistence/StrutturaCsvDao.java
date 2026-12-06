@@ -44,7 +44,8 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     public StrutturaCsvDao(String filePath) {
 	// DA IMPLEMENTARE CONTROLLO
 	this.filePath = filePath.trim();
-	// RICHIAMARE CREAZIONE SE FILE ASSENTE
+        
+	createCsv(); // Garantisce l'esistenza fisica del file al primo avvio
     }
 
     /**

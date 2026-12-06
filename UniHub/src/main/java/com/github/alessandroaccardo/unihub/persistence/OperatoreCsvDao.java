@@ -16,9 +16,9 @@
 
 package com.github.alessandroaccardo.unihub.persistence;
 
+import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
 import com.github.alessandroaccardo.unihub.model.Operatore;
-import java.io.File;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,21 +28,13 @@ import java.util.Optional;
  * @brief DAO dedicato all'I/O in sola lettura dell'operatore unico della segreteria didattica.
  */
 public class OperatoreCsvDao implements Dao<Operatore, String> {
-    private final String filePath;
-
+    private static final String DEFAULT_PATH = "operatore.csv";
+    
     /**
-     * @brief Costruttore che accetta il percorso del file operatore.csv allegato al software.
-     *
-     * @param[in] filePath Il percorso relativo o assoluto del file CSV delle credenziali.
-     *
-     * @throws IllegalArgumentException Se il percorso fornito è nullo o vuoto.
+     * @brief Costruttore di default che vincola il DAO all'utilizzo esclusivo del file "operatore.csv".
      */
-    public OperatoreCsvDao(String filePath) {
-        if (filePath == null || filePath.trim().isEmpty()) {
-            throw new IllegalArgumentException("Il percorso del file operatore.csv non può essere nullo o vuoto.");
-        }
-       
-        this.filePath = filePath.trim();
+    public OperatoreCsvDao() {
+
     }
    
     /**
@@ -55,7 +47,7 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
      * @throws PersistenceException Se si verifica un errore durante l'accesso o la lettura del file CSV.
      */
     @Override
-    public Optional<Operatore> findById(String username) throws PersistenceException {
+    public Optional<Operatore> findById(String username) {
         // DA IMPLEMENTARE
     }
 
@@ -67,7 +59,7 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
      * @throws PersistenceException Se si verifica un errore I/O o il file non viene trovato.
      */
     @Override
-    public List<Operatore> findAll() throws PersistenceException {
+    public List<Operatore> findAll() {
         return loadListFromCsv();
     }
 
@@ -77,7 +69,7 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
      * @throws UnsupportedOperationException Sempre.
      */
     @Override
-    public void save(Operatore entity) throws PersistenceException {
+    public void save(Operatore x) {
         throw new UnsupportedOperationException("OperatoreCsvDao è un repository in sola lettura: il salvataggio non è consentito.");
     }
 
@@ -87,7 +79,7 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
      * @throws UnsupportedOperationException Sempre.
      */
     @Override
-    public void update(Operatore entity) throws PersistenceException {
+    public void update(Operatore x) {
         throw new UnsupportedOperationException("OperatoreCsvDao è un repository in sola lettura: la modifica non è consentita.");
     }
 
@@ -97,7 +89,7 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
      * @throws UnsupportedOperationException Sempre.
      */
     @Override
-    public void delete(String id) throws PersistenceException {
+    public void delete(String x) {
         throw new UnsupportedOperationException("OperatoreCsvDao è un repository in sola lettura: l'eliminazione non è consentita.");
     }
 
@@ -110,9 +102,7 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
      *
      * @throws PersistenceException Se il file non esiste, è vuoto o si verifica un errore I/O.
      */
-    private List<Operatore> loadListFromCsv() throws PersistenceException {
-        File file = new File(filePath);
-       
+    private List<Operatore> loadListFromCsv() {
         // DA IMPLEMENTARE
     }
    

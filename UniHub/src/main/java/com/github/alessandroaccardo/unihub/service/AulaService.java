@@ -62,7 +62,7 @@ public class AulaService {
      * @throws DatiNonValidiException Se i dati dell'aula non sono validi.
      * @throws EntitaGiaEsistenteException Se esiste già un'aula con lo stesso codice ID.  
      */
-    public Aula addAula(Aula aula) throws OperatoreNonAutenticatoException, DatiNonValidiException, EntitaGiaEsistenteException {
+    public Aula addAula(Aula aula) {
         // DA IMPLEMENTARE (nota: la throws è inserita all'interno per indicare che potrebbe causare quelle eccezioni, OperatoreNonAutenticatoException è facoltativo e l'ho messo solo per una sicurezza in più)
     }
 
@@ -77,7 +77,7 @@ public class AulaService {
      * @throws DatiNonValidiException Se i campi aggiornati non sono validi.
      * @throws EntitaNonTrovataException Se l'aula da modificare non esiste in archivio.
      */
-    public Aula updateAula(Aula aulaModificata) throws OperatoreNonAutenticatoException, DatiNonValidiException, EntitaNonTrovataException {
+    public Aula updateAula(Aula aulaModificata) {
         // DA IMPLEMENTARE
     }
 
@@ -89,7 +89,7 @@ public class AulaService {
      * @throws OperatoreNonAutenticatoException Se l'operatore non è autenticato.
      * @throws EntitaNonTrovataException Se l'aula non risulta presente in archivio.
      */
-    public void removeAula(String id) throws OperatoreNonAutenticatoException, EntitaNonTrovataException {
+    public void removeAula(String id) {
         // DA IMPLEMENTARE
     }
 
@@ -104,7 +104,7 @@ public class AulaService {
      * @param[in] nomePiano Denominazione del Piano (opzionale, null se si rimuove l'intero Edificio).
      * @throws OperatoreNonAutenticatoException Se l'operatore non è autenticato.
      */
-    public void removeAulePerStruttura(String nomeCampus, String nomeEdificio, String nomePiano) throws OperatoreNonAutenticatoException {
+    public void removeAulePerStruttura(String nomeCampus, String nomeEdificio, String nomePiano) {
         // DA IMPLEMENTARE
     }
 
@@ -143,4 +143,5 @@ public class AulaService {
     public List<Aula> filterAule(String nomeCampus, String nomeEdificio, String nomePiano, int capienzaMinima, Set<Strumentazione> strumentazioniRichieste, boolean agibile) {
         // DA IMPLEMENTARE
     }
+    
 }

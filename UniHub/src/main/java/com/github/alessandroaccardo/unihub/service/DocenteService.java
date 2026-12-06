@@ -9,7 +9,10 @@
  */
 package com.github.alessandroaccardo.unihub.service;
 
+import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import com.github.alessandroaccardo.unihub.model.Docente;
+import com.github.alessandroaccardo.unihub.model.Prenotazione;
+import com.github.alessandroaccardo.unihub.persistence.Dao;
 import com.github.alessandroaccardo.unihub.persistence.DocenteCsvDao;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -24,18 +27,26 @@ import java.util.List;
  * e il coordinamento con il modulo prenotazioni e con l'archivio locale CSV.
  */
 public class DocenteService {
-    private final DocenteCsvDao docenteDao;
+    private final Dao<Docente, String> docenteDao;
 
     /**
-     * @brief Costruttore del servizio di gestione docenti.
+     * @brief Costruttore completo con iniezione delle dipendenze DAO.
      *
-     * @details Inizializza le dipendenze necessarie per la gestione dell'archivio docenti
-     * e il salvataggio/caricamento su file locale.
-     *
-     * @param[in] docenteDao DAO per la persistenza su CSV dei docenti.
+     * @param[in] docenteDao DAO per la gestione della persistenza dei docenti.
      */
-    public DocenteService(DocenteCsvDao docenteDao) {
-        // DA IMPLEMENTARE
+    public DocenteService(Dao<Docente, String> docenteDao, Dao<Prenotazione, String> prenotazioneDao) {
+        if (docenteDao == null) {
+            throw new DatiNonValidiException("Il riferimento al DAO docenti non può essere nullo.");
+        }
+        
+        this.docenteDao = docenteDao;
+    }
+
+    /**
+     * @brief Costruttore di convenienza per il solo DAO docente.
+     */
+    public DocenteService(Dao<Docente, String> docenteDao) {
+        this(docenteDao, null);
     }
 
     /**
@@ -89,7 +100,7 @@ public class DocenteService {
      * 
      * @return Il docente salvato nell'archivio.
      * 
-     * @throws IllegalArgumentException Se i dati non sono validi o l'e-mail è già presente.
+     * @throws DatiNonValidiException Se i dati non sono validi o l'e-mail è già presente.
      */
     public Docente addDocente(Docente docente) {
         // DA IMPLEMENTARE
@@ -106,7 +117,7 @@ public class DocenteService {
      * 
      * @return Il docente modificato.
      * 
-     * @throws IllegalArgumentException Se i campi obbligatori non sono validi o il docente non esiste.
+     * @throws DatiNonValidiException Se i campi obbligatori non sono validi o il docente non esiste.
      */
     public Docente editDocente(Docente docenteModificato) {
         // DA IMPLEMENTARE
@@ -148,20 +159,5 @@ public class DocenteService {
     public List<Docente> sortDocente() {
         // DA IMPLEMENTARE
     }
-
-    /**
-     * @brief Restituisce i docenti disponibili in una determinata data e fascia oraria.
-     *
-     * @details Esclude i docenti che risultano già impegnati in altre prenotazioni sovrapposte
-     * nello stesso giorno e nella stessa fascia oraria.
-     *
-     * @param[in] data Data della prenotazione.
-     * @param[in] oraInizio Ora di inizio della fascia oraria.
-     * @param[in] oraFine Ora di fine della fascia oraria.
-     * 
-     * @return Lista dei docenti liberi nell'intervallo indicato.
-     */
-    public List<Docente> getDocentiDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine) {
-        // DA IMPLEMENTARE
-    }
+    
 }

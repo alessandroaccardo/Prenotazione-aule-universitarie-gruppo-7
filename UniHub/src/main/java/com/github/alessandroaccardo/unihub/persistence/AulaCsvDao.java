@@ -10,12 +10,13 @@
  */
 package com.github.alessandroaccardo.unihub.persistence;
 
+import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import com.github.alessandroaccardo.unihub.exception.EntitaGiaEsistenteException;
 import com.github.alessandroaccardo.unihub.exception.EntitaNonTrovataException;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
 import com.github.alessandroaccardo.unihub.model.Aula;
+import com.github.alessandroaccardo.unihub.model.Campus;
 import com.github.alessandroaccardo.unihub.model.Strumentazione;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -27,26 +28,38 @@ import java.util.Set;
  */
 public class AulaCsvDao implements Dao<Aula, String> {
     private static final String DEFAULT_PATH = "aule.csv";
+    private final Dao<Campus, String> strutturaDao;
     private final String filePath;
     
     /**
-     * @brief Costruttore di default che impiega il file "aule.csv".
+     * @brief Costruttore di default legato al file "aule.csv".
      */
     public AulaCsvDao() {
-        // DA IMPLEMENTARE
+        this(DEFAULT_PATH, null);
     }
 
     /**
-     * @brief Costruttore con percorso file personalizzato.
-     *
-     * @param[in] filePath Il percorso del file CSV su disco.
-     * 
-     * @throws IllegalArgumentException Se il percorso è nullo o vuoto.
+     * @brief Costruttore che accetta la dipendenza dal DAO delle strutture per il collegamento delle entità.
      */
-    public AulaCsvDao(String filePath) {
-        // DA IMPLEMENTARE
+    public AulaCsvDao(Dao<Campus, String> strutturaDao) {
+        this(DEFAULT_PATH, strutturaDao);
     }
 
+    /**
+     * @brief Costruttore completo che accetta percorso custom e DAO strutture (utilizzato anche nei test JUnit).
+     */
+    public AulaCsvDao(String filePath, Dao<Campus, String> strutturaDao) {
+        if (filePath == null || filePath.trim().isEmpty()) {
+            throw new DatiNonValidiException("Il percorso del file aule.csv non può essere nullo o vuoto.");
+        }
+        this.filePath = filePath.trim();
+        this.strutturaDao = strutturaDao;
+        
+        createCsv(); // Garantisce l'esistenza fisica del file al primo avvio
+    }
+
+    // METODI CRUD
+    
     /**
      * @brief Memorizza un'aula nell'archivio CSV previa verifica di unicità del codice ID.
      *
@@ -56,7 +69,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws EntitaGiaEsistenteException Se il codice univoco dell'aula è già registrato.
      */
     @Override
-    public void save(Aula aula) throws PersistenceException, EntitaGiaEsistenteException {
+    public void save(Aula aula) {
 	// DA IMPLEMENTARE
     }
 
@@ -69,7 +82,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws EntitaNonTrovataException Se il codice dell'aula non risulta presente in archivio.
      */
     @Override
-    public void update(Aula aula) throws PersistenceException, EntitaNonTrovataException {
+    public void update(Aula aula) {
 	// DA IMPLEMENTARE
     }
 
@@ -82,7 +95,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws EntitaNonTrovataException Se il codice non corrisponde ad alcuna aula in archivio.
      */
     @Override
-    public void delete(String id) throws PersistenceException, EntitaNonTrovataException {
+    public void delete(String id) {
 	// DA IMPLEMENTARE
     }
 
@@ -95,7 +108,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws PersistenceException In caso di errore I/O di lettura.
      */
     @Override
-    public Optional<Aula> findById(String id) throws PersistenceException {
+    public Optional<Aula> findById(String id) {
         return Optional.empty();
     }
 
@@ -107,11 +120,11 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws PersistenceException In caso di errore durante la lettura e parsing del file.
      */
     @Override
-    public List<Aula> findAll() throws PersistenceException {
+    public List<Aula> findAll() {
         // DA IMPLEMENTARE
     }
 
-    /* METODI PRIVATI (per il corretto funzionamento della classe) */
+    // METODI PRIVATI
     
     /**
      * @brief Verifica l'esistenza del file su disco e lo inizializza con l'intestazione CSV se assente.
@@ -127,7 +140,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * 
      * @throws PersistenceException In caso di errore di lettura o parsing.
      */
-    private List<Aula> loadListFromCsv() throws PersistenceException {
+    private List<Aula> loadListFromCsv() {
         // DA IMPLEMENTARE
     }
 
@@ -138,7 +151,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * 
      * @throws PersistenceException In caso di errore di scrittura su file.
      */
-    private void saveListToCsv(List<Aula> lista) throws PersistenceException {
+    private void saveListToCsv(List<Aula> lista) {
 	// DA IMPLEMENTARE
     }
 
@@ -149,7 +162,11 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * 
      * @return Set di Strumentazione corrispondenti.
      */
-    private Set<Strumentazione> parseStrumentazioni(String strumentazioniStr) {
+    private Set<Strumentazione> parseStrumentazioni(String strumentazioni) {
+        // DA IMPLEMENTARE
+    }
+    
+    private String formatStrumentazioni(Set<Strumentazione> strumentazioni) {
         // DA IMPLEMENTARE
     }
     

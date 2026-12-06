@@ -60,5 +60,3 @@ public enum Strumentazione {
         return strumentazione;
     }
 }
-
-

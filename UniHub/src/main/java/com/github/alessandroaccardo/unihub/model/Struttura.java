@@ -13,6 +13,8 @@
  */
 package com.github.alessandroaccardo.unihub.model;
 
+import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
+
 /**
  * @class Struttura
  * 
@@ -32,11 +34,11 @@ public abstract class Struttura {
     *
     * @param[in] nome La denominazione della struttura (non null, non vuota).
     *
-    * @throws IllegalArgumentException Se la stringa fornita è null o composta unicamente da spazi vuoti.
+    * @throws DatiNonValidiException Se la stringa fornita è null o composta unicamente da spazi vuoti.
     */
     public Struttura(String nome) {
 	if (nome == null || nome.trim().isEmpty()) {
-	    throw new IllegalArgumentException("Il nome della struttura non può essere vuoto.");
+	    throw new DatiNonValidiException("Il nome della struttura non può essere vuoto.");
 	}
 	
 	this.nome = nome.trim();

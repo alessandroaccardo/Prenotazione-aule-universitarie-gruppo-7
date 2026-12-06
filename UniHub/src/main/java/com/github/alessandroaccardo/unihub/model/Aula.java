@@ -7,6 +7,7 @@
 package com.github.alessandroaccardo.unihub.model;
 
 import com.github.alessandroaccardo.unihub.exception.CapienzaNonValidaException;
+import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Objects;
@@ -24,19 +25,19 @@ public class Aula {
     
     public Aula(Campus campus, Edificio edificio, Piano piano, String nome, String id, int capienza, Set<Strumentazione> strumentazioni, boolean agibile) {
         if (campus == null) {
-            throw new IllegalArgumentException("Il campo non può essere nullo.");
+            throw new DatiNonValidiException("Il campus non può essere nullo.");
         }
         if (edificio == null) {
-            throw new IllegalArgumentException("Il campo non può essere nullo.");
+            throw new DatiNonValidiException("L'edficio non può essere nullo.");
         }
         if (piano == null) {
-            throw new IllegalArgumentException("Il campo non può essere nullo.");
+            throw new DatiNonValidiException("Il piano non può essere nullo.");
         }
         if (nome == null || nome.trim().isEmpty()) {
-            throw new IllegalArgumentException("Il nome dell'aula non può essere nullo o vuoto.");
+            throw new DatiNonValidiException("Il nome dell'aula non può essere nullo o vuoto.");
         }
         if (id == null || id.trim().isEmpty()) {
-            throw new IllegalArgumentException("Il codice univoco dell'aula non può essere nullo o vuoto.");
+            throw new DatiNonValidiException("Il codice univoco dell'aula non può essere nullo o vuoto.");
         }
         if (capienza <= 0) {
             throw new CapienzaNonValidaException("Capienza non valida: il valore deve essere un numero intero strettamente maggiore di 0.");
@@ -97,7 +98,7 @@ public class Aula {
 
     public void setCampus(Campus campus) { // Controlla se e null
         if (campus == null) {
-            throw new IllegalArgumentException("Il campus non può essere nullo.");
+            throw new DatiNonValidiException("Il campus non può essere nullo.");
         }
         
         this.campus = campus;
@@ -105,7 +106,7 @@ public class Aula {
 
     public void setEdificio(Edificio edificio) { // Controlla se è null
         if (edificio == null) {
-            throw new IllegalArgumentException("L'edificio non può essere nullo.");
+            throw new DatiNonValidiException("L'edificio non può essere nullo.");
         }
         
         this.edificio = edificio;
@@ -113,7 +114,7 @@ public class Aula {
 
     public void setPiano(Piano piano) { // Controlla se è null
         if (piano == null) {
-            throw new IllegalArgumentException("Il piano non può essere nullo.");
+            throw new DatiNonValidiException("Il piano non può essere nullo.");
         }
         
         this.piano = piano;
@@ -121,7 +122,7 @@ public class Aula {
     
     public void setNome(String nome) {
         if (nome == null || nome.trim().isEmpty()) { // Controlla se il nome è vuoto o null prima di poterlo salvare con trim
-            throw new IllegalArgumentException("Il nome dell'aula non può essere vuoto."); 
+            throw new DatiNonValidiException("Il nome dell'aula non può essere vuoto."); 
         }
         
         this.nome = nome.trim();
@@ -150,7 +151,7 @@ public class Aula {
     // METODI PER LA GESTIONE DELLE STRUMENTAZIONI
     
     public void addStrumentazione(Strumentazione strumentazione) {
-        if (s != null) {
+        if (strumentazione != null) {
             this.strumentazioni.add(strumentazione);
         }
     }
@@ -162,7 +163,7 @@ public class Aula {
     }
 
     public boolean hasStrumentazione(Strumentazione strumentazione) {
-        return s != null && this.strumentazioni.contains(strumentazione);
+        return strumentazione != null && this.strumentazioni.contains(strumentazione);
     }
 
     // OVERRIDE

@@ -43,6 +43,7 @@ public class StrutturaService {
 	if (strutturaDao == null || aulaService == null) {
 	    // LANCIARE ECCEZIONE ADEGUATA
 	}
+        
 	this.strutturaDao = strutturaDao;
 	this.aulaService = aulaService;
     }

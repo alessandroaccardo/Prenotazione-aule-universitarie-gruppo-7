@@ -22,6 +22,7 @@ public class Piano extends Struttura {
 
     public Piano(String nome) {
         super(nome);
+        
         this.aule = new HashMap<>();
     }
     
@@ -31,7 +32,7 @@ public class Piano extends Struttura {
         return Collections.unmodifiableCollection(aule.values());
     }
     
-    public Optional<Aula> getAulaPerId(String id) {
+    public Optional<Aula> getAulaById(String id) {
 	// DA IMPLEMENTARE
     }
 
@@ -39,7 +40,11 @@ public class Piano extends Struttura {
         // DA  IMPLEMENTARE
     }
     
-    public boolean removeAula(String codice) {
+    public boolean removeAula(Aula aula) {
+        // DA IMPLEMENTARE
+    }
+    
+    public boolean hasAula(String id) {
         // DA IMPLEMENTARE
     }
     

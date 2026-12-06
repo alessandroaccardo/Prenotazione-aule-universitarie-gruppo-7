@@ -21,6 +21,7 @@ import java.util.Objects;
 
 /**
  * @class Docente
+ * 
  * @brief Entità che rappresenta un docente registrato nel sistema UniHub.
  * 
  * @details Garantisce che l'indirizzo e-mail istituzionale funga da chiave primaria immutabile
@@ -76,6 +77,10 @@ public class Docente implements Serializable {
         this.dipartimento = (dipartimento != null) ? dipartimento.trim() : "";  // Assegna stringa vuota se non viene inserito
         this.descrizione = (descrizione != null) ? descrizione.trim() : "";
         this.fotoPath = (fotoPath != null) ? fotoPath.trim() : "";
+    }
+    
+    public Docente(String nome, String cognome, String email) {
+        this(nome, cognome, email, "", "", "");
     }
 
     // GETTER
@@ -171,7 +176,7 @@ public class Docente implements Serializable {
      * @param[in] dipartimento Il nuovo dipartimento (se null o vuoto viene memorizzato come null).
      */
     public void setDipartimento(String dipartimento) {
-        this.dipartimento = (dipartimento == null || dipartimento.trim().isEmpty()) ? null : dipartimento.trim();
+        this.dipartimento = (dipartimento == null || dipartimento.trim().isEmpty()) ? "" : dipartimento.trim();
     }
 
     /**
@@ -180,7 +185,7 @@ public class Docente implements Serializable {
      * @param[in] descrizione La nuova descrizione (se null o vuota viene memorizzata come null).
      */
     public void setDescrizione(String descrizione) {
-        this.descrizione = (descrizione == null || descrizione.trim().isEmpty()) ? null : descrizione.trim();
+        this.descrizione = (descrizione == null || descrizione.trim().isEmpty()) ? "" : descrizione.trim();
     }
 
     /**
@@ -189,7 +194,7 @@ public class Docente implements Serializable {
      * @param[in] percorsoFoto Il nuovo path del file immagine (se null o vuoto viene memorizzato come null).
      */
     public void setFotoPath(String fotoPath) {
-        this.fotoPath = (fotoPath == null || fotoPath.trim().isEmpty()) ? null : fotoPath.trim();
+        this.fotoPath = (fotoPath == null || fotoPath.trim().isEmpty()) ? "" : fotoPath.trim();
     }
     
     // OVERRIDE

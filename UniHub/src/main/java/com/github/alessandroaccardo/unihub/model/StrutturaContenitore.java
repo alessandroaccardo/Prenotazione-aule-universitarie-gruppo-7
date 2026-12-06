@@ -15,6 +15,7 @@ package com.github.alessandroaccardo.unihub.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @class StrutturaContenitore
@@ -37,7 +38,7 @@ public abstract class StrutturaContenitore<T extends Struttura> extends Struttur
     *
     * @param[in] nome La denominazione ufficiale della struttura contenitore (non null, non vuota).
     *
-    * @throws IllegalArgumentException Se la stringa del nome è null o composta unicamente da spazi vuoti.
+    * @throws DatiNonValidiException Se la stringa del nome è null o composta unicamente da spazi vuoti.
     */
     public StrutturaContenitore(String nome) {
 	super(nome);
@@ -54,6 +55,17 @@ public abstract class StrutturaContenitore<T extends Struttura> extends Struttur
     */
     public List<T> getStrutture() {
 	// DA IMPLEMENTARE
+    }
+    
+    /**
+     * @brief Ricerca una sotto-struttura per denominazione (case-insensitive).
+     *
+     * @param[in] nomeStruttura Il nome della sotto-struttura da cercare.
+     * 
+     * @return Optional contenente l'oggetto trovato, o Optional.empty() se assente o parametro non valido.
+     */
+    public Optional<T> getStruttura(String struttura) {
+        // DA IMPLEMENTARE
     }
     
     /**

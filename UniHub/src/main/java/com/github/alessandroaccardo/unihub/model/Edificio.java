@@ -1,5 +1,6 @@
 /**
  * @file Edificio.java
+ * 
  * @brief Definizione della classe che rappresenta un Edificio appartenente a un Campus.
  *
  * @details Un edificio incapsula una collezione ordinata di piani (List<Piano>)
@@ -10,6 +11,7 @@
 package com.github.alessandroaccardo.unihub.model;
 
 import java.util.List;
+import java.util.Optional;
 
 public class Edificio extends StrutturaContenitore<Piano> {
     
@@ -22,7 +24,7 @@ public class Edificio extends StrutturaContenitore<Piano> {
     *
     * @param[in] nome La denominazione ufficiale dell'edificio.
     *
-    * @throws IllegalArgumentException Se la stringa del nome è null o composta unicamente da spazi vuoti.
+    * @throws DatiNonValidiException Se la stringa del nome è null o composta unicamente da spazi vuoti.
     */
     public Edificio(String nome) {
         super(nome);
@@ -37,6 +39,13 @@ public class Edificio extends StrutturaContenitore<Piano> {
     */
     public List<Piano> getPiani() {
         return getStrutture();
+    }
+    
+    /**
+     * @brief Ricerca un edificio all'interno del campus in base al nome (case-insensitive).
+     */
+    public Optional<Piano> getEdificio(String nomePiano) {
+        return getStruttura(nomePiano); // Delega al metodo generico di StrutturaContenitore
     }
 
     /**

@@ -18,6 +18,7 @@ import com.github.alessandroaccardo.unihub.exception.EntitaGiaEsistenteException
 import com.github.alessandroaccardo.unihub.exception.EntitaNonTrovataException;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
 import com.github.alessandroaccardo.unihub.model.Prenotazione;
+import com.github.alessandroaccardo.unihub.model.TipoAttivita;
 import java.util.List;
 
 /**
@@ -37,12 +38,14 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     }
 
     /**
-     * @brief Costruttore con percorso file personalizzato (utilizzato nei Test d'Unità automatizzati).
+     * @brief Costruttore con percorso file personalizzato.
      *
      * @param[in] percorsoFile Il percorso del file CSV su disco.
      */
     public PrenotazioneCsvDao(String filePath) {
         //DA IMPLEMENTARE
+        
+        createCsv(); // Garantisce l'esistenza fisica del file al primo avvio
     }
 
     /**
@@ -110,7 +113,11 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
         return caricaListaDaCsv();
     }
   
-    // METODI PRIVATI PER LA GESTIONE DEL FORMATO E DELL'I/O DEL FILE CSV
+    // METODI PRIVATI
+    
+    /**
+     * @brief Verifica l'esistenza del file su disco e lo inizializza con l'intestazione CSV se assente.
+     */
 
     /**
      * @brief Inizializza il file CSV inserendo l'intestazione se assente su disco.
@@ -131,6 +138,14 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      */
     private void saveListToCsv(List<Prenotazione> lista) throws PersistenceException {
        //DA IMPLEMENTARE
+    }
+    
+    private TipoAttivita parseTipoAttivita(String attivita) {
+        // DA IMPLEMENTARE
+    }
+    
+    private TipoAttivita formatTipoAttivita(String attivita) {
+        // DA IMPLEMENTARE
     }
     
 }
