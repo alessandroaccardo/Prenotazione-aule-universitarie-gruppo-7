@@ -33,7 +33,7 @@ public interface Dao<T, K> {
     /**
     * @brief Memorizza una nuova entità nell'archivio di persistenza.
     *
-    * @param[in] entita L'oggetto di dominio da salvare (non null).
+    * @param entita L'oggetto di dominio da salvare (non null).
     * 
     * @throws PersistenceException Se si verifica un errore durante l'operazione di I/O su file.
     * @throws EntitaGiaEsistenteException Se esiste già un'entità nell'archivio con la medesima chiave primaria.
@@ -43,7 +43,7 @@ public interface Dao<T, K> {
     /**
     * @brief Aggiorna lo stato di un'entità già esistente nell'archivio di persistenza.
     *
-    * @param[in] entita L'oggetto di dominio aggiornato contenente la chiave primaria (non null).
+    * @param entita L'oggetto di dominio aggiornato contenente la chiave primaria (non null).
     * 
     * @throws PersistenceException Se si verifica un errore durante l'operazione di I/O su file.
     * @throws EntitaNonTrovataException Se l'entità da aggiornare non viene trovata nell'archivio.
@@ -53,7 +53,7 @@ public interface Dao<T, K> {
     /**
     * @brief Rimuove un'entità dall'archivio di persistenza tramite il suo identificativo univoco.
     *
-    * @param[in] id La chiave primaria dell'entità da eliminare (non null).
+    * @param id La chiave primaria dell'entità da eliminare (non null).
     * 
     * @throws PersistenceException Se si verifica un errore durante l'operazione di I/O su file.
     * @throws EntitaNonTrovataException Se la chiave fornita non corrisponde ad alcuna entità in archivio.
@@ -63,7 +63,7 @@ public interface Dao<T, K> {
     /**
     * @brief Ricerca un'entità specifica nell'archivio tramite la sua chiave primaria.
     *
-    * @param[in] id La chiave primaria da cercare.
+    * @param id La chiave primaria da cercare.
     * 
     * @return Optional contenente l'entità T se trovata, oppure Optional.empty() se inesistente.
     * 

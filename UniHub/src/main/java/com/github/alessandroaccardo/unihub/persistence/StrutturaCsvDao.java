@@ -39,7 +39,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     /**
     * @brief Costruttore con percorso file personalizzato.
     *
-    * @param[in] filePath Il percorso del file di persistenza su disco (non null, non vuoto).
+    * @param filePath Il percorso del file di persistenza su disco (non null, non vuoto).
     */
     public StrutturaCsvDao(String filePath) {
 	// DA IMPLEMENTARE CONTROLLO
@@ -51,7 +51,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     /**
     * @brief Memorizza un nuovo Campus nell'archivio locale.
     *
-    * @param[in] campus L'oggetto Campus da salvare (non null).
+    * @param campus L'oggetto Campus da salvare (non null).
     * 
     * @throws PersistenceException In caso di errori I/O di scrittura su disco.
     * @throws EntitaGiaEsistenteException Se esiste già un Campus registrato con lo stesso nome.
@@ -64,7 +64,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     /**
     * @brief Aggiorna lo stato di un Campus esistente (inclusi i suoi edifici e piani) nell'archivio.
     *
-    * @param[in] campus L'oggetto Campus aggiornato (non null).
+    * @param campus L'oggetto Campus aggiornato (non null).
     * 
     * @throws PersistenceException In caso di errore durante il salvataggio su file.
     * @throws EntitaNonTrovataException Se il Campus non risulta presente nell'archivio.
@@ -77,7 +77,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     /**
     * @brief Rimuove un Campus dall'archivio locale e, a cascata, l'intera sua gerarchia.
     *
-    * @param[in] nomeCampus Il nome del Campus da eliminare.
+    * @param id Il nome del Campus da eliminare.
     * 
     * @throws PersistenceException In caso di errori durante la scrittura del file aggiornato.
     * @throws EntitaNonTrovataException Se il Campus richiesto non esiste in archivio.
@@ -90,7 +90,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     /**
     * @brief Cerca un Campus specifico tramite il suo nome identificativo (chiave primaria).
     *
-    * @param[in] nomeCampus Il nome del Campus da cercare.
+    * @param id Il nome del Campus da cercare.
     * 
     * @return Optional contenente il Campus se trovato, oppure Optional.empty() se inesistente.
     * 
@@ -124,6 +124,10 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     
     /**
     * @brief Legge e deserializza dal file la collezione completa dei Campus.
+    *
+    * @return Lista dei Campus letti dal file.
+    *
+    * @throws PersistenceException In caso di errore di lettura o parsing.
     */
     private List<Campus> loadListFromCsv() throws PersistenceException {
 	// DA IMPLEMENTARE
@@ -131,6 +135,10 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     
     /**
     * @brief Serializza e sovrascrive la lista aggiornata di Campus sul file locale.
+    *
+    * @param lista Lista dei Campus da serializzare su file.
+    *
+    * @throws PersistenceException In caso di errore di scrittura su file.
     */
     private void saveListToCsv(List<Campus> lista) throws PersistenceException {
 	// DA IMPLEMENTARE

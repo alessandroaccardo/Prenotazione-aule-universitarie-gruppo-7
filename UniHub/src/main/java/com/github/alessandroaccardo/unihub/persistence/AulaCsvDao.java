@@ -1,10 +1,15 @@
 /**
  * @file AulaCsvDao.java
  * 
- * @brief Interfaccia generica per il salvataggio e la lettura.
+ * @brief Implementazione del DAO per la persistenza su file CSV dell'anagrafica delle aule.
  *
  * @details Realizza l'interfaccia generica Dao<Aula, String> per il salvataggio e la lettura
  * delle aule su file locale in formato CSV.
+ * 
+ * @see com.github.alessandroaccardo.unihub.persistence.Dao
+ * @see com.github.alessandroaccardo.unihub.model.Aula
+ * @see com.github.alessandroaccardo.unihub.model.Campus
+ * @see com.github.alessandroaccardo.unihub.exception.PersistenceException
  * 
  * @author Francesco D'Amora
  */
@@ -47,6 +52,11 @@ public class AulaCsvDao implements Dao<Aula, String> {
 
     /**
      * @brief Costruttore completo che accetta percorso custom e DAO strutture (utilizzato anche nei test JUnit).
+     *
+     * @param filePath Percorso del file CSV su disco.
+     * @param strutturaDao DAO per il recupero delle strutture gerarchiche.
+     *
+     * @throws DatiNonValidiException Se il percorso del file è nullo o vuoto.
      */
     public AulaCsvDao(String filePath, Dao<Campus, String> strutturaDao) {
         if (filePath == null || filePath.trim().isEmpty()) {
@@ -63,7 +73,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
     /**
      * @brief Memorizza un'aula nell'archivio CSV previa verifica di unicità del codice ID.
      *
-     * @param[in] aula L'oggetto Aula da salvare (non null).
+     * @param aula L'oggetto Aula da salvare (non null).
      * 
      * @throws PersistenceException In caso di errori I/O di scrittura su disco.
      * @throws EntitaGiaEsistenteException Se il codice univoco dell'aula è già registrato.
@@ -76,7 +86,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
     /**
      * @brief Aggiorna i dati di un'aula esistente mantenendo il codice ID inalterato.
      *
-     * @param[in] aula L'oggetto Aula aggiornato (non null).
+     * @param aula L'oggetto Aula aggiornato (non null).
      * 
      * @throws PersistenceException In caso di errori di scrittura su file.
      * @throws EntitaNonTrovataException Se il codice dell'aula non risulta presente in archivio.
@@ -89,7 +99,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
     /**
      * @brief Rimuove un'aula dall'archivio CSV tramite il suo codice univoco.
      *
-     * @param[in] id Il codice identificativo dell'aula da eliminare.
+     * @param id Il codice identificativo dell'aula da eliminare.
      * 
      * @throws PersistenceException In caso di errori durante la riscrittura del file CSV.
      * @throws EntitaNonTrovataException Se il codice non corrisponde ad alcuna aula in archivio.
@@ -102,7 +112,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
     /**
      * @brief Cerca un'aula specifica nell'archivio CSV tramite il suo codice univoco.
      *
-     * @param[in] id Il codice dell'aula da cercare.
+     * @param id Il codice dell'aula da cercare.
      * 
      * @return Optional contenente l'Aula se trovata, oppure Optional.empty() se inesistente.
      * @throws PersistenceException In caso di errore I/O di lettura.
@@ -147,7 +157,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
     /**
      * @brief Scrive l'intera lista di aule sul file CSV sovrascrivendone il contenuto.
      *
-     * @param[in] lista Lista delle aule da serializzare su file.
+     * @param lista Lista delle aule da serializzare su file.
      * 
      * @throws PersistenceException In caso di errore di scrittura su file.
      */
@@ -158,14 +168,21 @@ public class AulaCsvDao implements Dao<Aula, String> {
     /**
      * @brief Deserializza l'insieme delle dotazioni strumentali dalla rappresentazione testuale CSV.
      *
-     * @param[in] strumentazioniStr Stringa contenente le costanti Strumentazione separate da virgola.
+     * @param strumentazioni Stringa contenente le costanti Strumentazione separate da virgola.
      * 
      * @return Set di Strumentazione corrispondenti.
      */
     private Set<Strumentazione> parseStrumentazioni(String strumentazioni) {
         // DA IMPLEMENTARE
     }
-    
+
+    /**
+     * @brief Serializza l'insieme delle dotazioni strumentali in formato testuale per la scrittura su CSV.
+     *
+     * @param strumentazioni Insieme delle dotazioni strumentali dell'aula.
+     * 
+     * @return Stringa formattata pronta per essere salvata nella colonna CSV.
+     */
     private String formatStrumentazioni(Set<Strumentazione> strumentazioni) {
         // DA IMPLEMENTARE
     }

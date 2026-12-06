@@ -40,7 +40,7 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
     /**
      * @brief Ricerca l'operatore unico confrontando lo username fornito con le credenziali a file.
      *
-     * @param[in] username Lo username dell'operatore da verificare.
+     * @param username Lo username dell'operatore da verificare.
      *
      * @return Optional contenente l'Operatore se trovato, Optional.empty() altrimenti.
      *
@@ -66,6 +66,8 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
     /**
      * @brief Operazione disabilitata: il file delle credenziali è fornito a corredo ed è in sola lettura.
      *
+     * @param x L'operatore da salvare (ignorato).
+     *
      * @throws UnsupportedOperationException Sempre.
      */
     @Override
@@ -76,6 +78,8 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
     /**
      * @brief Operazione disabilitata: il file delle credenziali è fornito a corredo ed è in sola lettura.
      *
+     * @param x L'operatore da aggiornare (ignorato).
+     *
      * @throws UnsupportedOperationException Sempre.
      */
     @Override
@@ -85,6 +89,8 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
 
     /**
      * @brief Operazione disabilitata: il file delle credenziali è fornito a corredo ed è in sola lettura.
+     *
+     * @param x Lo username dell'operatore da eliminare (ignorato).
      *
      * @throws UnsupportedOperationException Sempre.
      */

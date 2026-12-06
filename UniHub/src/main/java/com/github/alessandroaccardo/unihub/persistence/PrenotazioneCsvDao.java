@@ -20,6 +20,7 @@ import com.github.alessandroaccardo.unihub.exception.PersistenceException;
 import com.github.alessandroaccardo.unihub.model.Prenotazione;
 import com.github.alessandroaccardo.unihub.model.TipoAttivita;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @class PrenotazioneCsvDao
@@ -40,7 +41,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     /**
      * @brief Costruttore con percorso file personalizzato.
      *
-     * @param[in] percorsoFile Il percorso del file CSV su disco.
+     * @param filePath Il percorso del file CSV su disco.
      */
     public PrenotazioneCsvDao(String filePath) {
         //DA IMPLEMENTARE
@@ -49,9 +50,9 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     }
 
     /**
-     * @brief Memorizza una nuova prenotazione nell'archivio CSV .
+     * @brief Memorizza una nuova prenotazione nell'archivio CSV.
      *
-     * @param[in] prenotazione L'oggetto Prenotazione da salvare (non null).
+     * @param prenotazione L'oggetto Prenotazione da salvare (non null).
      * 
      * @throws PersistenceException In caso di errori I/O di scrittura su disco.
      * @throws EntitaGiaEsistenteException Se l'ID univoco della prenotazione risulta già presente.
@@ -64,7 +65,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     /**
      * @brief Aggiorna i dati di una prenotazione esistente mantenendo l'ID univoco inalterato.
      *
-     * @param[in] prenotazione L'oggetto Prenotazione aggiornato (non null).
+     * @param prenotazione L'oggetto Prenotazione aggiornato (non null).
      * 
      * @throws PersistenceException In caso di errori di scrittura su file.
      * @throws EntitaNonTrovataException Se l'ID della prenotazione non viene trovato nell'archivio.
@@ -77,7 +78,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     /**
      * @brief Rimuove una singola prenotazione dall'archivio CSV tramite il suo ID univoco.
      *
-     * @param[in] id L'identificativo univoco della prenotazione da eliminare.
+     * @param id L'identificativo univoco della prenotazione da eliminare.
      * 
      * @throws PersistenceException In caso di errori durante la riscrittura del file.
      * @throws EntitaNonTrovataException Se l'ID non corrisponde ad alcuna prenotazione in archivio.
@@ -90,7 +91,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     /**
      * @brief Cerca una prenotazione specifica nell'archivio CSV tramite il suo ID univoco.
      *
-     * @param[in] id L'ID della prenotazione da cercare.
+     * @param id L'ID della prenotazione da cercare.
      * 
      * @return Optional contenente la Prenotazione se trovata, oppure Optional.empty() se inesistente.
      * 
@@ -114,13 +115,9 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     }
   
     // METODI PRIVATI
-    
-    /**
-     * @brief Verifica l'esistenza del file su disco e lo inizializza con l'intestazione CSV se assente.
-     */
 
     /**
-     * @brief Inizializza il file CSV inserendo l'intestazione se assente su disco.
+     * @brief Verifica l'esistenza del file su disco e lo inizializza con l'intestazione CSV se assente.
      */
     private void createCsv() {
        //DA IMPLEMENTARE
@@ -128,6 +125,10 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
 
     /**
      * @brief Legge e ricostruisce la lista di oggetti Prenotazione dal file CSV.
+     *
+     * @return Lista delle prenotazioni lette dal file.
+     *
+     * @throws PersistenceException In caso di errore di lettura o parsing.
      */
     private List<Prenotazione> loadListFromCsv() throws PersistenceException {
        //DA IMPLEMENTARE
@@ -135,18 +136,35 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
 
     /**
      * @brief Scrive l'intera lista di prenotazioni sul file CSV sovrascrivendone il contenuto.
+     *
+     * @param lista Lista delle prenotazioni da serializzare su file.
+     *
+     * @throws PersistenceException In caso di errore di scrittura su file.
      */
     private void saveListToCsv(List<Prenotazione> lista) throws PersistenceException {
        //DA IMPLEMENTARE
     }
-    
+
+    /**
+     * @brief Converte la rappresentazione testuale letta dal CSV nella corrispondente costante TipoAttivita.
+     *
+     * @param attivita Stringa rappresentante il tipo di attività.
+     *
+     * @return La costante TipoAttivita corrispondente.
+     */
     private TipoAttivita parseTipoAttivita(String attivita) {
         // DA IMPLEMENTARE
     }
-    
+
+    /**
+     * @brief Formatta la tipologia di attività per la serializzazione nel file CSV.
+     *
+     * @param attivita Stringa rappresentante il tipo di attività da formattare.
+     *
+     * @return La costante TipoAttivita formattata.
+     */
     private TipoAttivita formatTipoAttivita(String attivita) {
         // DA IMPLEMENTARE
     }
     
 }
-    

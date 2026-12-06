@@ -39,7 +39,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
     /**
      * @brief Costruttore che accetta un percorso personalizzato del file CSV (utilizzato anche nei test JUnit).
      *
-     * @param[in] percorsoFile Il percorso relativo o assoluto del file CSV dei docenti.
+     * @param filePath Il percorso relativo o assoluto del file CSV dei docenti.
      * @throws DatiNonValidiException Se il percorso fornito è nullo o vuoto.
      */
     public DocenteCsvDao(String filePath) {
@@ -55,7 +55,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
     /**
      * @brief Memorizza un nuovo docente nell'archivio CSV previa verifica di unicità dell'e-mail.
      *
-     * @param[in] docente L'oggetto Docente da salvare (non null).
+     * @param docente L'oggetto Docente da salvare (non null).
      * 
      * @throws PersistenceException In caso di errori I/O durante la scrittura su disco.
      * @throws EntitaGiaEsistenteException Se l'e-mail del docente risulta già registrata.
@@ -68,7 +68,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
     /**
      * @brief Aggiorna le informazioni anagrafiche di un docente esistente mantenendo l'e-mail inalterata.
      *
-     * @param[in] docente L'oggetto Docente aggiornato (non null).
+     * @param docente L'oggetto Docente aggiornato (non null).
      * 
      * @throws PersistenceException In caso di errore I/O durante il salvataggio.
      * @throws EntitaNonTrovataException Se l'e-mail del docente non risulta presente nell'archivio.
@@ -81,7 +81,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
     /**
      * @brief Rimuove un docente dall'archivio CSV tramite la sua e-mail.
      *
-     * @param[in] email L'e-mail del docente da eliminare.
+     * @param email L'e-mail del docente da eliminare.
      * 
      * @throws PersistenceException In caso di errori durante la riscrittura del file CSV.
      * @throws EntitaNonTrovataException Se l'e-mail non corrisponde ad alcun docente in archivio.
@@ -94,7 +94,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
     /**
      * @brief Cerca un docente specifico nell'archivio CSV tramite la sua e-mail istituzionale.
      *
-     * @param[in] email L'e-mail del docente da cercare.
+     * @param email L'e-mail del docente da cercare.
      * 
      * @return Optional contenente il Docente se trovato, oppure Optional.empty() se inesistente.
      * @throws PersistenceException In caso di errore I/O durante la lettura del file.
@@ -137,7 +137,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
     /**
      * @brief Scrive l'intera lista dei docenti sul file CSV sovrascrivendone il contenuto.
      *
-     * @param[in] lista Lista dei docenti da serializzare su file.
+     * @param lista Lista dei docenti da serializzare su file.
      * 
      * @throws PersistenceException In caso di errore di scrittura su file.
      */
