@@ -17,6 +17,7 @@ import java.util.List;
 
 /**
  * @class DocenteService
+ * 
  * @brief Servizio di dominio per la gestione dei docenti del dipartimento.
  *
  * @details Controlla l'unicità dell'e-mail, l'ordinamento per cognome e nome, la ricerca testuale
@@ -44,6 +45,7 @@ public class DocenteService {
      * caratteri alfabetici, spazi o apostrofi (escludendo cifre o caratteri speciali).
      *
      * @param[in] valore Stringa da verificare (nome o cognome del docente).
+     * 
      * @return true se il valore rispetta i vincoli sintattici; false altrimenti.
      */
     public boolean isNomeCognomeValido(String valore) {
@@ -57,6 +59,7 @@ public class DocenteService {
      * con il dominio di ateneo ("@unisa.it").
      *
      * @param[in] email Indirizzo e-mail istituzionale da validare.
+     * 
      * @return true se l'e-mail è sintatticamente valida; false altrimenti.
      */
     public boolean isEmailValida(String email) {
@@ -68,10 +71,11 @@ public class DocenteService {
      *
      * @details L'e-mail istituzionale funge da codice identificativo univoco del docente.
      *
-     * @param[in] emailIstituzionale E-mail istituzionale da cercare nell'archivio.
+     * @param[in] email E-mail istituzionale da cercare nell'archivio.
+     * 
      * @return true se l'e-mail è già presente; false altrimenti.
      */
-    public boolean existsEmail(String emailIstituzionale) {
+    public boolean existsEmail(String email) {
         // DA IMPLEMENTARE
     }
 
@@ -82,7 +86,9 @@ public class DocenteService {
      * poi inserisce il docente e salva l'archivio su file locale.
      *
      * @param[in] docente Entità Docente da aggiungere.
+     * 
      * @return Il docente salvato nell'archivio.
+     * 
      * @throws IllegalArgumentException Se i dati non sono validi o l'e-mail è già presente.
      */
     public Docente addDocente(Docente docente) {
@@ -97,7 +103,9 @@ public class DocenteService {
      * prenotazioni già presenti in agenda.
      *
      * @param[in] docenteModificato Entità Docente contenente i dati modificati.
+     * 
      * @return Il docente modificato.
+     * 
      * @throws IllegalArgumentException Se i campi obbligatori non sono validi o il docente non esiste.
      */
     public Docente editDocente(Docente docenteModificato) {
@@ -112,7 +120,7 @@ public class DocenteService {
      *
      * @param[in] emailIstituzionale Identificativo (e-mail istituzionale) del docente da eliminare.
      */
-    public void removeDocente(String emailIstituzionale) {
+    public void removeDocente(String email) {
 	// DA IMPLEMENTARE
     }
 
@@ -122,10 +130,11 @@ public class DocenteService {
      * @details Esegue un confronto parziale e case-insensitive su cognome ed e-mail;
      * se la chiave è nulla o vuota restituisce l'intero elenco ordinato.
      *
-     * @param[in] chiave Chiave di ricerca (cognome o e-mail istituzionale).
+     * @param[in] id Chiave di ricerca (cognome o e-mail istituzionale).
+     * 
      * @return Lista dei docenti corrispondenti ai criteri di ricerca.
      */
-    public List<Docente> findDocente(String chiave) {
+    public List<Docente> findDocente(String id) {
         // DA IMPLEMENTARE
     }
 
@@ -144,11 +153,12 @@ public class DocenteService {
      * @brief Restituisce i docenti disponibili in una determinata data e fascia oraria.
      *
      * @details Esclude i docenti che risultano già impegnati in altre prenotazioni sovrapposte
-     * nello stesso giorno e nella stessa fascia oraria (UC10, FI4.10, NF5).
+     * nello stesso giorno e nella stessa fascia oraria.
      *
      * @param[in] data Data della prenotazione.
      * @param[in] oraInizio Ora di inizio della fascia oraria.
      * @param[in] oraFine Ora di fine della fascia oraria.
+     * 
      * @return Lista dei docenti liberi nell'intervallo indicato.
      */
     public List<Docente> getDocentiDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine) {

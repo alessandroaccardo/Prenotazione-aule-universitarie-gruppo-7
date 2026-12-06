@@ -1,5 +1,6 @@
 /**
  * @file EntitaGiaEsistenteException.java
+ * 
  * @brief Definizione dell'eccezione lanciata in caso di tentata duplicazione di una chiave primaria.
  *
  * @details Viene sollevata dallo strato dei servizi applicativi (Service Layer) quando si tenta
@@ -15,6 +16,7 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class EntitaGiaEsistenteException
+ * 
  * @brief Eccezione lanciata per violazione dei vincoli di unicità delle entità di dominio.
  */
 public class EntitaGiaEsistenteException extends UniHubException {
@@ -23,7 +25,7 @@ public class EntitaGiaEsistenteException extends UniHubException {
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public EntitaGiaEsistenteException() {
 	super(MESSAGGIO_DEFAULT);
@@ -41,7 +43,7 @@ public class EntitaGiaEsistenteException extends UniHubException {
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */

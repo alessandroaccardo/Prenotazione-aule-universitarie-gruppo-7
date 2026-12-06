@@ -1,5 +1,6 @@
 /**
  * @file PrenotazioneScadutaException.java
+ * 
  * @brief Definizione dell'eccezione per tentativi di salvataggio di prenotazioni con orario d'inizio ormai trascorso.
  *
  * @details Viene sollevata dallo strato dei servizi applicativi (PrenotazioneService) quando, al momento della
@@ -16,6 +17,7 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class PrenotazioneScadutaException
+ * 
  * @brief Eccezione lanciata per prenotazioni la cui fascia oraria d'inizio è già trascorsa.
  */
 public class PrenotazioneScadutaException extends UniHubException {
@@ -24,7 +26,7 @@ public class PrenotazioneScadutaException extends UniHubException {
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public PrenotazioneScadutaException() {
 	super(MESSAGGIO_DEFAULT);
@@ -42,7 +44,7 @@ public class PrenotazioneScadutaException extends UniHubException {
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */

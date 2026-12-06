@@ -1,5 +1,6 @@
 /**
  * @file UniHubException.java
+ * 
  * @brief Definizione della superclasse radice per la gerarchia delle eccezioni del sistema UniHub.
  *
  * @details Rappresenta l'astrazione di livello più alto per tutte le eccezioni personalizzate di dominio.
@@ -12,9 +13,10 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class UniHubException
+ * 
  * @brief Superclasse base ed eccezione di dominio non controllata per l'intero sistema.
  *
- * Fornisce i costruttori per la gestione dei messaggi descrittivi e del concatenamento
+ * @details Fornisce i costruttori per la gestione dei messaggi descrittivi e del concatenamento
  * delle eccezioni.
  */
 public class UniHubException extends RuntimeException {
@@ -22,7 +24,7 @@ public class UniHubException extends RuntimeException {
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public UniHubException() {
     }
@@ -39,7 +41,7 @@ public class UniHubException extends RuntimeException {
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */

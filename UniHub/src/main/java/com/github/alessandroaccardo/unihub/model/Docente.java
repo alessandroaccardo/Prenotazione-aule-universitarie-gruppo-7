@@ -29,18 +29,18 @@ import java.util.Objects;
  */
 public class Docente implements Serializable {
     
-    /** Espressione regolare per la validazione di nome e cognome (lettere, accenti, spazi, apostrofi). */
+    /* Espressione regolare per la validazione di nome e cognome (lettere, accenti, spazi, apostrofi). */
     private static final String REGEX_NOME_COGNOME = "^[a-zA-ZÀ-ÿ'\\s]+$";
 
-    /** Espressione regolare per la validazione del formato e-mail istituzionale @unisa.it . */
+    /* Espressione regolare per la validazione del formato e-mail istituzionale @unisa.it . */
     private static final String REGEX_EMAIL = "^[a-zA-Z0-9._-]+@unisa\\.it$";
-
-    private final String email;
+    
     private String nome;
     private String cognome;
+    private final String email; // Non modificabile in quanto funge da ID univoco
     private String dipartimento;
     private String descrizione;
-    private String percorsoFoto;
+    private String fotoPath;
 
     /**
      * @brief Costruttore completo per l'inizializzazione di un nuovo Docente.
@@ -48,38 +48,38 @@ public class Docente implements Serializable {
      * @details Valida sintatticamente i campi obbligatori (nome, cognome, email istituzionale)
      * e normalizza gli eventuali campi facoltativi (dipartimento, descrizione, percorsoFoto).
      * 
-     * @param[in] email Indirizzo e-mail istituzionale univoco (deve terminare con @unisa.it).
      * @param[in] nome Nome del docente (non vuoto, solo caratteri alfabetici, spazi o apostrofi).
      * @param[in] cognome Cognome del docente (non vuoto, solo caratteri alfabetici, spazi o apostrofi).
+     * @param[in] email Indirizzo e-mail istituzionale univoco.
      * @param[in] dipartimento Dipartimento di appartenenza (facoltativo, può essere null o vuoto).
      * @param[in] descrizione Note descrittive sul docente (facoltativo, può essere null o vuoto).
-     * @param[in] percorsoFoto Percorso sul file system dell'immagine profilo (facoltativo, può essere null o vuoto).
+     * @param[in] fotoPath Percorso sul file system dell'immagine profilo (facoltativo, può essere null o vuoto).
      * 
-     * @throws FormatoEmailNonValidoException Se email, nome o cognome non rispettano i vincoli sintattici.
+     * @throws FormatoEmailNonValidoException Se email non rispetta i vincoli sintattici.
+     * @throws CaratteriNonValidiException Se nome non rispetta i vincoli sintattici.
+     * @throws CaratteriNonValidiException Se cognome non rispetta i vincoli sintattici.
      */
-    public Docente(String email, String nome, String cognome, String dipartimento, String descrizione, String percorsoFoto) {
-        if (email == null || !email.trim().toLowerCase().matches(REGEX_EMAIL)) {
-            throw new FormatoEmailNonValidoException("Formato e-mail non valido: deve essere un indirizzo @unisa.it.");
+    public Docente(String nome, String cognome, String email, String dipartimento, String descrizione, String fotoPath) {
+        if (nome == null || !nome.trim().matches(REGEX_NOME_COGNOME)) {
+            throw new CaratteriNonValidiException("Caratteri non validi nel nome docente: campo null o caratteri speciali vietati.");
         }
-        this.email = email.trim().toLowerCase();
+        if (cognome == null || !cognome.trim().matches(REGEX_NOME_COGNOME)) {
+            throw new CaratteriNonValidiException("Caratteri non validi nel cognome docente: campo null o caratteri speciali vietati.");
+        }
+        if (email == null || !email.trim().toLowerCase().matches(REGEX_EMAIL)) {
+            throw new FormatoEmailNonValidoException("Formato e-mail non valido: campo vuoto o caratteri speciali vietati.");
+        }
+        
         this.nome = nome.trim();
         this.cognome = cognome.trim();
-        this.dipartimento = (dipartimento != null) ? dipartimento.trim() : "";
-        this.percorsoFoto = (percorsoFoto != null) ? percorsoFoto.trim() : "";
+        this.email = email.trim().toLowerCase();    // Salviamo l'e-mail in minuscolo, eliminando gli spazi in eccesso
+        this.dipartimento = (dipartimento != null) ? dipartimento.trim() : "";  // Assegna stringa vuota se non viene inserito
         this.descrizione = (descrizione != null) ? descrizione.trim() : "";
-
-        
+        this.fotoPath = (fotoPath != null) ? fotoPath.trim() : "";
     }
 
-    /**
-     * @brief Restituisce l'indirizzo e-mail istituzionale univoco del docente.
-     * 
-     * @return La stringa contenente l'e-mail istituzionale in minuscolo.
-     */
-    public String getEmail() {
-        return email;
-    }
-
+    // GETTER
+    
     /**
      * @brief Restituisce il nome del docente.
      * 
@@ -90,6 +90,53 @@ public class Docente implements Serializable {
     }
 
     /**
+     * @brief Restituisce il cognome del docente.
+     * 
+     * @return La stringa contenente il cognome.
+     */
+    public String getCognome() {
+        return cognome;
+    }
+    
+    /**
+     * @brief Restituisce l'indirizzo e-mail istituzionale univoco del docente.
+     * 
+     * @return La stringa contenente l'e-mail istituzionale in minuscolo.
+     */
+    public String getEmail() {
+        return email;
+    }
+    
+    /**
+     * @brief Restituisce il dipartimento di appartenenza del docente.
+     * 
+     * @return Il nome del dipartimento, oppure null se non specificato.
+     */
+    public String getDipartimento() {
+        return dipartimento;
+    }
+    
+    /**
+     * @brief Restituisce la descrizione o note professionali del docente.
+     * 
+     * @return La stringa descrittiva, oppure null se non presente.
+     */
+    public String getDescrizione() {
+        return descrizione;
+    }
+    
+    /**
+     * @brief Restituisce il percorso sul file system dell'immagine profilo del docente.
+     * 
+     * @return Il path dell'immagine profilo, oppure null se non impostata.
+     */
+    public String getFotoPath() {
+        return fotoPath;
+    }
+    
+    // SETTER
+    
+    /**
      * @brief Aggiorna il nome del docente previa validazione sintattica.
      * 
      * @param[in] nome Il nuovo nome (non null, non vuoto, solo lettere, spazi e apostrofi).
@@ -98,18 +145,10 @@ public class Docente implements Serializable {
      */
     public void setNome(String nome) {
         if (nome == null || nome.trim().isEmpty() || !nome.trim().matches(REGEX_NOME_COGNOME)) {
-            throw new CaratteriNonValidiException("Caratteri non validi nel nome del docente.");
+            throw new CaratteriNonValidiException("Caratteri non validi nel nome docente: campo vuoto, null o caratteri speciali vietati.");
         }
+        
         this.nome = nome.trim();
-    }
-
-    /**
-     * @brief Restituisce il cognome del docente.
-     * 
-     * @return La stringa contenente il cognome.
-     */
-    public String getCognome() {
-        return cognome;
     }
 
     /**
@@ -121,18 +160,9 @@ public class Docente implements Serializable {
      */
     public void setCognome(String cognome) {
         if (cognome == null || cognome.trim().isEmpty() || !cognome.trim().matches(REGEX_NOME_COGNOME)) {
-            throw new CaratteriNonValidiException("Caratteri non validi nel cognome del docente.");
+            throw new CaratteriNonValidiException("Caratteri non validi nel cognome docente: campo vuoto, null o caratteri speciali vietati.");
         }
         this.cognome = cognome.trim();
-    }
-
-    /**
-     * @brief Restituisce il dipartimento di appartenenza del docente.
-     * 
-     * @return Il nome del dipartimento, oppure null se non specificato.
-     */
-    public String getDipartimento() {
-        return dipartimento;
     }
 
     /**
@@ -145,14 +175,6 @@ public class Docente implements Serializable {
     }
 
     /**
-     * @brief Restituisce la descrizione o note professionali del docente.
-     * @return La stringa descrittiva, oppure null se non presente.
-     */
-    public String getDescrizione() {
-        return descrizione;
-    }
-
-    /**
      * @brief Aggiorna la descrizione del docente.
      * 
      * @param[in] descrizione La nuova descrizione (se null o vuota viene memorizzata come null).
@@ -162,23 +184,15 @@ public class Docente implements Serializable {
     }
 
     /**
-     * @brief Restituisce il percorso sul file system dell'immagine profilo del docente.
-     * 
-     * @return Il path dell'immagine profilo, oppure null se non impostata.
-     */
-    public String getPercorsoFoto() {
-        return percorsoFoto;
-    }
-
-    /**
      * @brief Aggiorna il percorso dell'immagine profilo del docente.
      * 
      * @param[in] percorsoFoto Il nuovo path del file immagine (se null o vuoto viene memorizzato come null).
      */
-    public void setPercorsoFoto(String percorsoFoto) {
-        this.percorsoFoto = (percorsoFoto == null || percorsoFoto.trim().isEmpty()) ? null : percorsoFoto.trim();
+    public void setFotoPath(String fotoPath) {
+        this.fotoPath = (fotoPath == null || fotoPath.trim().isEmpty()) ? null : fotoPath.trim();
     }
-
+    
+    // OVERRIDE
     
     /**
      * @brief Verifica l'uguaglianza logica tra due docenti basandosi sull'e-mail istituzionale.
@@ -206,7 +220,7 @@ public class Docente implements Serializable {
     }
 
     /**
-     * @brief Restituisce la rappresentazione testuale del docente per i componenti JavaFX.
+     * @brief Restituisce la rappresentazione testuale del docente per i componenti grafici.
      * 
      * @return Una stringa nel formato "Cognome Nome (email)" (es. "Rossi Mario (m.rossi@unisa.it)").
      */
@@ -214,5 +228,6 @@ public class Docente implements Serializable {
     public String toString() {
         return cognome + " " + nome + " (" + email + ")";
     }
+    
 }
 

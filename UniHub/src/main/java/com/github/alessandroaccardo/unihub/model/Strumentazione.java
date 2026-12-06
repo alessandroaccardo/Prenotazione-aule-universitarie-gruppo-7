@@ -5,7 +5,7 @@
  * 
  * @details Rappresenta l'insieme finito delle apparecchiature tecniche e multimediali associabili
  * a un'aula universitaria (Proiettore, Impianto audio, Prese elettriche), fornendo una
- * rappresentazione testuale formattata per i componenti dell'interfaccia grafica JavaFX.
+ * rappresentazione testuale formattata per i componenti dell'interfaccia grafica.
  * 
  * @see com.github.alessandroaccardo.unihub.model.Aula
  * 
@@ -21,22 +21,21 @@ package com.github.alessandroaccardo.unihub.model;
  * @details Ogni costante incapsula la propria descrizione testuale leggibile, restituita
  * nativamente dal metodo toString() per popolare checkbox, menu a tendina e schede
  * di dettaglio nell'interfaccia grafica.
- * Le enumerazioni in Java implementano nativamente java.io.Serializable.
  */
 public enum Strumentazione {
     PROIETTORE("Proiettore"),
     IMPIANTO_AUDIO("Impianto audio"),
     PRESE_ELETTRICHE("Prese elettriche");
 
-    private final String descrizione;
+    private final String strumentazione;
 
     /**
      * @brief Costruttore privato dell'enumerazione.
      * 
-     * @param[in] descrizione L'etichetta testuale leggibile associata alla dotazione strumentale.
+     * @param[in] strumentazione L'etichetta testuale leggibile associata alla dotazione strumentale.
      */
-    Strumentazione(String descrizione) {
-        this.descrizione = descrizione;
+    Strumentazione(String strumentazione) {
+        this.strumentazione = strumentazione;
     }
 
     /**
@@ -44,21 +43,21 @@ public enum Strumentazione {
      * 
      * @return La stringa contenente il nome leggibile della dotazione (es. "Impianto audio").
      */
-    public String getDescrizione() {
-        return descrizione;
+    public String getStrumentazione() {
+        return strumentazione;
     }
 
     /**
      * @brief Restituisce la rappresentazione testuale della strumentazione per l'interfaccia grafica.
      * 
-     * @details Invocato automaticamente dai componenti JavaFX per mostrare il nome
+     * @details Invocato automaticamente dai componenti grafici per mostrare il nome
      * della dotazione all'operatore della segreteria didattica.
      * 
      * @return La descrizione formattata della dotazione strumentale.
      */
     @Override
     public String toString() {
-        return descrizione;
+        return strumentazione;
     }
 }
 

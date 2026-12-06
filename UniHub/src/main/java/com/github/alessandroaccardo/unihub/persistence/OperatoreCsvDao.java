@@ -18,13 +18,13 @@ package com.github.alessandroaccardo.unihub.persistence;
 
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
 import com.github.alessandroaccardo.unihub.model.Operatore;
-
 import java.io.File;
 import java.util.List;
 import java.util.Optional;
 
 /**
  * @class OperatoreCsvDao
+ * 
  * @brief DAO dedicato all'I/O in sola lettura dell'operatore unico della segreteria didattica.
  */
 public class OperatoreCsvDao implements Dao<Operatore, String> {

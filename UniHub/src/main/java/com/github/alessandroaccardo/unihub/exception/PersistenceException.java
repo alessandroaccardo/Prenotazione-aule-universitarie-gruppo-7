@@ -1,5 +1,6 @@
 /**
  * @file PersistenceException.java
+ * 
  * @brief Definizione dell'eccezione per la gestione degli errori di persistenza.
  *
  * @details Viene sollevata dai Data Access Object (DAO) quando si verificano anomalie durante
@@ -15,6 +16,7 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class PersistenceException
+ * 
  * @brief Eccezione lanciata a fronte di fallimenti nelle operazioni di I/O o persistenza dati.
  */
 public class PersistenceException extends UniHubException {
@@ -23,7 +25,7 @@ public class PersistenceException extends UniHubException {
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public PersistenceException() {
 	super(MESSAGGIO_DEFAULT);
@@ -41,7 +43,7 @@ public class PersistenceException extends UniHubException {
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */

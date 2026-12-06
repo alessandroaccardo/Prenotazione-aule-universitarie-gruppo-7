@@ -1,5 +1,6 @@
 /**
  * @file OperatoreNonAutenticatoException.java
+ * 
  * @brief Definizione dell'eccezione per la gestione degli errori di persistenza.
  *
  * @details Viene sollevata dallo strato dei servizi applicativi (Service Layer) quando un metodo di business
@@ -16,6 +17,7 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class OperatoreNonAutenticatoException
+ * 
  * @brief Eccezione lanciata a fronte di tentativi di esecuzione di operazioni senza sessione attiva.
  */
 public class OperatoreNonAutenticatoException extends UniHubException {
@@ -24,7 +26,7 @@ public class OperatoreNonAutenticatoException extends UniHubException {
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public OperatoreNonAutenticatoException() {
 	super(MESSAGGIO_DEFAULT);
@@ -42,7 +44,7 @@ public class OperatoreNonAutenticatoException extends UniHubException {
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */

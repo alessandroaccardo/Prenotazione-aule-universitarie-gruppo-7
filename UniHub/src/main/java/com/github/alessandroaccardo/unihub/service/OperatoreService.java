@@ -31,7 +31,6 @@ import java.security.NoSuchAlgorithmException;
  */
 public class OperatoreService {
     private static final OperatoreService instance = new OperatoreService();    // Istanza unica del servizio creata all'avvio al caricamento della classe
-    
     private Dao<Operatore, String> operatoreDao;
     private Operatore operatore;
 
@@ -52,7 +51,7 @@ public class OperatoreService {
     }
 
     /**
-     * @brief Inizializza il servizio fornendo il DAO per la persistenza dell'operatore (Dependency Injection).
+     * @brief Inizializza il servizio fornendo il DAO per la persistenza dell'operatore.
      *
      * @param[in] operatoreDao Il DAO per l'accesso ai dati dell'operatore.
      * 
@@ -73,14 +72,14 @@ public class OperatoreService {
      * Se la corrispondenza ha esito positivo, attiva la sessione dell'operatore in memoria.
      *
      * @param[in] username Lo username fornito dall'ateneo.
-     * @param[in] passwordChiaro La password digitata a schermo dall'operatore.
+     * @param[in] passwordInserita La password digitata a schermo dall'operatore.
      * 
      * @return L'oggetto Operatore autenticato.
      * 
      * @throws CredenzialiNonValideException Se i campi sono incompleti o le credenziali errate.
      * @throws PersistenceException Se si verifica un errore durante l'accesso al file di persistenza.
      */
-    public Operatore login(String username, String passwordChiaro) throws CredenzialiNonValideException, PersistenceException {
+    public Operatore login(String username, String passwordInserita) throws CredenzialiNonValideException, PersistenceException {
         // DA IMPLEMENTARE
     }
 
@@ -147,4 +146,5 @@ public class OperatoreService {
             throw new RuntimeException("Errore critico del sistema: algoritmo SHA-256 non supportato nell'ambiente Java.", e);
         }
     }
+    
 }

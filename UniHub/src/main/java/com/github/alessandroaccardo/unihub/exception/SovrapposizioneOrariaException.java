@@ -1,5 +1,6 @@
 /**
  * @file SovrapposizioneOrariaException.java
+ * 
  * @brief Definizione dell'eccezione per la gestione dei conflitti di sovrapposizione oraria d'aula o di docente..
  *
  * @details Viene sollevata dallo strato dei servizi applicativi (PrenotazioneService) durante l'inserimento
@@ -16,6 +17,7 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class SovrapposizioneOrariaException
+ * 
  * @brief Eccezione lanciata a fronte di conflitti di orario nell'agenda dipartimentale per aula o docente.
  */
 public class SovrapposizioneOrariaException extends UniHubException {
@@ -24,7 +26,7 @@ public class SovrapposizioneOrariaException extends UniHubException {
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public SovrapposizioneOrariaException() {
 	super(MESSAGGIO_DEFAULT);
@@ -42,7 +44,7 @@ public class SovrapposizioneOrariaException extends UniHubException {
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */

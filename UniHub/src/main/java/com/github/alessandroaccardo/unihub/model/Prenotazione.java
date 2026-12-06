@@ -18,7 +18,7 @@ public class Prenotazione {
     private final LocalDate data;
     private final LocalTime oraInizio;
     private final LocalTime oraFine;
-    private boolean ricorrenza;
+    private final boolean ricorrente;
     private final LocalDate dataFineRicorrenza;
     
     public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita, String nomeAttivita, String id, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean ricorrenza, LocalDate dataFineRicorrenza) {
@@ -32,11 +32,12 @@ public class Prenotazione {
 	this.data = data;
 	this.oraInizio = oraInizio;
 	this.oraFine = oraFine;
-	this.ricorrenza = ricorrenza;
+	this.ricorrente = ricorrente;
 	this.dataFineRicorrenza = dataFineRicorrenza;
     }
 
     // GETTER
+    
     public Aula getAula() {
 	return aula;
     }
@@ -69,13 +70,15 @@ public class Prenotazione {
 	return oraFine;
     }
 
-    public boolean isRicorrenza() {
-	return ricorrenza;
+    public boolean isRicorrente() {
+	return ricorrente;
     }
 
     public LocalDate getDataFineRicorrenza() {
 	return dataFineRicorrenza;
     }
+    
+    // OVERRIDE
     
     @Override
     public boolean equals(Object o) {
@@ -91,3 +94,5 @@ public class Prenotazione {
     public String toString() {
 	// DA IMPLEMENTARE
     }
+    
+}

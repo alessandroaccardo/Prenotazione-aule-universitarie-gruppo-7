@@ -1,5 +1,6 @@
 /**
  * @file CredenzialiNonValideException.java
+ * 
  * @brief Definizione dell'eccezione per errori di presenza di caratteri non ammessi negli input testuali.
  *
  * @details Viene sollevata dallo strato di autenticazione/servizio (SessioneService) quando le credenziali
@@ -16,6 +17,7 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class CaratteriNonValidiException
+ * 
  * @brief Eccezione lanciata per tentativi di autenticazione con credenziali errate.
  */
 public class CredenzialiNonValideException extends DatiNonValidiException {
@@ -24,7 +26,7 @@ public class CredenzialiNonValideException extends DatiNonValidiException {
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public CredenzialiNonValideException() {
 	super(MESSAGGIO_DEFAULT);
@@ -42,7 +44,7 @@ public class CredenzialiNonValideException extends DatiNonValidiException {
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */

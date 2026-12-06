@@ -101,6 +101,7 @@ public class StrutturaService {
     * @brief Rimuove un Campus e delega ad AulaService la cancellazione a cascata delle aule e prenotazioni.
     *
     * @param[in] nomeCampus Nome del Campus da eliminare.
+    * 
     * @throws OperatoreNonAutenticatoException Se l'operatore non è loggato.
     * @throws EntitaNonTrovataException Se il Campus non esiste in archivio.
     */
@@ -113,6 +114,7 @@ public class StrutturaService {
     *
     * @param[in] nomeCampus Nome del Campus appartenente.
     * @param[in] nomeEdificio Nome dell'Edificio da eliminare.
+    * 
     * @throws OperatoreNonAutenticatoException Se l'operatore non è loggato.
     * @throws EntitaNonTrovataException Se il Campus o l'Edificio non esistono.
     */

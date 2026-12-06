@@ -1,5 +1,6 @@
 /**
  * @file CapienzaNonValidaException.java
+ * 
  * @brief Definizione dell'eccezione per errori sul valore numerico della capienza di un'aula.
  *
  * @details Viene sollevata quando l'operatore inserisce una capienza minore o uguale a 0
@@ -15,6 +16,7 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class CapienzaNonValidaException
+ * 
  * @brief Eccezione lanciata in caso di capienza aula minore o uguale a 0 o formato numerico errato.
  */
 public class CapienzaNonValidaException extends DatiNonValidiException {
@@ -23,7 +25,7 @@ public class CapienzaNonValidaException extends DatiNonValidiException {
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public CapienzaNonValidaException() {
 	super(MESSAGGIO_DEFAULT);
@@ -41,7 +43,7 @@ public class CapienzaNonValidaException extends DatiNonValidiException {
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */

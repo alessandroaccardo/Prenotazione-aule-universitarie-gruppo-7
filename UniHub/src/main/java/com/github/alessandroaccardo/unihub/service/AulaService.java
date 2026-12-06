@@ -22,6 +22,7 @@ import java.util.Set;
 
 /**
  * @class AulaService
+ * 
  * @brief Servizio di dominio per la gestione delle aule e della loro disponibilità.
  *
  * @details Controlla l'unicità del codice identificativo dell'aula, la validità di capienza
@@ -43,6 +44,7 @@ public class AulaService {
      * @brief Verifica se esiste già un'aula registrata con lo stesso codice identificativo.
      *
      * @param[in] id Codice identificativo univoco dell'aula.
+     * 
      * @return true se il codice ID è già presente in archivio; false altrimenti.
      */
     public boolean existsId(String id) {
@@ -53,7 +55,9 @@ public class AulaService {
      * @brief Registra una nuova aula nell'anagrafica e aggiorna la persistenza locale.
      *
      * @param[in] aula Entità Aula da aggiungere.
+     * 
      * @return L'aula salvata nell'archivio.
+     * 
      * @throws OperatoreNonAutenticatoException Se l'operatore non è autenticato.
      * @throws DatiNonValidiException Se i dati dell'aula non sono validi.
      * @throws EntitaGiaEsistenteException Se esiste già un'aula con lo stesso codice ID.  
@@ -66,7 +70,9 @@ public class AulaService {
      * @brief Aggiorna i dati di un'aula esistente mantenendo immutabile il codice ID.
      *
      * @param[in] aulaModificata Entità Aula contenente i dati aggiornati.
+     * 
      * @return L'aula aggiornata.
+     * 
      * @throws OperatoreNonAutenticatoException Se l'operatore non è autenticato.
      * @throws DatiNonValidiException Se i campi aggiornati non sono validi.
      * @throws EntitaNonTrovataException Se l'aula da modificare non esiste in archivio.
@@ -79,6 +85,7 @@ public class AulaService {
      * @brief Rimuove un'aula dall'anagrafica e cancella a cascata le prenotazioni associate.
      *
      * @param[in] id Codice identificativo univoco dell'aula da eliminare.
+     * 
      * @throws OperatoreNonAutenticatoException Se l'operatore non è autenticato.
      * @throws EntitaNonTrovataException Se l'aula non risulta presente in archivio.
      */
@@ -114,6 +121,7 @@ public class AulaService {
      * @brief Ricerca le aule filtrando per codice ID o denominazione.
      *
      * @param[in] id Chiave di ricerca testuale (codice ID o nome aula).
+     * 
      * @return Lista delle aule corrispondenti ai criteri di ricerca.
      */
     public List<Aula> findAula(String id) {
@@ -129,6 +137,7 @@ public class AulaService {
      * @param[in] capienzaMinima Capienza minima richiesta (0 o negativo per ignorare il filtro).
      * @param[in] strumentazioniRichieste Insieme delle strumentazioni richieste (opzionale, null o vuoto per ignorare).
      * @param[in] agibile Se true restituisce solo le aule agibili; se false include anche le non agibili.
+     * 
      * @return Lista delle aule che soddisfano tutti i filtri impostati.
      */
     public List<Aula> filterAule(String nomeCampus, String nomeEdificio, String nomePiano, int capienzaMinima, Set<Strumentazione> strumentazioniRichieste, boolean agibile) {

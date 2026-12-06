@@ -1,5 +1,6 @@
 /**
  * @file DatiNonValidiException.java
+ * 
  * @brief Definizione dell'eccezione base per gli errori di validazione degli input e delle invarianti.
  *
  * @details Viene sollevata quando i dati inseriti dall'operatore o forniti a un metodo del dominio
@@ -19,6 +20,7 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class DatiNonValidiException
+ * 
  * @brief Eccezione lanciata a fronte di input sintatticamente errati o incompleti.
  */
 public class DatiNonValidiException extends UniHubException {
@@ -27,7 +29,7 @@ public class DatiNonValidiException extends UniHubException {
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public DatiNonValidiException() {
 	super(MESSAGGIO_DEFAULT);
@@ -45,7 +47,7 @@ public class DatiNonValidiException extends UniHubException {
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */

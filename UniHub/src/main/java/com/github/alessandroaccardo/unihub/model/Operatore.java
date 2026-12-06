@@ -12,6 +12,7 @@ import java.util.Objects;
 
 /**
  * @class Operatore
+ * 
  * @brief Rappresenta l'utente della segreteria didattica autorizzato ad accedere al sistema UniHub.
  */
 public class Operatore {
@@ -24,15 +25,21 @@ public class Operatore {
      * @param[in] username Username univoco fornito dall'Ateneo.
      * @param[in] passwordHash Hash della password.
      *
-     * @throws IllegalArgumentException Se lo username è nullo o vuoto.
+     * @throws IllegalArgumentException Se lo username o la password sono nulli o vuoti.
      */
     public Operatore(String username, String passwordHash) {
         if (username == null || username.trim().isEmpty()) {
             throw new IllegalArgumentException("Lo username dell'operatore non può essere nullo o vuoto.");
         }
+        if (passwordHash == null || passwordHash.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'hash della password non può essere nullo o vuoto.");
+        }
+        
         this.username = username.trim();
-        this.passwordHash = (passwordHash != null) ? passwordHash.trim() : "";
+        this.passwordHash = passwordHash.trim();
     }
+    
+    // GETTER
 
     public String getUsername() {
         return username;
@@ -41,6 +48,8 @@ public class Operatore {
     public String getPasswordHash() {
         return passwordHash;
     }
+    
+    // OVERRIDE
 
     @Override
     public boolean equals(Object o) {
@@ -54,6 +63,6 @@ public class Operatore {
 
     @Override
     public String toString() {
-        // DA IMPLEMENTARE
+        // DA IMPLEMENTARE (Nota: non restituire passwordHash per questioni di sicurezza)
     }
 }

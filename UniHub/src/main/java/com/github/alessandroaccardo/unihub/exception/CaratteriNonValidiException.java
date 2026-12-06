@@ -1,5 +1,6 @@
 /**
  * @file CaratteriNonValidiException.java
+ * 
  * @brief Definizione dell'eccezione per errori di presenza di caratteri non ammessi negli input testuali.
  *
  * @details Viene sollevata quando una stringa destinata ad anagrafiche (es. nome o cognome di un docente)
@@ -15,6 +16,7 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class CaratteriNonValidiException
+ * 
  * @brief Eccezione lanciata a fronte dell'inserimento di caratteri alfabetici non ammessi.
  */
 public class CaratteriNonValidiException extends DatiNonValidiException {
@@ -23,7 +25,7 @@ public class CaratteriNonValidiException extends DatiNonValidiException {
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public CaratteriNonValidiException() {
 	super(MESSAGGIO_DEFAULT);
@@ -41,7 +43,7 @@ public class CaratteriNonValidiException extends DatiNonValidiException {
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */

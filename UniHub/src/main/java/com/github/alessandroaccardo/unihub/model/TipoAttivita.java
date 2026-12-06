@@ -30,15 +30,15 @@ public enum TipoAttivita {
     LAUREA("Laurea"),
     ALTRO("Altro");
 
-    private final String descrizione;
+    private final String attivita;
 
     /**
      * @brief Costruttore privato dell'enumerazione.
      * 
-     * @param[in] descrizione L'etichetta testuale leggibile associata alla tipologia di attività.
+     * @param[in] attivita L'etichetta testuale leggibile associata alla tipologia di attività.
      */
-    TipoAttivita(String descrizione) {
-        this.descrizione = descrizione;
+    TipoAttivita(String attivita) {
+        this.attivita = attivita;
     }
 
     /**
@@ -46,8 +46,8 @@ public enum TipoAttivita {
      * 
      * @return La stringa contenente il nome leggibile dell'attività (es. "Lezione").
      */
-    public String getDescrizione() {
-        return descrizione;
+    public String getAttivita() {
+        return attivita;
     }
 
     /**
@@ -57,8 +57,7 @@ public enum TipoAttivita {
      */
     @Override
     public String toString() {
-        return descrizione;
+        return attivita;
     }
+    
 }
-
-

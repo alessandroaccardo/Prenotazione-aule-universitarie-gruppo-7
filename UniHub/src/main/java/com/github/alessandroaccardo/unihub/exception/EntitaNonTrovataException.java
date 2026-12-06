@@ -1,5 +1,6 @@
 /**
  * @file EntitaNonTrovataException.java
+ * 
  * @brief Definizione dell'eccezione lanciata quando un'entità richiesta non è presente in archivio.
  *
  * @details Viene sollevata dallo strato dei servizi applicativi (Service Layer) quando un'operazione
@@ -15,6 +16,7 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class EntitaNonTrovataException
+ * 
  * @brief Eccezione lanciata a fronte di fallimenti nelle operazioni di I/O o persistenza dati.
  */
 public class EntitaNonTrovataException extends UniHubException  {
@@ -23,7 +25,7 @@ public class EntitaNonTrovataException extends UniHubException  {
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public EntitaNonTrovataException() {
 	super(MESSAGGIO_DEFAULT);
@@ -41,7 +43,7 @@ public class EntitaNonTrovataException extends UniHubException  {
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */

@@ -6,7 +6,7 @@
  */
 package com.github.alessandroaccardo.unihub.model;
 
-import java.io.Serializable;
+import com.github.alessandroaccardo.unihub.exception.CapienzaNonValidaException;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Objects;
@@ -23,21 +23,40 @@ public class Aula {
     private boolean agibile;
     
     public Aula(Campus campus, Edificio edificio, Piano piano, String nome, String id, int capienza, Set<Strumentazione> strumentazioni, boolean agibile) {
-	//questo if controlla che id non sia null o vuoto e lo salva pulito in trim()
-        if (id == null || id.trim().isEmpty()) { 
-            throw new IllegalArgumentException("Il codice identificativo dell'aula non può essere vuoto.");
+        if (campus == null) {
+            throw new IllegalArgumentException("Il campo non può essere nullo.");
         }
+        if (edificio == null) {
+            throw new IllegalArgumentException("Il campo non può essere nullo.");
+        }
+        if (piano == null) {
+            throw new IllegalArgumentException("Il campo non può essere nullo.");
+        }
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome dell'aula non può essere nullo o vuoto.");
+        }
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il codice univoco dell'aula non può essere nullo o vuoto.");
+        }
+        if (capienza <= 0) {
+            throw new CapienzaNonValidaException("Capienza non valida: il valore deve essere un numero intero strettamente maggiore di 0.");
+        }
+        
+        this.campus = campus;
+        this.edificio = edificio;
+        this.piano = piano;
+        this.nome = nome.trim();
         this.id = id.trim();
-        setNome(nome);
-        setCampus(campus);
-        setEdificio(edificio);
-        setPiano(piano);
-        setCapienza(capienza);
+        this.capienza = capienza;
         this.strumentazioni = EnumSet.noneOf(Strumentazione.class); // Inizializza l'EnumSet vuoto per Strumentazione
-        if (strumentazioni != null) {
+        if (strumentazioni != null && !strumentazioni.isEmpty()) {
             this.strumentazioni.addAll(strumentazioni);
-        } // Questo if copia le strumentazioni passate nel costruttore
-        this.agibile = agibile; //per impostare lo stato iniziale di agibilità
+        }
+        this.agibile = agibile;
+    }
+    
+    public Aula(Campus campus, Edificio edificio, Piano piano, String nome, String id, int capienza) {
+        this(campus, edificio, piano, nome, id, capienza, null, true);
     }
     
     // GETTER
@@ -76,24 +95,19 @@ public class Aula {
 
     // SETTER
 
-    public void setNome(String nome) {
-        if (nome == null || nome.trim().isEmpty()) { // Controlla se il nome è vuoto o null prima di poterlo salvare con trim
-            throw new IllegalArgumentException("Il nome dell'aula non può essere vuoto."); 
-        } 
-        this.nome = nome.trim();
-    }
-
     public void setCampus(Campus campus) { // Controlla se e null
         if (campus == null) {
             throw new IllegalArgumentException("Il campus non può essere nullo.");
         }
+        
         this.campus = campus;
     }
 
-    public void setEdificio(Edificio edificio) { //Controlla se è null
+    public void setEdificio(Edificio edificio) { // Controlla se è null
         if (edificio == null) {
             throw new IllegalArgumentException("L'edificio non può essere nullo.");
         }
+        
         this.edificio = edificio;
     }
 
@@ -101,19 +115,30 @@ public class Aula {
         if (piano == null) {
             throw new IllegalArgumentException("Il piano non può essere nullo.");
         }
+        
         this.piano = piano;
+    } 
+    
+    public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty()) { // Controlla se il nome è vuoto o null prima di poterlo salvare con trim
+            throw new IllegalArgumentException("Il nome dell'aula non può essere vuoto."); 
+        }
+        
+        this.nome = nome.trim();
     }
 
     public void setCapienza(int capienza) {
         if (capienza <= 0) { // Controlla se la capienza è minore o uguale a 0
-            throw new IllegalArgumentException("Capienza non valida");
+            throw new CapienzaNonValidaException("Capienza non valida");
         }
+        
         this.capienza = capienza;
     }
 
     public void setStrumentazioni(Set<Strumentazione> strumentazioni) {
         this.strumentazioni.clear();
-        if (strumentazioni != null) {
+        
+        if (strumentazioni != null && !strumentazioni.isEmpty()) {
             this.strumentazioni.addAll(strumentazioni);
         }
     }
@@ -121,9 +146,28 @@ public class Aula {
     public void setAgibile(boolean agibile) {
         this.agibile = agibile;
     }
+    
+    // METODI PER LA GESTIONE DELLE STRUMENTAZIONI
+    
+    public void addStrumentazione(Strumentazione strumentazione) {
+        if (s != null) {
+            this.strumentazioni.add(strumentazione);
+        }
+    }
 
-    @Override
-    // Per controllare due oggetti aula, se sono lo stesso riferimento dà true. Se o è null o di un'altra classe da false altrimenti confronta gli id
+    public void removeStrumentazione(Strumentazione strumentazione) {
+        if (strumentazione != null) {
+            this.strumentazioni.remove(strumentazione);
+        }
+    }
+
+    public boolean hasStrumentazione(Strumentazione strumentazione) {
+        return s != null && this.strumentazioni.contains(strumentazione);
+    }
+
+    // OVERRIDE
+    
+    @Override   // Per controllare due oggetti aula, se sono lo stesso riferimento dà true. Se o è null o di un'altra classe da false altrimenti confronta gli id
     public boolean equals(Object o) {
         if (this == o) {
             return true;
@@ -135,14 +179,14 @@ public class Aula {
         return id.equalsIgnoreCase(aula.id); //si ignorano minuscole e maiuscole
     }
 
-    @Override
-    // Genera l'hash a partire da id.toLowerCase()
+    @Override   // Genera l'hash a partire da id.toLowerCase()
     public int hashCode() {
         return Objects.hash(id.toLowerCase());
     }
 
     @Override
     public String toString() {
-        return nome + " (" + id + ")";
+        // DA IMPLEMENTARE
     }
+    
 }

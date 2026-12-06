@@ -1,5 +1,6 @@
 /**
  * @file AulaInagibileException.java
+ * 
  * @brief Definizione dell'eccezione lanciata in caso di tentata prenotazione di un'aula contrassegnata come inagibile.
  *
  * @details Viene sollevata dallo strato dei servizi applicativi (PrenotazioneService) quando si tenta di registrare
@@ -16,6 +17,7 @@ package com.github.alessandroaccardo.unihub.exception;
 
 /**
  * @class AulaInagibileException
+ * 
  * @brief Eccezione lanciata a fronte di tentativi di prenotazione di aule inagibili.
  */
 public class AulaInagibileException extends UniHubException {
@@ -24,7 +26,7 @@ private static final String MESSAGGIO_DEFAULT = "Prenotazione scaduta: orario/gi
     /**
     * @brief Costruttore di default privo di parametri.
     *
-    * Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
+    * @details Crea un'eccezione senza specificare un messaggio descrittivo o una causa scatenante.
     */
     public AulaInagibileException() {
 	super(MESSAGGIO_DEFAULT);
@@ -42,7 +44,7 @@ private static final String MESSAGGIO_DEFAULT = "Prenotazione scaduta: orario/gi
     /**
     * @brief Costruttore con causa scatenante.
     *
-    * Conserva il riferimento all'eccezione sottostante che ha causato il problema.
+    * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
     * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
