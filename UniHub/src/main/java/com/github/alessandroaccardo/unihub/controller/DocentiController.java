@@ -1,10 +1,15 @@
 /**
  * @file DocentiController.java
- * @brief Controller JavaFX per la gestione dell'anagrafica docenti e la ricerca rapida.
+ * 
+ * @brief Controller per la gestione dell'anagrafica docenti e la ricerca rapida.
  *
  * @details Include la tabella ordinata dei docenti, la barra di ricerca in tempo reale,
  * l'apertura delle finestre modali di inserimento/modifica, la scheda di dettaglio
  * e l'eliminazione con cancellazione a cascata delle prenotazioni.
+ * 
+ * @see com.github.alessandroaccardo.unihub.service.DocenteService
+ * @see com.github.alessandroaccardo.unihub.service.PrenotazioneService
+ * @see com.github.alessandroaccardo.unihub.model.Docente
  *
  * @author Francesco D'Amora
  */
@@ -19,6 +24,7 @@ import javafx.fxml.Initializable;
 
 /**
  * @class DocentiController
+ * 
  * @brief Gestore degli eventi della vista di gestione Docenti.
  */
 public class DocentiController implements Initializable {

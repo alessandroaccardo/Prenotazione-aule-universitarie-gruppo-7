@@ -184,9 +184,7 @@ public class Aula {
         return agibile;
     }
 
-    // =========================================================================
     // SETTER
-    // =========================================================================
 
     /**
      * @brief Imposta o aggiorna il campus di appartenenza dell'aula.

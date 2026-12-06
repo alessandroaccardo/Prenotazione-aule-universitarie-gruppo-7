@@ -61,7 +61,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      * @throws EntitaGiaEsistenteException Se l'e-mail del docente risulta già registrata.
      */
     @Override
-    public void save(Docente docente) throws PersistenceException, EntitaGiaEsistenteException {
+    public void save(Docente docente) {
         // DA IMPLEMENTARE
     }
 
@@ -74,7 +74,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      * @throws EntitaNonTrovataException Se l'e-mail del docente non risulta presente nell'archivio.
      */
     @Override
-    public void update(Docente docente) throws PersistenceException, EntitaNonTrovataException {
+    public void update(Docente docente) {
         // DA IMPLEMENTARE
     }
 
@@ -87,7 +87,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      * @throws EntitaNonTrovataException Se l'e-mail non corrisponde ad alcun docente in archivio.
      */
     @Override
-    public void delete(String email) throws PersistenceException, EntitaNonTrovataException {
+    public void delete(String email) {
         // DA IMPLEMENTARE
     }
 
@@ -100,7 +100,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      * @throws PersistenceException In caso di errore I/O durante la lettura del file.
      */
     @Override
-    public Optional<Docente> findById(String email) throws PersistenceException {
+    public Optional<Docente> findById(String email) {
         // DA IMPLEMENTARE
         return Optional.empty();
     }
@@ -112,7 +112,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      * @throws PersistenceException In caso di errore durante la lettura del file.
      */
     @Override
-    public List<Docente> findAll() throws PersistenceException {
+    public List<Docente> findAll() {
         // DA IMPLEMENTARE
     }
     
@@ -130,7 +130,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      * 
      * @throws PersistenceException In caso di errore di lettura o parsing.
      */
-    private List<Docente> loadListFromCsv() throws PersistenceException {
+    private List<Docente> loadListFromCsv() {
         // DA IMPLEMENTARE
     }
 
@@ -141,7 +141,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      * 
      * @throws PersistenceException In caso di errore di scrittura su file.
      */
-    private void saveListToCsv(List<Docente> lista) throws PersistenceException {
+    private void saveListToCsv(List<Docente> lista) {
         // DA IMPLEMENTARE
     }
 }

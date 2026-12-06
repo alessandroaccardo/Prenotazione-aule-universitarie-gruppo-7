@@ -1,9 +1,16 @@
 /**
  * @file NavbarController.java
- * @brief Controller JavaFX per la barra di navigazione fissa e il cambio delle viste principali.
+ * 
+ * @brief Controller per la barra di navigazione fissa e il cambio delle viste principali.
  *
  * @details Gestisce il passaggio tra le schermate Docenti, Aule e Prenotazioni e la terminazione
  * della sessione tramite Logout.
+ * 
+ * @see com.github.alessandroaccardo.unihub.service.SessioneService
+ * @see com.github.alessandroaccardo.unihub.controller.DocentiController
+ * @see com.github.alessandroaccardo.unihub.controller.AuleController
+ * @see com.github.alessandroaccardo.unihub.controller.PrenotazioniController
+ * @see com.github.alessandroaccardo.unihub.controller.LoginController
  *
  * @author Francesco D'Amora
  */
@@ -16,6 +23,7 @@ import javafx.fxml.Initializable;
 
 /**
  * @class NavbarController
+ * 
  * @brief Gestore della barra di navigazione laterale post-login.
  */
 public class NavbarController implements Initializable {

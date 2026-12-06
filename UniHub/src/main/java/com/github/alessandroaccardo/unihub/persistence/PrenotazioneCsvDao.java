@@ -58,7 +58,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws EntitaGiaEsistenteException Se l'ID univoco della prenotazione risulta già presente.
      */
     @Override
-    public void save(Prenotazione prenotazione) throws PersistenceException, EntitaGiaEsistenteException {
+    public void save(Prenotazione prenotazione) {
        //DA IMPLEMENTARE
     }
 
@@ -71,7 +71,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws EntitaNonTrovataException Se l'ID della prenotazione non viene trovato nell'archivio.
      */
     @Override
-    public void update(Prenotazione prenotazione) throws PersistenceException, EntitaNonTrovataException {
+    public void update(Prenotazione prenotazione) {
        //DA IMPLEMENTARE
     }
 
@@ -84,7 +84,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws EntitaNonTrovataException Se l'ID non corrisponde ad alcuna prenotazione in archivio.
      */
     @Override
-    public void delete(String id) throws PersistenceException, EntitaNonTrovataException {
+    public void delete(String id) {
         //DA IMPLEMENTARE
     }
 
@@ -98,7 +98,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws PersistenceException In caso di errore I/O durante la lettura.
      */
     @Override
-    public Optional<Prenotazione> findById(String id) throws PersistenceException {
+    public Optional<Prenotazione> findById(String id) {
        //DA IMPLEMENTARE
     }
 
@@ -110,7 +110,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws PersistenceException In caso di errore I/O durante la lettura del file.
      */
     @Override
-    public List<Prenotazione> findAll() throws PersistenceException {
+    public List<Prenotazione> findAll() {
         return caricaListaDaCsv();
     }
   
@@ -130,7 +130,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      *
      * @throws PersistenceException In caso di errore di lettura o parsing.
      */
-    private List<Prenotazione> loadListFromCsv() throws PersistenceException {
+    private List<Prenotazione> loadListFromCsv() {
        //DA IMPLEMENTARE
     }
 
@@ -141,7 +141,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      *
      * @throws PersistenceException In caso di errore di scrittura su file.
      */
-    private void saveListToCsv(List<Prenotazione> lista) throws PersistenceException {
+    private void saveListToCsv(List<Prenotazione> lista) {
        //DA IMPLEMENTARE
     }
 

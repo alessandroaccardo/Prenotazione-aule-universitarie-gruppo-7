@@ -1,11 +1,18 @@
 /**
  * @file AuleController.java
- * @brief Controller JavaFX per la gestione dell'anagrafica aule, delle strutture e dei filtri di ricerca.
+ * 
+ * @brief Controller per la gestione dell'anagrafica aule, delle strutture e dei filtri di ricerca.
  *
  * @details Include la tabella ordinata delle aule, la barra di ricerca in tempo reale (nome, ID, capienza),
  * i filtri per dotazioni strumentali e stato di agibilità, le finestre modali di inserimento/modifica
  * (inclusa la gestione dinamica di Campus, Edifici e Piani) e l'eliminazione a cascata.
  *
+ * @see com.github.alessandroaccardo.unihub.service.AulaService
+ * @see com.github.alessandroaccardo.unihub.service.StrutturaService
+ * @see com.github.alessandroaccardo.unihub.service.PrenotazioneService
+ * @see com.github.alessandroaccardo.unihub.model.Aula
+ * @see com.github.alessandroaccardo.unihub.model.Strumentazione
+ * 
  * @author Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.controller;
@@ -20,6 +27,7 @@ import javafx.fxml.Initializable;
 
 /**
  * @class AuleController
+ * 
  * @brief Gestore degli eventi della vista di gestione Aule.
  */
 public class AuleController implements Initializable {

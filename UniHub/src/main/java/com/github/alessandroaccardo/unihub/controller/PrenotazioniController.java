@@ -1,11 +1,19 @@
 /**
  * @file PrenotazioniController.java
- * @brief Controller JavaFX per la gestione dell'agenda dipartimentale e della procedura guidata di prenotazione.
+ * 
+ * @brief Controller per la gestione dell'agenda dipartimentale e della procedura guidata di prenotazione.
  *
  * @details Include la tabella cronologica delle prenotazioni attive e i filtri combinati (aula, docente, data, fascia oraria),
  * la creazione in due step (Seleziona aula disponibile -> Seleziona docente disponibile e attività/ricorrenza),
  * il controllo preventivo anti-scadenza al salvataggio, la scheda di dettaglio e l'eliminazione singola o a cascata
  * delle serie ricorrenti future.
+ * 
+ * @see com.github.alessandroaccardo.unihub.service.PrenotazioneService
+ * @see com.github.alessandroaccardo.unihub.service.AulaService
+ * @see com.github.alessandroaccardo.unihub.service.DocenteService
+ * @see com.github.alessandroaccardo.unihub.model.Prenotazione
+ * @see com.github.alessandroaccardo.unihub.model.Aula
+ * @see com.github.alessandroaccardo.unihub.model.Docente
  *
  * @author Francesco D'Amora
  */
@@ -24,6 +32,7 @@ import javafx.fxml.Initializable;
 
 /**
  * @class PrenotazioniController
+ * 
  * @brief Gestore degli eventi della vista di gestione Prenotazioni (agenda e wizard di prenotazione).
  */
 public class PrenotazioniController implements Initializable {
@@ -37,9 +46,9 @@ public class PrenotazioniController implements Initializable {
      *
      * @details Verifica che esistano almeno un docente e almeno un'aula agibile per abilitare il pulsante Aggiungi.
      *
-     * @param[in] prenotazioneService Servizio di dominio per la gestione delle prenotazioni.
-     * @param[in] aulaService Servizio di dominio per la consultazione delle aule.
-     * @param[in] docenteService Servizio di dominio per la consultazione dei docenti.
+     * @param prenotazioneService Servizio di dominio per la gestione delle prenotazioni.
+     * @param aulaService Servizio di dominio per la consultazione delle aule.
+     * @param docenteService Servizio di dominio per la consultazione dei docenti.
      */
     public void setServices(PrenotazioneService prenotazioneService, AulaService aulaService, DocenteService docenteService) {
         // DA IMPLEMENTARE
@@ -88,7 +97,7 @@ public class PrenotazioniController implements Initializable {
     /**
      * @brief Registra l'aula disponibile selezionata e passa allo Step 2 ("Seleziona docente").
      *
-     * @param[in] aula L'aula scelta dall'operatore.
+     * @param aula L'aula scelta dall'operatore.
      */
     private void handleSelectAula(Aula aula) {
         // DA IMPLEMENTARE
@@ -113,7 +122,7 @@ public class PrenotazioniController implements Initializable {
     /**
      * @brief Gestisce la selezione del docente e l'abilitazione del pulsante Conferma.
      *
-     * @param[in] docente Il docente selezionato dalla tabella.
+     * @param docente Il docente selezionato dalla tabella.
      */
     private void handleSelectDocente(Docente docente) {
         // DA IMPLEMENTARE
@@ -145,7 +154,7 @@ public class PrenotazioniController implements Initializable {
     /**
      * @brief Mostra il pannello di dettaglio (Scheda Prenotazione) con dati aula, docente, attività, orario ed eventuale ricorrenza.
      *
-     * @param[in] prenotazione La prenotazione selezionata dall'agenda.
+     * @param prenotazione La prenotazione selezionata dall'agenda.
      */
     private void showPrenotazioneDetails(Prenotazione prenotazione) {
         // DA IMPLEMENTARE

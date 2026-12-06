@@ -57,7 +57,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     * @throws EntitaGiaEsistenteException Se esiste già un Campus registrato con lo stesso nome.
     */
     @Override
-    public void save(Campus campus) throws PersistenceException, EntitaGiaEsistenteException {
+    public void save(Campus campus) {
 	// DA IMPLEMENTARE
     }
 
@@ -70,7 +70,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     * @throws EntitaNonTrovataException Se il Campus non risulta presente nell'archivio.
     */
     @Override
-    public void update(Campus campus) throws PersistenceException, EntitaNonTrovataException {
+    public void update(Campus campus) {
 	// DA IMPLEMENTARE
     }
 
@@ -83,7 +83,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     * @throws EntitaNonTrovataException Se il Campus richiesto non esiste in archivio.
     */
     @Override
-    public void delete(String id) throws PersistenceException, EntitaNonTrovataException {
+    public void delete(String id) {
 	// DA IMPLEMENTARE
     }
 
@@ -97,7 +97,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     * @throws PersistenceException In caso di errore I/O durante la lettura del file.
     */
     @Override
-    public Optional<Campus> findById(String id) throws PersistenceException {
+    public Optional<Campus> findById(String id) {
 	// DA IMPLEMENTARE
     }
 
@@ -109,7 +109,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     * @throws PersistenceException In caso di errore durante la deserializzazione del file.
     */
     @Override
-    public List<Campus> findAll() throws PersistenceException {
+    public List<Campus> findAll() {
 	// DA IMPLEMENTARE
     }
     
@@ -129,7 +129,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     *
     * @throws PersistenceException In caso di errore di lettura o parsing.
     */
-    private List<Campus> loadListFromCsv() throws PersistenceException {
+    private List<Campus> loadListFromCsv() {
 	// DA IMPLEMENTARE
     }
     
@@ -140,7 +140,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
     *
     * @throws PersistenceException In caso di errore di scrittura su file.
     */
-    private void saveListToCsv(List<Campus> lista) throws PersistenceException {
+    private void saveListToCsv(List<Campus> lista) {
 	// DA IMPLEMENTARE
     }
     
