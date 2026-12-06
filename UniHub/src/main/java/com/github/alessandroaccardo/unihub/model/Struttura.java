@@ -32,7 +32,7 @@ public abstract class Struttura {
     * @details Esegue la validazione sulla precondizione del nome: verifica che la stringa
     * non sia null o vuota e rimuove gli eventuali spazi bianchi ai margini tramite trim().
     *
-    * @param[in] nome La denominazione della struttura (non null, non vuota).
+    * @param nome La denominazione della struttura (non null, non vuota).
     *
     * @throws DatiNonValidiException Se la stringa fornita è null o composta unicamente da spazi vuoti.
     */
@@ -59,7 +59,7 @@ public abstract class Struttura {
     * @details Due strutture sono considerate uguali se appartengono alla medesima classe
     * e possiedono la stessa denominazione (confronto case-insensitive).
     *
-    * @param[in] o L'oggetto da confrontare con l'istanza corrente.
+    * @param o L'oggetto da confrontare con l'istanza corrente.
     *
     * @return true se gli oggetti sono logicamente equivalenti; false altrimenti.
     */

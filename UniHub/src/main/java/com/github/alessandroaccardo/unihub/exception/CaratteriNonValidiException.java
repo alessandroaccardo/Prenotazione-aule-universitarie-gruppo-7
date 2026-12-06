@@ -34,7 +34,7 @@ public class CaratteriNonValidiException extends DatiNonValidiException {
     /**
     * @brief Costruttore con messaggio descrittivo dell'anomalia.
     *
-    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    * @param msg Stringa contenente la descrizione dell'errore.
     */
     public CaratteriNonValidiException(String msg) {
 	super(msg);
@@ -45,7 +45,7 @@ public class CaratteriNonValidiException extends DatiNonValidiException {
     *
     * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
-    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    * @param causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public CaratteriNonValidiException(Throwable causa) {
 	super(MESSAGGIO_DEFAULT, causa);
@@ -54,8 +54,8 @@ public class CaratteriNonValidiException extends DatiNonValidiException {
     /**
     * @brief Costruttore completo con messaggio descrittivo e causa scatenante.
     *
-    * @param[in] msg Stringa contenente la descrizione dell'errore.
-    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    * @param msg Stringa contenente la descrizione dell'errore.
+    * @param causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public CaratteriNonValidiException(String msg, Throwable causa) {
 	super(msg, causa);

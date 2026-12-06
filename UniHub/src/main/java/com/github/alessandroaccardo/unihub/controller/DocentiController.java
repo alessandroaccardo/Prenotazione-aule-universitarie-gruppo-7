@@ -28,7 +28,7 @@ public class DocentiController implements Initializable {
     /**
      * @brief Utilizza il servizio DocenteService e popola la tabella iniziale.
      *
-     * @param[in] docenteService Istanza del servizio di dominio per i docenti.
+     * @param docenteService Istanza del servizio di dominio per i docenti.
      */
     public void setDocenteService(DocenteService docenteService) {
         // DA IMPLEMENTARE
@@ -73,7 +73,7 @@ public class DocentiController implements Initializable {
     /**
      * @brief Mostra il pannello di dettaglio (Scheda Docente) al click su una riga della tabella.
      *
-     * @param[in] docente Il docente selezionato dalla tabella.
+     * @param docente Il docente selezionato dalla tabella.
      */
     private void showDocenteDetails(Docente docente) {
         // DA IMPLEMENTARE

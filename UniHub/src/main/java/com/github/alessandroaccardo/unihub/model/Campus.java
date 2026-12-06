@@ -33,7 +33,7 @@ public class Campus extends StrutturaContenitore<Edificio> {
     * per l'esecuzione dei controlli sulle precondizioni del nome e per la creazione
     * della lista interna degli edifici.
     *
-    * @param[in] nome La denominazione ufficiale del campus.
+    * @param nome La denominazione ufficiale del campus.
     *
     * @throws DatiNonValidiException Se la stringa del nome è null o composta unicamente da spazi vuoti.
     *
@@ -66,7 +66,7 @@ public class Campus extends StrutturaContenitore<Edificio> {
     * @details Metodo delegato che richiama addStruttura(Edificio) ereditato dalla superclasse.
     * L'inserimento è soggetto ai controlli di unicità del nome e alla validazione dell'oggetto.
     *
-    * @param[in] edificio L'istanza di Edificio da associare al campus.
+    * @param edificio L'istanza di Edificio da associare al campus.
     *
     * @return true se l'aggiunta ha avuto successo; false se l'edificio è null o è già presente
     * un edificio con la medesima denominazione nel campus.
@@ -81,7 +81,7 @@ public class Campus extends StrutturaContenitore<Edificio> {
     * @details Metodo che richiama removeStruttura(Edificio) ereditato dalla superclasse.
     * L'inserimento è soggetto ai controlli di unicità del nome e alla validazione dell'oggetto.
     *
-    * @param[in] edificio L'istanza di Edificio da disassociare dal campus.
+    * @param edificio L'istanza di Edificio da disassociare dal campus.
     *
     * @return true se l'edificio era presente ed è stato rimosso con successo; false altrimenti.
     */

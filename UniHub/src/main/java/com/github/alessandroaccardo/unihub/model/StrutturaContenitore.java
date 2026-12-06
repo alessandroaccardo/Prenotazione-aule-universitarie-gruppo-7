@@ -36,7 +36,7 @@ public abstract class StrutturaContenitore<T extends Struttura> extends Struttur
     * @details Invoca il costruttore della superclasse Struttura per la validazione e l'impostazione
     * del nome immutabile e alloca una nuova ArrayList vuota per la gestione degli elementi figli.
     *
-    * @param[in] nome La denominazione ufficiale della struttura contenitore (non null, non vuota).
+    * @param nome La denominazione ufficiale della struttura contenitore (non null, non vuota).
     *
     * @throws DatiNonValidiException Se la stringa del nome è null o composta unicamente da spazi vuoti.
     */
@@ -60,7 +60,7 @@ public abstract class StrutturaContenitore<T extends Struttura> extends Struttur
     /**
      * @brief Ricerca una sotto-struttura per denominazione (case-insensitive).
      *
-     * @param[in] nomeStruttura Il nome della sotto-struttura da cercare.
+     * @param nomeStruttura Il nome della sotto-struttura da cercare.
      * 
      * @return Optional contenente l'oggetto trovato, o Optional.empty() se assente o parametro non valido.
      */
@@ -74,7 +74,7 @@ public abstract class StrutturaContenitore<T extends Struttura> extends Struttur
     * @details Inserisce l'elemento di tipo T specificato nella collezione interna,
     * previa verifica delle precondizioni e dei vincoli di unicità tra elementi fratelli.
     *
-    * @param[in] struttura L'oggetto di tipo T da inserire nel contenitore.
+    * @param struttura L'oggetto di tipo T da inserire nel contenitore.
     *
     * @return true se l'inserimento ha avuto successo; false altrimenti.
     */
@@ -87,7 +87,7 @@ public abstract class StrutturaContenitore<T extends Struttura> extends Struttur
     *
     * @details Elimina l'elemento di tipo T specificato dalla collezione interna.
     *
-    * @param[in] struttura L'oggetto di tipo T da disassociare dal contenitore.
+    * @param struttura L'oggetto di tipo T da disassociare dal contenitore.
     *
     * @return true se la struttura era presente ed è stata rimossa con successo; false altrimenti.
     */

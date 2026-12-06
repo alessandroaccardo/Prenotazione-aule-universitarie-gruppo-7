@@ -30,8 +30,8 @@ public class AuleController implements Initializable {
     /**
      * @brief Inietta i servizi applicativi AulaService e StrutturaService e popola la tabella iniziale.
      *
-     * @param[in] aulaService Servizio di dominio per la gestione delle aule.
-     * @param[in] strutturaService Servizio di dominio per la gerarchia Campus/Edificio/Piano.
+     * @param aulaService Servizio di dominio per la gestione delle aule.
+     * @param strutturaService Servizio di dominio per la gerarchia Campus/Edificio/Piano.
      */
     public void setServices(AulaService aulaService, StrutturaService strutturaService) {
         // DA IMPLEMENTARE
@@ -83,7 +83,7 @@ public class AuleController implements Initializable {
     /**
      * @brief Mostra il pannello di dettaglio (Scheda Aula) al click su una riga della tabella.
      *
-     * @param[in] aula L'aula selezionata dalla tabella.
+     * @param aula L'aula selezionata dalla tabella.
      */
     private void showAulaDetails(Aula aula) {
         // DA IMPLEMENTARE

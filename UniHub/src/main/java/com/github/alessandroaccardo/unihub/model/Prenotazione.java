@@ -10,18 +10,46 @@ import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+/**
+ * @class Prenotazione
+ * @brief Rappresenta una prenotazione di un'aula universitaria o scolastica.
+ * 
+ * La classe è immutabile e gestisce i dettagli di una singola prenotazione,
+ * inclusi l'aula assegnata, il docente responsabile, il tipo e il nome dell'attività,
+ * i riferimenti temporali e l'eventuale ricorrenza periodica.
+ */
 public class Prenotazione {
     private final Aula aula;
     private final Docente docente;
     private final TipoAttivita tipoAttivita;
     private final String nomeAttivita;
-    private final String id;	// Associamo un ID univoco alla prenotazione
+    private final String id;
     private final LocalDate data;
     private final LocalTime oraInizio;
     private final LocalTime oraFine;
     private final boolean ricorrente;
     private final LocalDate dataFineRicorrenza;
     
+    /**
+     * @brief Costruttore completo della classe Prenotazione.
+     * 
+     * Inizializza una nuova istanza verificando la validità e la coerenza logica 
+     * e temporale di tutti i parametri forniti.
+     * 
+     * @param aula L'aula da prenotare.
+     * @param docente Il docente responsabile.
+     * @param tipoAttivita La tipologia di attività.
+     * @param nomeAttivita La denominazione dell'attività.
+     * @param id L'identificativo univoco della prenotazione.
+     * @param data La data della prenotazione (o data di inizio se ricorrente).
+     * @param oraInizio L'orario di inizio.
+     * @param oraFine L'orario di fine.
+     * @param ricorrente True se la prenotazione è ricorrente, false altrimenti.
+     * @param dataFineRicorrenza La data di fine ricorrenza (obbligatoria se ricorrente è true).
+     * 
+     * @throws DatiNonValidiException Se uno dei parametri obbligatori è nullo/vuoto, 
+     *         se oraFine non è successiva a oraInizio, o se i dati della ricorrenza sono incoerenti.
+     */
     public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita, String nomeAttivita, String id, LocalDate data, LocalTime oraInizio, LocalTime oraFine,
             boolean ricorrente, LocalDate dataFineRicorrenza) {
 	
@@ -74,67 +102,152 @@ public class Prenotazione {
 	this.dataFineRicorrenza = dataFineRicorrenza;
     }
     
+    /**
+     * @brief Costruttore per una prenotazione singola (non ricorrente).
+     * 
+     * Richiama il costruttore principale impostando automaticamente il flag 
+     * di ricorrenza a false e la data di fine ricorrenza a null.
+     * 
+     * @param aula L'aula da prenotare.
+     * @param docente Il docente responsabile.
+     * @param tipoAttivita La tipologia di attività.
+     * @param nomeAttivita La denominazione dell'attività.
+     * @param id L'identificativo univoco della prenotazione.
+     * @param data La data della prenotazione.
+     * @param oraInizio L'orario di inizio.
+     * @param oraFine L'orario di fine.
+     * 
+     * @throws DatiNonValidiException Se i parametri forniti non rispettano i vincoli di validità.
+     */
     public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita, String nomeAttivita, String id, LocalDate data, LocalTime oraInizio, LocalTime oraFine) {
         this(aula, docente, tipoAttivita, nomeAttivita, id, data, oraInizio, oraFine, false, null);
     }
 
     // GETTER
     
+    /**
+     * @brief Restituisce l'aula associata alla prenotazione.
+     * 
+     * @return L'oggetto Aula prenotato.
+     */
     public Aula getAula() {
 	return aula;
     }
 
+    /**
+     * @brief Restituisce il docente responsabile della prenotazione.
+     * 
+     * @return L'oggetto Docente associato.
+     */
     public Docente getDocente() {
 	return docente;
     }
 
+    /**
+     * @brief Restituisce la tipologia dell'attività prenotata.
+     * 
+     * @return Il valore dell'enumerazione TipoAttivita.
+     */
     public TipoAttivita getTipoAttivita() {
 	return tipoAttivita;
     }
 
+    /**
+     * @brief Restituisce la denominazione dell'attività.
+     * 
+     * @return Una stringa contenente il nome dell'attività.
+     */
     public String getNomeAttivita() {
 	return nomeAttivita;
     }
 
+    /**
+     * @brief Restituisce l'identificativo univoco della prenotazione.
+     * 
+     * @return Una stringa rappresentante l'ID.
+     */
     public String getId() {
 	return id;
     }
 
+    /**
+     * @brief Restituisce la data della prenotazione.
+     * 
+     * @return L'oggetto LocalDate relativo alla data (o inizio ricorrenza).
+     */
     public LocalDate getData() {
 	return data;
     }
 
+    /**
+     * @brief Restituisce l'orario di inizio della prenotazione.
+     * 
+     * @return L'oggetto LocalTime di inizio.
+     */
     public LocalTime getOraInizio() {
 	return oraInizio;
     }
 
+    /**
+     * @brief Restituisce l'orario di fine della prenotazione.
+     * 
+     * @return L'oggetto LocalTime di fine.
+     */
     public LocalTime getOraFine() {
 	return oraFine;
     }
 
+    /**
+     * @brief Indica se la prenotazione è ricorrente.
+     * 
+     * @return True se la prenotazione è ricorrente, false altrimenti.
+     */
     public boolean isRicorrente() {
 	return ricorrente;
     }
 
+    /**
+     * @brief Restituisce la data di fine della ricorrenza.
+     * 
+     * @return L'oggetto LocalDate di fine ricorrenza, oppure null se non ricorrente.
+     */
     public LocalDate getDataFineRicorrenza() {
 	return dataFineRicorrenza;
     }
     
     // OVERRIDE
     
+    /**
+     * @brief Verifica l'uguaglianza tra questa prenotazione e un altro oggetto.
+     * 
+     * @param o L'oggetto da confrontare con l'istanza corrente.
+     * 
+     * @return True se gli oggetti sono considerati uguali, false altrimenti.
+     */
     @Override
     public boolean equals(Object o) {
 	// DA IMPLEMENTARE
     }
 
+    /**
+     * @brief Calcola il codice hash per la prenotazione.
+     * 
+     * @return Il valore intero del codice hash.
+     */
     @Override
     public int hashCode() {
 	// DA IMPLEMENTARE
     }
 
+    /**
+     * @brief Restituisce una rappresentazione testuale della prenotazione.
+     * 
+     * @return Una stringa descrittiva dell'oggetto Prenotazione.
+     */
     @Override
     public String toString() {
 	// DA IMPLEMENTARE
     }
+}
     
 }

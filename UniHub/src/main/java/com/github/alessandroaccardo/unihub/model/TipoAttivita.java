@@ -35,7 +35,7 @@ public enum TipoAttivita {
     /**
      * @brief Costruttore privato dell'enumerazione.
      * 
-     * @param[in] attivita L'etichetta testuale leggibile associata alla tipologia di attività.
+     * @param attivita L'etichetta testuale leggibile associata alla tipologia di attività.
      */
     TipoAttivita(String attivita) {
         this.attivita = attivita;

@@ -54,7 +54,7 @@ public class OperatoreService {
     /**
      * @brief Inizializza il servizio fornendo il DAO per la persistenza dell'operatore.
      *
-     * @param[in] operatoreDao Il DAO per l'accesso ai dati dell'operatore.
+     * @param operatoreDao Il DAO per l'accesso ai dati dell'operatore.
      * 
      * @throws DatiNonValidiException Se il DAO fornito è nullo.
      */
@@ -72,8 +72,8 @@ public class OperatoreService {
      * @details Calcola il digest SHA-256 della password inserita e lo confronta con l'hash salvato nel file di persistenza.
      * Se la corrispondenza ha esito positivo, attiva la sessione dell'operatore in memoria.
      *
-     * @param[in] username Lo username fornito dall'ateneo.
-     * @param[in] passwordInserita La password digitata a schermo dall'operatore.
+     * @param username Lo username fornito dall'ateneo.
+     * @param passwordInserita La password digitata a schermo dall'operatore.
      * 
      * @return L'oggetto Operatore autenticato.
      * 
@@ -127,7 +127,7 @@ public class OperatoreService {
     /**
      * @brief Calcola l'hash SHA-256 di una stringa di testo.
      *
-     * @param[in] password La stringa in chiaro da sottoporre ad hashing.
+     * @param password La stringa in chiaro da sottoporre ad hashing.
      * 
      * @return Stringa esadecimale a 64 caratteri rappresentante il digest SHA-256.
      */

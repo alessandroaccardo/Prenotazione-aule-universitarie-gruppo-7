@@ -22,7 +22,7 @@ public class Edificio extends StrutturaContenitore<Piano> {
     * per l'esecuzione dei controlli sulle precondizioni del nome e per la creazione
     * della lista interna dei piani.
     *
-    * @param[in] nome La denominazione ufficiale dell'edificio.
+    * @param nome La denominazione ufficiale dell'edificio.
     *
     * @throws DatiNonValidiException Se la stringa del nome è null o composta unicamente da spazi vuoti.
     */
@@ -54,7 +54,7 @@ public class Edificio extends StrutturaContenitore<Piano> {
     * @details Metodo delegato che richiama addStruttura(Piano) ereditato dalla superclasse.
     * L'inserimento è soggetto ai controlli di unicità del nome e alla validazione dell'oggetto.
     *
-    * @param[in] piano L'istanza di Piano da associare all'Edificio.
+    * @param piano L'istanza di Piano da associare all'Edificio.
     *
     * @return true se l'aggiunta ha avuto successo; false se il piano è null o è già presente
     * un piano con la medesima denominazione nell'edificio.
@@ -69,7 +69,7 @@ public class Edificio extends StrutturaContenitore<Piano> {
     * @details Metodo che richiama removeStruttura(Piano) ereditato dalla superclasse.
     * L'inserimento è soggetto ai controlli di unicità del nome e alla validazione dell'oggetto.
     *
-    * @param[in] piano L'istanza di Piano da disassociare dall'edificio.
+    * @param piano L'istanza di Piano da disassociare dall'edificio.
     *
     * @return true se il piano era presente ed è stato rimosso con successo; false altrimenti.
     */

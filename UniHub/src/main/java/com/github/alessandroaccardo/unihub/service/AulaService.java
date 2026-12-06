@@ -34,7 +34,7 @@ public class AulaService {
     /**
      * @brief Costruttore del servizio di gestione aule.
      *
-     * @param[in] aulaDao DAO per la persistenza delle aule.
+     * @param aulaDao DAO per la persistenza delle aule.
      */
     public AulaService(Dao<Aula, String> aulaDao) {
         // DA IMPLEMENTARE
@@ -43,7 +43,7 @@ public class AulaService {
     /**
      * @brief Verifica se esiste già un'aula registrata con lo stesso codice identificativo.
      *
-     * @param[in] id Codice identificativo univoco dell'aula.
+     * @param id Codice identificativo univoco dell'aula.
      * 
      * @return true se il codice ID è già presente in archivio; false altrimenti.
      */
@@ -54,7 +54,7 @@ public class AulaService {
     /**
      * @brief Registra una nuova aula nell'anagrafica e aggiorna la persistenza locale.
      *
-     * @param[in] aula Entità Aula da aggiungere.
+     * @param aula Entità Aula da aggiungere.
      * 
      * @return L'aula salvata nell'archivio.
      * 
@@ -69,7 +69,7 @@ public class AulaService {
     /**
      * @brief Aggiorna i dati di un'aula esistente mantenendo immutabile il codice ID.
      *
-     * @param[in] aulaModificata Entità Aula contenente i dati aggiornati.
+     * @param aulaModificata Entità Aula contenente i dati aggiornati.
      * 
      * @return L'aula aggiornata.
      * 
@@ -84,7 +84,7 @@ public class AulaService {
     /**
      * @brief Rimuove un'aula dall'anagrafica e cancella a cascata le prenotazioni associate.
      *
-     * @param[in] id Codice identificativo univoco dell'aula da eliminare.
+     * @param id Codice identificativo univoco dell'aula da eliminare.
      * 
      * @throws OperatoreNonAutenticatoException Se l'operatore non è autenticato.
      * @throws EntitaNonTrovataException Se l'aula non risulta presente in archivio.
@@ -99,9 +99,9 @@ public class AulaService {
      * @details Metodo di supporto invocato da StrutturaService in caso di eliminazione di un nodo
      * della gerarchia strutturale (nomeEdificio e nomePiano possono essere null per indicare l'intero livello).
      *
-     * @param[in] nomeCampus Denominazione del Campus.
-     * @param[in] nomeEdificio Denominazione dell'Edificio (opzionale, null se si rimuove l'intero Campus).
-     * @param[in] nomePiano Denominazione del Piano (opzionale, null se si rimuove l'intero Edificio).
+     * @param nomeCampus Denominazione del Campus.
+     * @param nomeEdificio Denominazione dell'Edificio (opzionale, null se si rimuove l'intero Campus).
+     * @param nomePiano Denominazione del Piano (opzionale, null se si rimuove l'intero Edificio).
      * @throws OperatoreNonAutenticatoException Se l'operatore non è autenticato.
      */
     public void removeAulePerStruttura(String nomeCampus, String nomeEdificio, String nomePiano) {
@@ -120,7 +120,7 @@ public class AulaService {
     /**
      * @brief Ricerca le aule filtrando per codice ID o denominazione.
      *
-     * @param[in] id Chiave di ricerca testuale (codice ID o nome aula).
+     * @param id Chiave di ricerca testuale (codice ID o nome aula).
      * 
      * @return Lista delle aule corrispondenti ai criteri di ricerca.
      */
@@ -131,12 +131,12 @@ public class AulaService {
     /**
      * @brief Filtra le aule in base a struttura, capienza minima, dotazioni strumentali e agibilità.
      *
-     * @param[in] nomeCampus Nome del Campus (opzionale, null per ignorare il filtro).
-     * @param[in] nomeEdificio Nome dell'Edificio (opzionale, null per ignorare il filtro).
-     * @param[in] nomePiano Nome del Piano (opzionale, null per ignorare il filtro).
-     * @param[in] capienzaMinima Capienza minima richiesta (0 o negativo per ignorare il filtro).
-     * @param[in] strumentazioniRichieste Insieme delle strumentazioni richieste (opzionale, null o vuoto per ignorare).
-     * @param[in] agibile Se true restituisce solo le aule agibili; se false include anche le non agibili.
+     * @param nomeCampus Nome del Campus (opzionale, null per ignorare il filtro).
+     * @param nomeEdificio Nome dell'Edificio (opzionale, null per ignorare il filtro).
+     * @param nomePiano Nome del Piano (opzionale, null per ignorare il filtro).
+     * @param capienzaMinima Capienza minima richiesta (0 o negativo per ignorare il filtro).
+     * @param strumentazioniRichieste Insieme delle strumentazioni richieste (opzionale, null o vuoto per ignorare).
+     * @param agibile Se true restituisce solo le aule agibili; se false include anche le non agibili.
      * 
      * @return Lista delle aule che soddisfano tutti i filtri impostati.
      */

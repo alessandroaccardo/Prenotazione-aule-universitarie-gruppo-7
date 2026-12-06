@@ -32,7 +32,7 @@ public class DocenteService {
     /**
      * @brief Costruttore completo con iniezione delle dipendenze DAO.
      *
-     * @param[in] docenteDao DAO per la gestione della persistenza dei docenti.
+     * @param docenteDao DAO per la gestione della persistenza dei docenti.
      */
     public DocenteService(Dao<Docente, String> docenteDao, Dao<Prenotazione, String> prenotazioneDao) {
         if (docenteDao == null) {
@@ -55,7 +55,7 @@ public class DocenteService {
      * @details Controlla che la stringa non sia nulla o vuota e contenga esclusivamente
      * caratteri alfabetici, spazi o apostrofi (escludendo cifre o caratteri speciali).
      *
-     * @param[in] valore Stringa da verificare (nome o cognome del docente).
+     * @param valore Stringa da verificare (nome o cognome del docente).
      * 
      * @return true se il valore rispetta i vincoli sintattici; false altrimenti.
      */
@@ -69,7 +69,7 @@ public class DocenteService {
      * @details Controlla che l'indirizzo e-mail sia conforme al formato previsto e coerente
      * con il dominio di ateneo ("@unisa.it").
      *
-     * @param[in] email Indirizzo e-mail istituzionale da validare.
+     * @param email Indirizzo e-mail istituzionale da validare.
      * 
      * @return true se l'e-mail è sintatticamente valida; false altrimenti.
      */
@@ -82,7 +82,7 @@ public class DocenteService {
      *
      * @details L'e-mail istituzionale funge da codice identificativo univoco del docente.
      *
-     * @param[in] email E-mail istituzionale da cercare nell'archivio.
+     * @param email E-mail istituzionale da cercare nell'archivio.
      * 
      * @return true se l'e-mail è già presente; false altrimenti.
      */
@@ -96,7 +96,7 @@ public class DocenteService {
      * @details Richiama isNomeCognomeValido, isEmailValida ed esisteEmail per il controllo,
      * poi inserisce il docente e salva l'archivio su file locale.
      *
-     * @param[in] docente Entità Docente da aggiungere.
+     * @param docente Entità Docente da aggiungere.
      * 
      * @return Il docente salvato nell'archivio.
      * 
@@ -113,7 +113,7 @@ public class DocenteService {
      * mantenendo immutabile l'e-mail istituzionale e riallineando i riferimenti al docente nelle
      * prenotazioni già presenti in agenda.
      *
-     * @param[in] docenteModificato Entità Docente contenente i dati modificati.
+     * @param docenteModificato Entità Docente contenente i dati modificati.
      * 
      * @return Il docente modificato.
      * 
@@ -129,7 +129,7 @@ public class DocenteService {
      * @details Elimina il docente identificato dall'e-mail istituzionale, cancella a cascata
      * tutte le prenotazioni (singole e serie ricorrenti) a lui intestate e aggiorna i file locali.
      *
-     * @param[in] emailIstituzionale Identificativo (e-mail istituzionale) del docente da eliminare.
+     * @param emailIstituzionale Identificativo (e-mail istituzionale) del docente da eliminare.
      */
     public void removeDocente(String email) {
 	// DA IMPLEMENTARE
@@ -141,7 +141,7 @@ public class DocenteService {
      * @details Esegue un confronto parziale e case-insensitive su cognome ed e-mail;
      * se la chiave è nulla o vuota restituisce l'intero elenco ordinato.
      *
-     * @param[in] id Chiave di ricerca (cognome o e-mail istituzionale).
+     * @param id Chiave di ricerca (cognome o e-mail istituzionale).
      * 
      * @return Lista dei docenti corrispondenti ai criteri di ricerca.
      */

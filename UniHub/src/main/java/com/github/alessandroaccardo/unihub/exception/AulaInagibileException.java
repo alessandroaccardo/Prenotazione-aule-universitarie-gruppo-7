@@ -35,7 +35,7 @@ private static final String MESSAGGIO_DEFAULT = "Prenotazione scaduta: orario/gi
     /**
     * @brief Costruttore con messaggio descrittivo dell'anomalia.
     *
-    * @param[in] msg Stringa contenente la descrizione dell'errore.
+    * @param msg Stringa contenente la descrizione dell'errore.
     */
     public AulaInagibileException(String msg) {
 	super(msg);
@@ -46,7 +46,7 @@ private static final String MESSAGGIO_DEFAULT = "Prenotazione scaduta: orario/gi
     *
     * @details Conserva il riferimento all'eccezione sottostante che ha causato il problema.
     *
-    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    * @param causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public AulaInagibileException(Throwable causa) {
 	super(MESSAGGIO_DEFAULT, causa);
@@ -55,8 +55,8 @@ private static final String MESSAGGIO_DEFAULT = "Prenotazione scaduta: orario/gi
     /**
     * @brief Costruttore completo con messaggio descrittivo e causa scatenante.
     *
-    * @param[in] msg Stringa contenente la descrizione dell'errore.
-    * @param[in] causa L'oggetto Throwable rappresentante l'eccezione originaria.
+    * @param msg Stringa contenente la descrizione dell'errore.
+    * @param causa L'oggetto Throwable rappresentante l'eccezione originaria.
     */
     public AulaInagibileException(String msg, Throwable causa) {
 	super(msg, causa);

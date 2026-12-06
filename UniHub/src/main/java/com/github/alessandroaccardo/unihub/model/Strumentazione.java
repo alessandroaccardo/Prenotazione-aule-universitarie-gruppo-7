@@ -32,7 +32,7 @@ public enum Strumentazione {
     /**
      * @brief Costruttore privato dell'enumerazione.
      * 
-     * @param[in] strumentazione L'etichetta testuale leggibile associata alla dotazione strumentale.
+     * @param strumentazione L'etichetta testuale leggibile associata alla dotazione strumentale.
      */
     Strumentazione(String strumentazione) {
         this.strumentazione = strumentazione;

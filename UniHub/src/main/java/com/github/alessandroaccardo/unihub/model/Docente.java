@@ -26,7 +26,7 @@ import java.util.Objects;
  * 
  * @details Garantisce che l'indirizzo e-mail istituzionale funga da chiave primaria immutabile
  * e implementa Comparable<Docente> per l'ordinamento alfabetico predefinito
- * per cognome e nome . Implementa Serializable per la persistenza su file locale.
+ * per cognome e nome. Implementa Serializable per la persistenza su file locale.
  */
 public class Docente implements Serializable {
     
@@ -49,12 +49,12 @@ public class Docente implements Serializable {
      * @details Valida sintatticamente i campi obbligatori (nome, cognome, email istituzionale)
      * e normalizza gli eventuali campi facoltativi (dipartimento, descrizione, percorsoFoto).
      * 
-     * @param[in] nome Nome del docente (non vuoto, solo caratteri alfabetici, spazi o apostrofi).
-     * @param[in] cognome Cognome del docente (non vuoto, solo caratteri alfabetici, spazi o apostrofi).
-     * @param[in] email Indirizzo e-mail istituzionale univoco.
-     * @param[in] dipartimento Dipartimento di appartenenza (facoltativo, può essere null o vuoto).
-     * @param[in] descrizione Note descrittive sul docente (facoltativo, può essere null o vuoto).
-     * @param[in] fotoPath Percorso sul file system dell'immagine profilo (facoltativo, può essere null o vuoto).
+     * @param nome Nome del docente (non vuoto, solo caratteri alfabetici, spazi o apostrofi).
+     * @param cognome Cognome del docente (non vuoto, solo caratteri alfabetici, spazi o apostrofi).
+     * @param email Indirizzo e-mail istituzionale univoco.
+     * @param dipartimento Dipartimento di appartenenza (facoltativo, può essere null o vuoto).
+     * @param descrizione Note descrittive sul docente (facoltativo, può essere null o vuoto).
+     * @param fotoPath Percorso sul file system dell'immagine profilo (facoltativo, può essere null o vuoto).
      * 
      * @throws FormatoEmailNonValidoException Se email non rispetta i vincoli sintattici.
      * @throws CaratteriNonValidiException Se nome non rispetta i vincoli sintattici.
@@ -79,6 +79,20 @@ public class Docente implements Serializable {
         this.fotoPath = (fotoPath != null) ? fotoPath.trim() : "";
     }
     
+    
+    /**
+     * @brief Costruttore di convenienza per l'inizializzazione di un Docente con i soli dati obbligatori.
+     *
+     * @details Inizializza le informazioni essenziali dell'anagrafica docente delegando al costruttore completo
+     * ed impostando a stringa vuota ("") i campi facoltativi (dipartimento, descrizione, fotoPath).
+     *
+     * @param nome Nome del docente (non vuoto, solo caratteri alfabetici, spazi o apostrofi).
+     * @param cognome Cognome del docente (non vuoto, solo caratteri alfabetici, spazi o apostrofi).
+     * @param email Indirizzo e-mail istituzionale univoco (@unisa.it).
+     *
+     * @throws FormatoEmailNonValidoException Se l'e-mail non rispetta i vincoli sintattici del formato istituzionale.
+     * @throws CaratteriNonValidiException Se il nome o il cognome risultano nulli o contengono caratteri non ammessi.
+     */
     public Docente(String nome, String cognome, String email) {
         this(nome, cognome, email, "", "", "");
     }
@@ -144,7 +158,7 @@ public class Docente implements Serializable {
     /**
      * @brief Aggiorna il nome del docente previa validazione sintattica.
      * 
-     * @param[in] nome Il nuovo nome (non null, non vuoto, solo lettere, spazi e apostrofi).
+     * @param nome Il nuovo nome (non null, non vuoto, solo lettere, spazi e apostrofi).
      * 
      * @throws CaratteriNonValidiException Se il nome è vuoto o contiene numeri/simboli non ammessi.
      */
@@ -159,7 +173,7 @@ public class Docente implements Serializable {
     /**
      * @brief Aggiorna il cognome del docente previa validazione sintattica.
      * 
-     * @param[in] cognome Il nuovo cognome (non null, non vuoto, solo lettere, spazi e apostrofi).
+     * @param cognome Il nuovo cognome (non null, non vuoto, solo lettere, spazi e apostrofi).
      * 
      * @throws CaratteriNonValidiException Se il cognome è vuoto o contiene numeri/simboli non ammessi.
      */
@@ -173,7 +187,7 @@ public class Docente implements Serializable {
     /**
      * @brief Aggiorna il dipartimento di appartenenza del docente.
      * 
-     * @param[in] dipartimento Il nuovo dipartimento (se null o vuoto viene memorizzato come null).
+     * @param dipartimento Il nuovo dipartimento (se null o vuoto viene memorizzato come null).
      */
     public void setDipartimento(String dipartimento) {
         this.dipartimento = (dipartimento == null || dipartimento.trim().isEmpty()) ? "" : dipartimento.trim();
@@ -182,7 +196,7 @@ public class Docente implements Serializable {
     /**
      * @brief Aggiorna la descrizione del docente.
      * 
-     * @param[in] descrizione La nuova descrizione (se null o vuota viene memorizzata come null).
+     * @param descrizione La nuova descrizione (se null o vuota viene memorizzata come null).
      */
     public void setDescrizione(String descrizione) {
         this.descrizione = (descrizione == null || descrizione.trim().isEmpty()) ? "" : descrizione.trim();
@@ -191,7 +205,7 @@ public class Docente implements Serializable {
     /**
      * @brief Aggiorna il percorso dell'immagine profilo del docente.
      * 
-     * @param[in] percorsoFoto Il nuovo path del file immagine (se null o vuoto viene memorizzato come null).
+     * @param percorsoFoto Il nuovo path del file immagine (se null o vuoto viene memorizzato come null).
      */
     public void setFotoPath(String fotoPath) {
         this.fotoPath = (fotoPath == null || fotoPath.trim().isEmpty()) ? "" : fotoPath.trim();
@@ -202,7 +216,7 @@ public class Docente implements Serializable {
     /**
      * @brief Verifica l'uguaglianza logica tra due docenti basandosi sull'e-mail istituzionale.
      * 
-     * @param[in] o L'oggetto da confrontare.
+     * @param o L'oggetto da confrontare.
      * 
      * @return true se le e-mail istituzionali coincidono (case-insensitive); false altrimenti.
      */

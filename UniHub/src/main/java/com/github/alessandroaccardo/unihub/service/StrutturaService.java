@@ -1,4 +1,4 @@
-+/**
+/**
  * @file StrutturaService.java
  * @brief Servizio applicativo per la gestione dell'anagrafica gerarchica delle strutture (Campus, Edifici e Piani).
  *
@@ -36,8 +36,8 @@ public class StrutturaService {
     /**
     * @brief Costruttore.
     *
-    * @param[in] strutturaDao DAO per la gestione dell'aggregato Campus.
-    * @param[in] aulaService Servizio per la gestione dell'anagrafica aule e cancellazione a cascata.
+    * @param strutturaDao DAO per la gestione dell'aggregato Campus.
+    * @param aulaService Servizio per la gestione dell'anagrafica aule e cancellazione a cascata.
     */
     public StrutturaService(Dao<Campus, String> strutturaDao, AulaService aulaService) {
 	if (strutturaDao == null || aulaService == null) {
@@ -51,7 +51,7 @@ public class StrutturaService {
     /**
     * @brief Registra un nuovo Campus nell'anagrafica delle strutture.
     *
-    * @param[in] nomeCampus Denominazione del nuovo Campus.
+    * @param nomeCampus Denominazione del nuovo Campus.
     * 
     * @return Il Campus creato.
     * 
@@ -66,8 +66,8 @@ public class StrutturaService {
     /**
     * @brief Registra un nuovo Edificio all'interno di uno specifico Campus.
     *
-    * @param[in] nomeCampus Nome del Campus padre.
-    * @param[in] nomeEdificio Denominazione del nuovo Edificio.
+    * @param nomeCampus Nome del Campus padre.
+    * @param nomeEdificio Denominazione del nuovo Edificio.
     * 
     * @return L'Edificio creato.
     * 
@@ -83,9 +83,9 @@ public class StrutturaService {
     /**
     * @brief Registra un nuovo Piano all'interno di uno specifico Edificio e Campus.
     *
-    * @param[in] nomeCampus Nome del Campus.
-    * @param[in] nomeEdificio Nome dell'Edificio padre.
-    * @param[in] nomePiano Denominazione del nuovo Piano.
+    * @param nomeCampus Nome del Campus.
+    * @param nomeEdificio Nome dell'Edificio padre.
+    * @param nomePiano Denominazione del nuovo Piano.
     * 
     * @return Il Piano creato.
     * 
@@ -101,7 +101,7 @@ public class StrutturaService {
     /**
     * @brief Rimuove un Campus e delega ad AulaService la cancellazione a cascata delle aule e prenotazioni.
     *
-    * @param[in] nomeCampus Nome del Campus da eliminare.
+    * @param nomeCampus Nome del Campus da eliminare.
     * 
     * @throws OperatoreNonAutenticatoException Se l'operatore non è loggato.
     * @throws EntitaNonTrovataException Se il Campus non esiste in archivio.
@@ -113,8 +113,8 @@ public class StrutturaService {
     /**
     * @brief Rimuove un Edificio e delega ad AulaService la cancellazione a cascata delle aule e prenotazioni dipendenti.
     *
-    * @param[in] nomeCampus Nome del Campus appartenente.
-    * @param[in] nomeEdificio Nome dell'Edificio da eliminare.
+    * @param nomeCampus Nome del Campus appartenente.
+    * @param nomeEdificio Nome dell'Edificio da eliminare.
     * 
     * @throws OperatoreNonAutenticatoException Se l'operatore non è loggato.
     * @throws EntitaNonTrovataException Se il Campus o l'Edificio non esistono.
@@ -126,9 +126,9 @@ public class StrutturaService {
     /**
     * @brief Rimuove un Piano e delega ad AulaService la cancellazione a cascata delle aule e prenotazioni.
     *
-    * @param[in] nomeCampus Nome del Campus.
-    * @param[in] nomeEdificio Nome dell'Edificio.
-    * @param[in] nomePiano Nome del Piano da eliminare.
+    * @param nomeCampus Nome del Campus.
+    * @param nomeEdificio Nome dell'Edificio.
+    * @param nomePiano Nome del Piano da eliminare.
     * 
     * @throws OperatoreNonAutenticatoException Se l'operatore non è loggato.
     * @throws EntitaNonTrovataException Se una delle componenti della struttura non esiste.
@@ -149,7 +149,7 @@ public class StrutturaService {
     /**
     * @brief Restituisce l'elenco degli Edifici appartenenti a un determinato Campus.
     *
-    * @param[in] nomeCampus Nome del Campus selezionato.
+    * @param nomeCampus Nome del Campus selezionato.
     * 
     * @return Lista degli Edifici presenti nel Campus (vuota se il Campus non esiste).
     */
@@ -160,8 +160,8 @@ public class StrutturaService {
    /**
     * @brief Restituisce l'elenco dei Piani appartenenti a un determinato Edificio e Campus.
     *
-    * @param[in] nomeCampus Nome del Campus.
-    * @param[in] nomeEdificio Nome dell'Edificio.
+    * @param nomeCampus Nome del Campus.
+    * @param nomeEdificio Nome dell'Edificio.
     * 
     * @return Lista dei Piani presenti nell'Edificio (vuota se non trovati).
     */ 

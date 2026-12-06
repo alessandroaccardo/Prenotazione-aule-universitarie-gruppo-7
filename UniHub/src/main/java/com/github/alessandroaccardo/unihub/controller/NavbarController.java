@@ -59,7 +59,7 @@ public class NavbarController implements Initializable {
     /**
      * @brief Carica dinamicamente la vista FXML selezionata nell'area centrale.
      *
-     * @param[in] fxmlPath Percorso del file FXML da caricare.
+     * @param fxmlPath Percorso del file FXML da caricare.
      */
     private void loadView(String fxmlPath) {
         // DA IMPLEMENTARE
