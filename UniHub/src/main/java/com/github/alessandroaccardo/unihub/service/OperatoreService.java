@@ -130,6 +130,8 @@ public class OperatoreService {
      * @param password La stringa in chiaro da sottoporre ad hashing.
      * 
      * @return Stringa esadecimale a 64 caratteri rappresentante il digest SHA-256.
+     * 
+     * @throws DatiNonValidiException Se la password fornita è nulla.
      */
     public String hashPassword(String password) {
         if (password == null) {

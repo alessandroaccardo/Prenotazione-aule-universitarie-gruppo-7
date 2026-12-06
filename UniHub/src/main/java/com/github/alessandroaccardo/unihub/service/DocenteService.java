@@ -5,6 +5,10 @@
  * @details Include le operazioni di validazione, inserimento, modifica, ricerca, ordinamento
  * ed eliminazione dei docenti, il controllo di disponibilità e la persistenza tramite DocenteCsvDao.
  * 
+ * @see com.github.alessandroaccardo.unihub.model.Docente
+ * @see com.github.alessandroaccardo.unihub.model.Prenotazione
+ * @see com.github.alessandroaccardo.unihub.persistence.Dao
+ * 
  * @author Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.service;
@@ -13,9 +17,6 @@ import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import com.github.alessandroaccardo.unihub.model.Docente;
 import com.github.alessandroaccardo.unihub.model.Prenotazione;
 import com.github.alessandroaccardo.unihub.persistence.Dao;
-import com.github.alessandroaccardo.unihub.persistence.DocenteCsvDao;
-import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.List;
 
 /**
@@ -33,6 +34,9 @@ public class DocenteService {
      * @brief Costruttore completo con iniezione delle dipendenze DAO.
      *
      * @param docenteDao DAO per la gestione della persistenza dei docenti.
+     * @param prenotazioneDao DAO per la gestione delle prenotazioni associate ai docenti.
+     * 
+     * @throws DatiNonValidiException Se il riferimento al DAO docenti è nullo.
      */
     public DocenteService(Dao<Docente, String> docenteDao, Dao<Prenotazione, String> prenotazioneDao) {
         if (docenteDao == null) {
@@ -44,6 +48,10 @@ public class DocenteService {
 
     /**
      * @brief Costruttore di convenienza per il solo DAO docente.
+     *
+     * @param docenteDao DAO per la gestione della persistenza dei docenti.
+     * 
+     * @throws DatiNonValidiException Se il riferimento al DAO docenti è nullo.
      */
     public DocenteService(Dao<Docente, String> docenteDao) {
         this(docenteDao, null);
@@ -129,7 +137,7 @@ public class DocenteService {
      * @details Elimina il docente identificato dall'e-mail istituzionale, cancella a cascata
      * tutte le prenotazioni (singole e serie ricorrenti) a lui intestate e aggiorna i file locali.
      *
-     * @param emailIstituzionale Identificativo (e-mail istituzionale) del docente da eliminare.
+     * @param email Identificativo (e-mail istituzionale) del docente da eliminare.
      */
     public void removeDocente(String email) {
 	// DA IMPLEMENTARE

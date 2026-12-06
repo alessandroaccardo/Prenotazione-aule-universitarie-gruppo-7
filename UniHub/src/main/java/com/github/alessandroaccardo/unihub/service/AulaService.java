@@ -6,6 +6,10 @@
  * consultazione, filtraggio e verifica della disponibilità delle aule dell'ateneo,
  * gestendo la persistenza tramite Dao<Aula, String>.
  *
+ * @see com.github.alessandroaccardo.unihub.model.Aula
+ * @see com.github.alessandroaccardo.unihub.model.Strumentazione
+ * @see com.github.alessandroaccardo.unihub.persistence.Dao
+ *
  * @author Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.service;
@@ -35,6 +39,8 @@ public class AulaService {
      * @brief Costruttore del servizio di gestione aule.
      *
      * @param aulaDao DAO per la persistenza delle aule.
+     *
+     * @throws DatiNonValidiException Se il DAO fornito è nullo.
      */
     public AulaService(Dao<Aula, String> aulaDao) {
         // DA IMPLEMENTARE
