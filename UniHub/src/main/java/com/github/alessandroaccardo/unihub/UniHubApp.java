@@ -25,8 +25,9 @@ package com.github.alessandroaccardo.unihub;
 import com.github.alessandroaccardo.unihub.service.AulaService;
 import com.github.alessandroaccardo.unihub.service.DocenteService;
 import com.github.alessandroaccardo.unihub.service.PrenotazioneService;
-import com.github.alessandroaccardo.unihub.service.SessioneService;
+import com.github.alessandroaccardo.unihub.service.OperatoreService;
 import com.github.alessandroaccardo.unihub.service.StrutturaService;
+import javafx.application.Application;
 import javafx.stage.Stage;
 
 /**
@@ -38,7 +39,7 @@ import javafx.stage.Stage;
  * l'iniezione delle dipendenze nei controller e la gestione delle eccezioni critiche di avvio.
  */
 public class UniHubApp extends Application {
-    private SessioneService sessioneService;
+    private OperatoreService sessioneService;
     private DocenteService docenteService;
     private AulaService aulaService;
     private PrenotazioneService prenotazioneService;
