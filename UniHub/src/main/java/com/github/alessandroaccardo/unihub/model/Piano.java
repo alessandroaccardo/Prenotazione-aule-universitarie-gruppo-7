@@ -26,7 +26,7 @@ import java.util.Optional;
 /**
  * @class Piano
  * 
- * @brief Classe entità che rappresenta un piano edificio e il contenitore delle aule didattiche.
+ * @brief Classe entità che rappresenta un piano di un edificio e il contenitore delle aule didattiche.
  *
  * @details Estende la classe astratta Struttura e gestisce le relazioni di composizione con l'entità Aula.
  */

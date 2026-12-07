@@ -26,7 +26,7 @@ import java.util.Optional;
  * garantendo il riuso del codice e la sicurezza dei tipi per le classi concrete
  * derivate, quali Campus ed Edificio.
  *
- * @param<T> Il tipo concreto della struttura figlia contenuta (deve estendere Struttura).
+ * @param <T> Il tipo concreto della struttura figlia contenuta (deve estendere Struttura).
  */
 public abstract class StrutturaContenitore<T extends Struttura> extends Struttura {
     protected final List<T> strutture;
@@ -65,7 +65,7 @@ public abstract class StrutturaContenitore<T extends Struttura> extends Struttur
      * 
      * @return Optional contenente l'oggetto trovato, o Optional.empty() se assente o parametro non valido.
      */
-    public Optional<T> getStruttura(String struttura) {
+    public Optional<T> getStruttura(String nomeStruttura) {
         // DA IMPLEMENTARE
     }
     

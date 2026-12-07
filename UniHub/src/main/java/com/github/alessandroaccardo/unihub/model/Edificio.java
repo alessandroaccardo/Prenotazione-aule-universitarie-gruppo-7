@@ -56,7 +56,7 @@ public class Edificio extends StrutturaContenitore<Piano> {
     }
     
     /**
-     * @brief Ricerca un piano all'interno del campus in base al nome (case-insensitive).
+     * @brief Ricerca un piano all'interno dell'edificio in base al nome (case-insensitive).
      */
     public Optional<Piano> getPiano(String nomePiano) {
         return getStruttura(nomePiano); // Delega al metodo generico di StrutturaContenitore

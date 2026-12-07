@@ -83,7 +83,7 @@ public class PrenotazioneService {
     /**
      * @brief Registra una serie di prenotazioni ricorrenti settimanali in un intervallo di date.
      *
-     * @param codiceAula Codice identificativo univoco dell'aula da prenotare.
+     * @param idAula Codice identificativo univoco dell'aula da prenotare.
      * @param emailDocente Indirizzo e-mail istituzionale del docente richiedente.
      * @param dataInizio Data della prima occorrenza della serie.
      * @param dataTermine Data limite entro cui generare le occorrenze settimanali.
@@ -100,7 +100,7 @@ public class PrenotazioneService {
      * @throws EntitaNonTrovataException Se l'aula o il docente non esistono in archivio.
      * @throws AulaInagibileException Se l'aula selezionata risulta non agibile.
      */
-    public List<Prenotazione> addPrenotazioneRicorrente(String codiceAula, String emailDocente, LocalDate dataInizio,
+    public List<Prenotazione> addPrenotazioneRicorrente(String idAula, String emailDocente, LocalDate dataInizio,
             LocalDate dataTermine, LocalTime oraInizio, LocalTime oraFine, String tipoAttivita, String denominazione) {
         // DA IMPLEMENTARE
     }
@@ -262,7 +262,7 @@ public class PrenotazioneService {
     /**
      * @brief Verifica che non vi siano sovrapposizioni orarie né per l'aula né per il docente.
      *
-     * @param codiceAula Codice dell'aula da verificare.
+     * @param idAula Codice dell'aula da verificare.
      * @param emailDocente E-mail del docente da verificare.
      * @param data Data della prenotazione.
      * @param oraInizio Orario di inizio.
@@ -271,7 +271,7 @@ public class PrenotazioneService {
      *
      * @throws SovrapposizioneOrariaException Se viene rilevato un conflitto orario per aula o docente.
      */
-    private void checkAssenzaSovrapposizioni(String codiceAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idPrenotazioneEsclusa)
+    private void checkAssenzaSovrapposizioni(String idAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idPrenotazioneEsclusa)
             throws SovrapposizioneOrariaException {
         // DA IMPLEMENTARE
     }
@@ -279,7 +279,7 @@ public class PrenotazioneService {
     /**
      * @brief Controlla se esiste almeno una prenotazione in conflitto per aula o docente nella fascia specificata.
      *
-     * @param codiceAula Codice dell'aula.
+     * @param idAula Codice dell'aula.
      * @param emailDocente E-mail del docente.
      * @param data Data da verificare.
      * @param oraInizio Orario di inizio.
@@ -288,7 +288,7 @@ public class PrenotazioneService {
      *
      * @return true se esiste una sovrapposizione; false altrimenti.
      */
-    private boolean hasSovrapposizione(String codiceAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idPrenotazioneEsclusa) {
+    private boolean hasSovrapposizione(String idAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idPrenotazioneEsclusa) {
         // DA IMPLEMENTARE
     }
     

@@ -47,7 +47,7 @@ public class SchedaDocenteController {
     // METODI PRIVATI
 
     /**
-     * @brief Popola le etichette della GUI ed imposta l'immagine del profilo del docente.
+     * @brief Popola le etichette della GUI e imposta l'immagine del profilo del docente.
      */
     private void showInformazioniDocente() {
         // DA IMPLEMENTARE

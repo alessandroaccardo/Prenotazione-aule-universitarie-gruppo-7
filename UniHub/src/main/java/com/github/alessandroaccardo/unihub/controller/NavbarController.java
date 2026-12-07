@@ -100,7 +100,7 @@ public class NavbarController implements Initializable {
     }
 
     /**
-     * @brief Carica dinamicamente la vista FXML selezionata nell'area centrale ed inietta i servizi di dominio al controller figlio.
+     * @brief Carica dinamicamente la vista FXML selezionata nell'area centrale e inietta i servizi di dominio al controller figlio.
      *
      * @param fxmlPath Percorso del file FXML da caricare.
      */

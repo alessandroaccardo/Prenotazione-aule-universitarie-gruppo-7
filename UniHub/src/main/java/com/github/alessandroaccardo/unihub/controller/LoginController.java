@@ -6,7 +6,7 @@
  * @details Intercetta l'evento di login, valida i campi di testo dell'interfaccia grafica,
  * delega l'autenticazione a OperatoreService e gestisce il caricamento della vista principale.
  * 
- * @see com.github.alessandroaccardo.unihub.service.SessioneService
+ * @see com.github.alessandroaccardo.unihub.service.OperatoreService
  * @see com.github.alessandroaccardo.unihub.model.Operatore
  * @see com.github.alessandroaccardo.unihub.controller.NavbarController
  * @see com.github.alessandroaccardo.unihub.exception.CredenzialiNonValideException
@@ -37,7 +37,7 @@ public class LoginController implements Initializable {
     /**
      * @brief Inietta l'istanza del servizio applicativo SessioneService.
      *
-     * @param[in] sessioneService Istanza del servizio di gestione della sessione utente.
+     * @param[in] operatoreService Istanza del servizio di gestione della sessione utente.
      *
      * @see com.github.alessandroaccardo.unihub.service.SessioneService
      */

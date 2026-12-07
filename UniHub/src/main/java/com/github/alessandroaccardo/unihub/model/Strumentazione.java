@@ -14,7 +14,7 @@
 package com.github.alessandroaccardo.unihub.model;
 
 /**
- * @enum Strumentazione.java
+ * @enum Strumentazione
  * 
  * @brief Enumerazione delle dotazioni strumentali delle aule didattiche.
  * 

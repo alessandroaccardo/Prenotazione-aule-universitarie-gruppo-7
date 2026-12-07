@@ -5,8 +5,8 @@
  *
  * @details Schermata di consultazione dei dettagli di un impegno in agenda a tutto schermo.
  * Visualizza le informazioni complete della prenotazione (aula, docente, data, fascia oraria, causale ed eventuale periodicità).
- * Contiene il pulsante "Elimina" (che attiva l'Alert a 3 pulsanti per la gestione delle cancellazioni singole o della serie ricorrente)
- * e il pulsante "Indietro" per ritornare alla vista dell'agenda principale.
+ * Contiene il pulsante "Elimina" (che attiva l'Alert a 3 pulsanti per la gestione delle cancellazioni singole o della serie ricorrente).
+ * 
  *
  * @see com.github.alessandroaccardo.unihub.model.Prenotazione
  * @see com.github.alessandroaccardo.unihub.service.PrenotazioneService

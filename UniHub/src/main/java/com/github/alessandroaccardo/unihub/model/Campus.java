@@ -23,7 +23,7 @@ import java.util.Optional;
  * @brief Classe entità che rappresenta un campus dell'ateneo e il contenitore dei suoi edifici.
  *
  * @details Specializza StrutturaContenitore per il tipo Edificio, fornendo i metodi specifici di dominio
- * per la consultazione, l'inserimento e la rimozione dei piani.
+ * per la consultazione, l'inserimento e la rimozione degli edifici.
  */
 public class Campus extends StrutturaContenitore<Edificio> {
     

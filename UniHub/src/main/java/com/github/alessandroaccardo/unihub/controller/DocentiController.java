@@ -4,7 +4,7 @@
  * @brief Controller JavaFX per la vista principale della gestione docenti.
  *
  * @details Mantiene un'interfaccia contenente esclusivamente la tabella dei docenti ordinata alfabeticamente,
- * la barra di ricerca per cognome/e-mail e il pulsante per l'aggiunta di un nuovo docente. La selezione di un riga
+ * la barra di ricerca per cognome/e-mail e il pulsante per l'aggiunta di un nuovo docente. La selezione di una riga
  * scatena l'apertura della finestra modale di dettaglio SchedaDocenteController.
  *
  * @see com.github.alessandroaccardo.unihub.service.DocenteService

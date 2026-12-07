@@ -3,7 +3,7 @@
  *
  * @brief Controller JavaFX per la finestra modale di inserimento o modifica dell'anagrafica docente.
  *
- * @details Gestisce l'acquisizione, la validazione sintattica dei dati (nome, cognome, e-mail) ed il salvataggio
+ * @details Gestisce l'acquisizione, la validazione sintattica dei dati (nome, cognome, e-mail) e il salvataggio
  * del docente. In modalità modifica mantiene l'e-mail disabilitata. Contiene i tasti "Salva" e "Annulla".
  *
  * @see com.github.alessandroaccardo.unihub.model.Docente

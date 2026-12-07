@@ -101,7 +101,7 @@ public class DocenteService {
     /**
      * @brief Registra un nuovo docente nell'anagrafica e aggiorna la persistenza locale.
      *
-     * @details Richiama isNomeCognomeValido, isEmailValida ed esisteEmail per il controllo,
+     * @details Richiama isNomeCognomeValido, isEmailValida ed existsEmail per il controllo,
      * poi inserisce il docente e salva l'archivio su file locale.
      *
      * @param docente Entità Docente da aggiungere.

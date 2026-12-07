@@ -66,7 +66,7 @@ public class Aula {
             throw new DatiNonValidiException("Il campus non può essere nullo.");
         }
         if (edificio == null) {
-            throw new DatiNonValidiException("L'edficio non può essere nullo.");
+            throw new DatiNonValidiException("L'edificio non può essere nullo.");
         }
         if (piano == null) {
             throw new DatiNonValidiException("Il piano non può essere nullo.");
@@ -97,7 +97,7 @@ public class Aula {
     /**
      * @brief Costruttore semplificato della classe Aula.
      *
-     * @details Richiama il costruttore completo impostando per impostazione predefinita
+     * @details Richiama il costruttore completo impostando di default
      * l'insieme delle strumentazioni a vuoto (null) e lo stato di agibilità a true.
      *
      * @param campus Il campus di appartenenza dell'aula.

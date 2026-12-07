@@ -115,7 +115,7 @@ public class PrenotazioniController implements Initializable {
      * @brief Passa alla schermata di dettaglio della prenotazione selezionata.
      *
      * @details Invoca la navigazione verso SchedaPrenotazioneController per mostrare a tutto schermo i dettagli completi
-     * della prenotazione ed offrire le opzioni di eliminazione singola o di serie ricorrente.
+     * della prenotazione e offrire le opzioni di eliminazione singola o di serie ricorrente.
      *
      * @param prenotazione La prenotazione selezionata dalla tabella dell'agenda.
      */

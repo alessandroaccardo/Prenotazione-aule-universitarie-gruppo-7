@@ -156,14 +156,14 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
         // DA IMPLEMENTARE
     }
 
-    /**
-     * @brief Formatta la tipologia di attività per la serializzazione nel file CSV.
+     /**
+     * @brief Serializza l'attività in formato testuale per la scrittura su CSV.
      *
-     * @param attivita Stringa rappresentante il tipo di attività da formattare.
-     *
-     * @return La costante TipoAttivita formattata.
+     * @param attivita  La costante TipoAttivita da serializzare..
+     * 
+     * @return Stringa formattata pronta per essere salvata nella colonna CSV.
      */
-    private TipoAttivita formatTipoAttivita(String attivita) {
+    private String formatTipoAttivita(TipoAttivita attivita) {
         // DA IMPLEMENTARE
     }
     
