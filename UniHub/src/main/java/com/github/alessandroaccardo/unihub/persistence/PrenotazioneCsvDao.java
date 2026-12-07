@@ -111,7 +111,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      */
     @Override
     public List<Prenotazione> findAll() {
-        return caricaListaDaCsv();
+        // DA IMPLEMENTARE
     }
   
     // METODI PRIVATI

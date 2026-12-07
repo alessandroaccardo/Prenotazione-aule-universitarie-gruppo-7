@@ -63,6 +63,8 @@ public class WizardPrenotazioneController {
     public void initData(PrenotazioneService prenotazioneService, AulaService aulaService, DocenteService docenteService, NavbarController navbarController) {
         // DA IMPLEMENTARE
     }
+    
+    // METODI PRIVATI
 
     // STEP 1: SELEZIONE AULA
 
@@ -163,4 +165,5 @@ public class WizardPrenotazioneController {
     private void handleAnnullaPrenotazione(ActionEvent event) {
         // DA IMPLEMENTARE
     }
+    
 }

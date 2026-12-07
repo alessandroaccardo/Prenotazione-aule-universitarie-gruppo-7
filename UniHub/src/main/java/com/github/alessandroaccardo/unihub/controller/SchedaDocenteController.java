@@ -43,6 +43,8 @@ public class SchedaDocenteController {
     public void initData(Docente docente, DocenteService docenteService, PrenotazioneService prenotazioneService, DocentiController docentiController) {
         // DA IMPLEMENTARE
     }
+    
+    // METODI PRIVATI
 
     /**
      * @brief Popola le etichette della GUI ed imposta l'immagine del profilo del docente.

@@ -17,7 +17,7 @@ package com.github.alessandroaccardo.unihub.exception;
 /**
  * @class EntitaNonTrovataException
  * 
- * @brief Eccezione lanciata a fronte di fallimenti nelle operazioni di I/O o persistenza dati.
+ * @brief Eccezione lanciata a fronte del fallimento nella ricerca di un'entità.
  */
 public class EntitaNonTrovataException extends UniHubException  {
     private static final String MESSAGGIO_DEFAULT = "Entità non trovata: l'entità richiesta non è stata trovata all'interno dell'archivio di sistema.";

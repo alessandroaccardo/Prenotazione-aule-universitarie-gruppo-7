@@ -55,6 +55,8 @@ public class LoginController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         // DA IMPLEMENTARE
     }
+    
+    // METODI PRIVATI
 
     /**
      * @brief Handler del pulsante di Login.

@@ -56,6 +56,15 @@ public class DocentiController implements Initializable {
     }
     
     /**
+     * @brief Ricarica la tabella dei docenti mantenendo l'ordinamento alfabetico per cognome e nome.
+     */
+    public void refreshTable() {
+        // DA IMPLEMENTARE
+    }
+    
+    // METODI PRIVATI
+    
+    /**
      * @brief Filtra reattivamente la tabella dei docenti per cognome o e-mail.
      */
     private void handleSearch() {
@@ -77,13 +86,6 @@ public class DocentiController implements Initializable {
      * @param docente Il docente selezionato dalla riga della TableView.
      */
     private void openPopUpDettaglioDocente(Docente docente) {
-        // DA IMPLEMENTARE
-    }
-
-    /**
-     * @brief Ricarica la tabella dei docenti mantenendo l'ordinamento alfabetico per cognome e nome.
-     */
-    public void refreshTable() {
         // DA IMPLEMENTARE
     }
     

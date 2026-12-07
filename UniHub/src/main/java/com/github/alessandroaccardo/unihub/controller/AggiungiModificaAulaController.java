@@ -49,6 +49,8 @@ public class AggiungiModificaAulaController {
     public void initData(AulaService aulaService, StrutturaService strutturaService, PrenotazioneService prenotazioneService, Aula aulaDaModificare, AuleController auleController) {
         // DA IMPLEMENTARE
     }
+    
+    // METODI PRIVATI
 
     /**
      * @brief Gestisce l'aggiunta rapida di un nuovo Campus, Edificio o Piano tramite pop-up dedicato.

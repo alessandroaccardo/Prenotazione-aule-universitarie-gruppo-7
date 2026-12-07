@@ -113,7 +113,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
 	// DA IMPLEMENTARE
     }
     
-    /* METODI PRIVATI (per il corretto funzionamento della classe) */
+    // METODI PRIVATI
     
     /**
     * @brief Verifica l'esistenza del file su disco; se assente, lo crea e vi scrive una lista vuota.

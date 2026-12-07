@@ -72,6 +72,15 @@ public class PrenotazioniController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         // DA IMPLEMENTARE
     }
+    
+    /**
+     * @brief Ricarica e ordina cronologicamente le prenotazioni presenti nell'agenda dipartimentale.
+     */
+    public void refreshTable() {
+        // DA IMPLEMENTARE
+    }
+    
+    // METODI PRIVATI
 
     /**
      * @brief Applica i filtri combinati sull'agenda (aula, docente, data, ora inizio e ora fine).
@@ -111,13 +120,6 @@ public class PrenotazioniController implements Initializable {
      * @param prenotazione La prenotazione selezionata dalla tabella dell'agenda.
      */
     private void openDettaglioPrenotazione(Prenotazione prenotazione) {
-        // DA IMPLEMENTARE
-    }
-
-    /**
-     * @brief Ricarica e ordina cronologicamente le prenotazioni presenti nell'agenda dipartimentale.
-     */
-    public void refreshTable() {
         // DA IMPLEMENTARE
     }
     

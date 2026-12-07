@@ -58,6 +58,8 @@ public class NavbarController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         // DA IMPLEMENTARE
     }
+    
+    // METODI PRIVATI
 
     /**
      * @brief Mostra la schermata di gestione dell'anagrafica Docenti.

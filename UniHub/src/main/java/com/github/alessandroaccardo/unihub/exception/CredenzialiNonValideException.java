@@ -1,22 +1,21 @@
 /**
  * @file CredenzialiNonValideException.java
  * 
- * @brief Definizione dell'eccezione per errori di presenza di caratteri non ammessi negli input testuali.
+ * @brief Definizione dell'eccezione per tentativi di autenticazione con credenziali errate.
  *
- * @details Viene sollevata dallo strato di autenticazione/servizio (SessioneService) quando le credenziali
+ * @details Viene sollevata dallo strato di autenticazione/servizio (OperatoreService) quando le credenziali
  * fornite dall'operatore della segreteria didattica (username o password) non corrispondono a quelle
  * memorizzate in modo sicuro nell'archivio di sistema.
  * Estende DatiNonValidiException per consentire la gestione polimorfica delle eccezioni di validazione.
  *
- * @see com.github.alessandroaccardo.unihub.exception.UniHubException
- * @see com.github.alessandroaccardo.unihub.service.SessioneService
+ * @see com.github.alessandroaccardo.unihub.exception.DatiNonValidiException
  * 
  * @author Alessandro Accardo
  */
 package com.github.alessandroaccardo.unihub.exception;
 
 /**
- * @class CaratteriNonValidiException
+ * @class CredenzialiNonValideException
  * 
  * @brief Eccezione lanciata per tentativi di autenticazione con credenziali errate.
  */

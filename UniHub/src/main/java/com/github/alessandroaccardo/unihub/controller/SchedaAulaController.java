@@ -48,6 +48,8 @@ public class SchedaAulaController {
     public void initData(Aula aula, AulaService aulaService, StrutturaService strutturaService, PrenotazioneService prenotazioneService, AuleController auleController) {
         // DA IMPLEMENTARE
     }
+    
+    // METODI PRIVATI
 
     /**
      * @brief Popola le etichette della GUI con i dettagli dell'aula.

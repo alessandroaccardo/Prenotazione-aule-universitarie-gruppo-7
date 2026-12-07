@@ -59,6 +59,15 @@ public class AuleController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         // DA IMPLEMENTARE
     }
+    
+    /**
+     * @brief Ricarica la tabella delle aule.
+     */
+    public void refreshTable() {
+        // DA IMPLEMENTARE
+    }
+    
+    // METODI PRIVATI
 
     /**
      * @brief Applica reattivamente i filtri combinati (ricerca testo, capienza minima, strumentazioni e agibilità).
@@ -82,13 +91,6 @@ public class AuleController implements Initializable {
      * @param aula L'aula selezionata dalla riga della TableView.
      */
     private void openPopUpDettaglioAula(Aula aula) {
-        // DA IMPLEMENTARE
-    }
-
-    /**
-     * @brief Ricarica la tabella delle aule.
-     */
-    public void refreshTable() {
         // DA IMPLEMENTARE
     }
     

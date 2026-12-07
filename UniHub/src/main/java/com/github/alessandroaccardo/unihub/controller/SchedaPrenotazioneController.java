@@ -48,6 +48,8 @@ public class SchedaPrenotazioneController {
     public void initData(Prenotazione prenotazione, PrenotazioneService prenotazioneService, NavbarController navbarController) {
         // DA IMPLEMENTARE
     }
+    
+    // METODI PRIVATI
 
     /**
      * @brief Popola i componenti grafici della schermata con le informazioni dettagliate della prenotazione (FI4.18).

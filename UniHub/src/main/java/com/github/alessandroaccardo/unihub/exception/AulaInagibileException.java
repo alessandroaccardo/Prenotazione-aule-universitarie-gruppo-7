@@ -21,7 +21,7 @@ package com.github.alessandroaccardo.unihub.exception;
  * @brief Eccezione lanciata a fronte di tentativi di prenotazione di aule inagibili.
  */
 public class AulaInagibileException extends UniHubException {
-private static final String MESSAGGIO_DEFAULT = "Prenotazione scaduta: orario/giorno superato.";
+private static final String MESSAGGIO_DEFAULT = "Aula inagibile: non è possibile effettuare la prenotazione per quest'aula.";
     
     /**
     * @brief Costruttore di default privo di parametri.
