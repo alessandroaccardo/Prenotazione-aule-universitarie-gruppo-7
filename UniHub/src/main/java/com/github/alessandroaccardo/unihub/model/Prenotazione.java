@@ -1,8 +1,19 @@
 /**
  * @file Prenotazione.java
- * @brief
- * 
- * @author 
+ *
+ * @brief Entità del modello di dominio rappresentante una prenotazione d'aula (BF4, UC10-UC12).
+ *
+ * @details Classe immutabile che modella la prenotazione di un'aula universitaria da parte di un docente per una specifica
+ * attività didattica o istituzionale. Contiene le informazioni su aula, docente referente, tipologia di attività,
+ * denominazione, intervallo temporale (data, ora inizio e ora fine) ed eventuale ricorsività periodica.
+ * Garantisce l'invarianza dei dati attraverso controlli di validità nel costruttore e l'immutabilità dei campi.
+ *
+ * @see com.github.alessandroaccardo.unihub.model.Aula
+ * @see com.github.alessandroaccardo.unihub.model.Docente
+ * @see com.github.alessandroaccardo.unihub.model.TipoAttivita
+ * @see com.github.alessandroaccardo.unihub.exception.DatiNonValidiException
+ *
+ * @author Francesco D'Amora, Francesca Catena, Alessandro Accardo
  */
 package com.github.alessandroaccardo.unihub.model;
 
@@ -48,8 +59,7 @@ public class Prenotazione {
      * @param ricorrente True se la prenotazione è ricorrente, false altrimenti.
      * @param dataFineRicorrenza La data di fine ricorrenza (obbligatoria se ricorrente è true).
      * 
-     * @throws DatiNonValidiException Se uno dei parametri obbligatori è nullo/vuoto, 
-     *         se oraFine non è successiva a oraInizio, o se i dati della ricorrenza sono incoerenti.
+     * @throws DatiNonValidiException Se uno dei parametri obbligatori è nullo/vuoto, se oraFine non è successiva a oraInizio, o se i dati della ricorrenza sono incoerenti.
      */
     public Prenotazione(Aula aula, Docente docente, TipoAttivita tipoAttivita, String nomeAttivita, String id, LocalDate data, LocalTime oraInizio, LocalTime oraFine,
             boolean ricorrente, LocalDate dataFineRicorrenza) {
@@ -106,7 +116,7 @@ public class Prenotazione {
     /**
      * @brief Costruttore per una prenotazione singola (non ricorrente).
      * 
-     * Richiama il costruttore principale impostando automaticamente il flag 
+     * @details Richiama il costruttore principale impostando automaticamente il flag 
      * di ricorrenza a false e la data di fine ricorrenza a null.
      * 
      * @param aula L'aula da prenotare.
@@ -249,6 +259,4 @@ public class Prenotazione {
     public String toString() {
 	// DA IMPLEMENTARE
     }
-}
-    
 }
