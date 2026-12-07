@@ -1,24 +1,27 @@
 /**
  * @file AuleController.java
- * 
- * @brief Controller per la gestione dell'anagrafica aule, delle strutture e dei filtri di ricerca.
  *
- * @details Include la tabella ordinata delle aule, la barra di ricerca in tempo reale (nome, ID, capienza),
- * i filtri per dotazioni strumentali e stato di agibilità, le finestre modali di inserimento/modifica
- * (inclusa la gestione dinamica di Campus, Edifici e Piani) e l'eliminazione a cascata.
+ * @brief Controller JavaFX per la vista principale della gestione aule.
+ *
+ * @details Mantiene un'interfaccia principale snella contenente la tabella delle aule, i filtri combinati
+ * in tempo reale (nome, codice, capienza, dotazioni, agibilità) ed il pulsante per l'aggiunta di una nuova aula.
+ * La selezione di una riga apre il pop-up modale di dettaglio SchedaAulaController.
  *
  * @see com.github.alessandroaccardo.unihub.service.AulaService
  * @see com.github.alessandroaccardo.unihub.service.StrutturaService
  * @see com.github.alessandroaccardo.unihub.service.PrenotazioneService
  * @see com.github.alessandroaccardo.unihub.model.Aula
- * @see com.github.alessandroaccardo.unihub.model.Strumentazione
- * 
- * @author Francesco D'Amora
+ * @see com.github.alessandroaccardo.unihub.controller.SchedaAulaController
+ * @see com.github.alessandroaccardo.unihub.controller.AggiungiModificaAulaController
+ *
+ * @author  Alessandro Accardo, Francesca Catena, Francesco D'Amora
  */
+
 package com.github.alessandroaccardo.unihub.controller;
 
 import com.github.alessandroaccardo.unihub.model.Aula;
 import com.github.alessandroaccardo.unihub.service.AulaService;
+import com.github.alessandroaccardo.unihub.service.PrenotazioneService;
 import com.github.alessandroaccardo.unihub.service.StrutturaService;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -27,26 +30,30 @@ import javafx.fxml.Initializable;
 
 /**
  * @class AuleController
- * 
- * @brief Gestore degli eventi della vista di gestione Aule.
+ *
+ * @brief Controller della vista principale dell'anagrafica Aule.
  */
 public class AuleController implements Initializable {
-
     private AulaService aulaService;
     private StrutturaService strutturaService;
+    private PrenotazioneService prenotazioneService;
 
     /**
-     * @brief Inietta i servizi applicativi AulaService e StrutturaService e popola la tabella iniziale.
+     * @brief Inietta le istanze dei servizi applicativi condivisi e popola la tabella iniziale.
      *
-     * @param aulaService Servizio di dominio per la gestione delle aule.
-     * @param strutturaService Servizio di dominio per la gerarchia Campus/Edificio/Piano.
+     * @param aulaService Servizio applicativo per la gestione delle aule.
+     * @param strutturaService Servizio applicativo per l'albero delle strutture.
+     * @param prenotazioneService Servizio applicativo per la gestione delle prenotazioni.
      */
-    public void setServices(AulaService aulaService, StrutturaService strutturaService) {
+    public void setServices(AulaService aulaService, StrutturaService strutturaService, PrenotazioneService prenotazioneService) {
         // DA IMPLEMENTARE
     }
 
     /**
-     * @brief Inizializza le colonne della tabella, i listener di selezione e i filtri live.
+     * @brief Inizializza la TableView, i filtri live ed il listener sulla selezione della riga.
+     *
+     * @param location Percorso relativo delle risorse FXML.
+     * @param resources Bundle di risorse localizzate.
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -54,81 +61,35 @@ public class AuleController implements Initializable {
     }
 
     /**
-     * @brief Applica i filtri combinati di ricerca (nome, ID, capienza minima), dotazioni strumentali e stato di agibilità.
+     * @brief Applica reattivamente i filtri combinati (ricerca testo, capienza minima, strumentazioni e agibilità).
      */
     private void handleFilter() {
         // DA IMPLEMENTARE
     }
 
     /**
-     * @brief Apre la finestra modale di inserimento di una nuova aula con menu a cascata Campus -> Edificio -> Piano.
+     * @brief Apre il pop-up modale AggiungiModificaAulaController per l'inserimento di una nuova aula.
+     *
+     * @param event L'evento di azione generato dalla pressione del bottone "Aggiungi".
      */
     private void handleAddAula(ActionEvent event) {
         // DA IMPLEMENTARE
     }
 
     /**
-     * @brief Gestisce l'aggiunta rapida di un nuovo Campus, Edificio o Piano tramite pop-up dedicato.
-     */
-    private void handleAddStruttura(ActionEvent event) {
-        // DA IMPLEMENTARE
-    }
-
-    /**
-     * @brief Gestisce la rimozione rapida a cascata di un Campus, Edificio o Piano tramite pop-up di conferma.
-     */
-    private void handleRemoveStruttura(ActionEvent event) {
-        // DA IMPLEMENTARE
-    }
-
-    /**
-     * @brief Valida i campi e salva la nuova aula tramite AulaService.addAula().
-     */
-    private void handleConfirmAdd(ActionEvent event) {
-        // DA IMPLEMENTARE
-    }
-
-    /**
-     * @brief Mostra il pannello di dettaglio (Scheda Aula) al click su una riga della tabella.
+     * @brief Apre il pop-up modale SchedaAulaController alla selezione di un'aula dalla tabella.
      *
-     * @param aula L'aula selezionata dalla tabella.
+     * @param aula L'aula selezionata dalla riga della TableView.
      */
-    private void showAulaDetails(Aula aula) {
+    private void openPopUpDettaglioAula(Aula aula) {
         // DA IMPLEMENTARE
     }
 
     /**
-     * @brief Apre la finestra modale di modifica pre-compilata mantenendo l'ID immutabile.
+     * @brief Ricarica la tabella delle aule.
      */
-    private void handleEditAula(ActionEvent event) {
+    public void refreshTable() {
         // DA IMPLEMENTARE
     }
-
-    /**
-     * @brief Salva le modifiche dell'aula gestendo gli avvisi su riduzione capienza e inagibilità.
-     */
-    private void handleSaveEdit(ActionEvent event) {
-        // DA IMPLEMENTARE
-    }
-
-    /**
-     * @brief Richiede conferma bloccante ed elimina l'aula con cancellazione a cascata delle prenotazioni tramite AulaService.removeAula().
-     */
-    private void handleDeleteAula(ActionEvent event) {
-        // DA IMPLEMENTARE
-    }
-
-    /**
-     * @brief Gestisce l'annullamento dell'inserimento o della modifica previa finestra di conferma.
-     */
-    private void handleCancelForm(ActionEvent event) {
-        // DA IMPLEMENTARE
-    }
-
-    /**
-     * @brief Ricarica la tabella delle aule ordinata tramite AulaService.getTutteAule().
-     */
-    private void refreshTable() {
-        // DA IMPLEMENTARE
-    }
+    
 }
