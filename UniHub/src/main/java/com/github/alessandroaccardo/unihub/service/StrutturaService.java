@@ -25,6 +25,8 @@ import com.github.alessandroaccardo.unihub.model.Campus;
 import com.github.alessandroaccardo.unihub.model.Edificio;
 import com.github.alessandroaccardo.unihub.model.Piano;
 import com.github.alessandroaccardo.unihub.persistence.Dao;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -78,7 +80,16 @@ public class StrutturaService {
      * @throws PersistenceException In caso di errore durante il salvataggio su file.
      */
     public Campus addCampus(String nomeCampus) {
-        // DA IMPLEMENTARE
+        OperatoreService.getInstance().verificaAutenticazione();
+        validaNome(nomeCampus, "Il nome del Campus non può essere nullo o vuoto.");
+
+        if (findCampus(nomeCampus).isPresent()) {
+            throw new EntitaGiaEsistenteException("Esiste già un Campus registrato con nome: " + nomeCampus.trim());
+        }
+
+        Campus nuovoCampus = new Campus(nomeCampus.trim());
+        strutturaDao.save(nuovoCampus);
+        return nuovoCampus;
     }
 
     /**
@@ -92,7 +103,16 @@ public class StrutturaService {
      * @throws PersistenceException In caso di errore durante l'aggiornamento del file.
      */
     public void removeCampus(String nomeCampus) {
-        // DA IMPLEMENTARE
+        OperatoreService.getInstance().verificaAutenticazione();
+        validaNome(nomeCampus, "Il nome del Campus da eliminare non può essere nullo o vuoto.");
+
+        Campus campus = getCampusOrThrow(nomeCampus);
+
+        if (aulaService != null) {
+            aulaService.removeAulePerStruttura(campus.getNome(), null, null);
+        }
+
+        strutturaDao.delete(campus.getNome());
     }
 
     /**
@@ -103,7 +123,9 @@ public class StrutturaService {
      * @throws PersistenceException In caso di errore durante la lettura dall'archivio.
      */
     public List<Campus> getTuttiCampus() {
-        // DA IMPLEMENTARE
+        List<Campus> lista = new ArrayList<>(strutturaDao.findAll());
+        lista.sort(Comparator.comparing(Campus::getNome, String.CASE_INSENSITIVE_ORDER));
+        return lista;
     }
 
     /**
@@ -116,7 +138,20 @@ public class StrutturaService {
      * @throws PersistenceException In caso di errore durante la lettura dall'archivio.
      */
     public Optional<Campus> findCampus(String nomeCampus) {
-        // DA IMPLEMENTARE
+        if (nomeCampus == null || nomeCampus.trim().isEmpty()) {
+            return Optional.empty();
+        }
+        String nomeTarget = nomeCampus.trim();
+        Optional<Campus> diretto = strutturaDao.findById(nomeTarget);
+        if (diretto.isPresent()) {
+            return diretto;
+        }
+        for (Campus c : strutturaDao.findAll()) {
+            if (c.getNome().equalsIgnoreCase(nomeTarget)) {
+                return Optional.of(c);
+            }
+        }
+        return Optional.empty();
     }
 
     // GESTIONE EDIFICI
@@ -136,7 +171,21 @@ public class StrutturaService {
      * @throws PersistenceException In caso di errore durante il salvataggio.
      */
     public Edificio addEdificio(String nomeCampus, String nomeEdificio) {
-        // DA IMPLEMENTARE
+        OperatoreService.getInstance().verificaAutenticazione();
+        validaNome(nomeCampus, "Il nome del Campus non può essere nullo o vuoto.");
+        validaNome(nomeEdificio, "Il nome dell'Edificio non può essere nullo o vuoto.");
+
+        Campus campus = getCampusOrThrow(nomeCampus);
+
+        if (findEdificioInCampus(campus, nomeEdificio).isPresent()) {
+            throw new EntitaGiaEsistenteException(
+                    "Nel Campus '" + campus.getNome() + "' esiste già un Edificio con nome: " + nomeEdificio.trim());
+        }
+
+        Edificio nuovoEdificio = new Edificio(nomeEdificio.trim());
+        campus.addEdificio(nuovoEdificio);
+        strutturaDao.update(campus);
+        return nuovoEdificio;
     }
 
     /**
@@ -151,7 +200,19 @@ public class StrutturaService {
      * @throws PersistenceException In caso di errore durante il salvataggio.
      */
     public void removeEdificio(String nomeCampus, String nomeEdificio) {
-        // DA IMPLEMENTARE
+        OperatoreService.getInstance().verificaAutenticazione();
+        validaNome(nomeCampus, "Il nome del Campus non può essere nullo o vuoto.");
+        validaNome(nomeEdificio, "Il nome dell'Edificio da eliminare non può essere nullo o vuoto.");
+
+        Campus campus = getCampusOrThrow(nomeCampus);
+        Edificio edificio = getEdificioOrThrow(campus, nomeEdificio);
+
+        if (aulaService != null) {
+            aulaService.removeAulePerStruttura(campus.getNome(), edificio.getNome(), null);
+        }
+
+        campus.removeEdificio(edificio);
+        strutturaDao.update(campus);
     }
 
     /**
@@ -165,7 +226,11 @@ public class StrutturaService {
      * @throws PersistenceException In caso di errore durante la lettura.
      */
     public List<Edificio> getEdificiPerCampus(String nomeCampus) {
-        // DA IMPLEMENTARE
+        validaNome(nomeCampus, "Il nome del Campus non può essere nullo o vuoto.");
+        Campus campus = getCampusOrThrow(nomeCampus);
+        List<Edificio> lista = new ArrayList<>(campus.getEdifici());
+        lista.sort(Comparator.comparing(Edificio::getNome, String.CASE_INSENSITIVE_ORDER));
+        return lista;
     }
 
     // GESTIONE PIANI
@@ -186,7 +251,23 @@ public class StrutturaService {
      * @throws PersistenceException In caso di errore durante il salvataggio.
      */
     public Piano addPiano(String nomeCampus, String nomeEdificio, String nomePiano) {
-        // DA IMPLEMENTARE
+        OperatoreService.getInstance().verificaAutenticazione();
+        validaNome(nomeCampus, "Il nome del Campus non può essere nullo o vuoto.");
+        validaNome(nomeEdificio, "Il nome dell'Edificio non può essere nullo o vuoto.");
+        validaNome(nomePiano, "Il nome del Piano non può essere nullo o vuoto.");
+
+        Campus campus = getCampusOrThrow(nomeCampus);
+        Edificio edificio = getEdificioOrThrow(campus, nomeEdificio);
+
+        if (findPianoInEdificio(edificio, nomePiano).isPresent()) {
+            throw new EntitaGiaEsistenteException(
+                    "Nell'Edificio '" + edificio.getNome() + "' esiste già un Piano con nome: " + nomePiano.trim());
+        }
+
+        Piano nuovoPiano = new Piano(nomePiano.trim());
+        edificio.addPiano(nuovoPiano);
+        strutturaDao.update(campus);
+        return nuovoPiano;
     }
 
     /**
@@ -202,7 +283,21 @@ public class StrutturaService {
      * @throws PersistenceException In caso di errore durante il salvataggio.
      */
     public void removePiano(String nomeCampus, String nomeEdificio, String nomePiano) {
-        // DA IMPLEMENTARE
+        OperatoreService.getInstance().verificaAutenticazione();
+        validaNome(nomeCampus, "Il nome del Campus non può essere nullo o vuoto.");
+        validaNome(nomeEdificio, "Il nome dell'Edificio non può essere nullo o vuoto.");
+        validaNome(nomePiano, "Il nome del Piano da eliminare non può essere nullo o vuoto.");
+
+        Campus campus = getCampusOrThrow(nomeCampus);
+        Edificio edificio = getEdificioOrThrow(campus, nomeEdificio);
+        Piano piano = getPianoOrThrow(edificio, nomePiano);
+
+        if (aulaService != null) {
+            aulaService.removeAulePerStruttura(campus.getNome(), edificio.getNome(), piano.getNome());
+        }
+
+        edificio.removePiano(piano);
+        strutturaDao.update(campus);
     }
 
     /**
@@ -217,6 +312,67 @@ public class StrutturaService {
      * @throws PersistenceException In caso di errore durante la lettura.
      */
     public List<Piano> getPianiPerEdificio(String nomeCampus, String nomeEdificio) {
-        // DA IMPLEMENTARE
+        validaNome(nomeCampus, "Il nome del Campus non può essere nullo o vuoto.");
+        validaNome(nomeEdificio, "Il nome dell'Edificio non può essere nullo o vuoto.");
+
+        Campus campus = getCampusOrThrow(nomeCampus);
+        Edificio edificio = getEdificioOrThrow(campus, nomeEdificio);
+        List<Piano> lista = new ArrayList<>(edificio.getPiani());
+        lista.sort(Comparator.comparing(Piano::getNome, String.CASE_INSENSITIVE_ORDER));
+        return lista;
+    }
+
+    // METODI PRIVATI DI SUPPORTO
+
+    private void validaNome(String valore, String messaggioErrore) {
+        if (valore == null || valore.trim().isEmpty()) {
+            throw new DatiNonValidiException(messaggioErrore);
+        }
+    }
+
+    private Campus getCampusOrThrow(String nomeCampus) {
+        Optional<Campus> campusOpt = findCampus(nomeCampus);
+        if (!campusOpt.isPresent()) {
+            throw new EntitaNonTrovataException("Nessun Campus trovato con nome: " + nomeCampus.trim());
+        }
+        return campusOpt.get();
+    }
+
+    private Optional<Edificio> findEdificioInCampus(Campus campus, String nomeEdificio) {
+        String target = nomeEdificio.trim();
+        for (Edificio e : campus.getEdifici()) {
+            if (e.getNome().equalsIgnoreCase(target)) {
+                return Optional.of(e);
+            }
+        }
+        return Optional.empty();
+    }
+
+    private Edificio getEdificioOrThrow(Campus campus, String nomeEdificio) {
+        Optional<Edificio> edificioOpt = findEdificioInCampus(campus, nomeEdificio);
+        if (!edificioOpt.isPresent()) {
+            throw new EntitaNonTrovataException(
+                    "Nessun Edificio trovato con nome '" + nomeEdificio.trim() + "' nel Campus '" + campus.getNome() + "'.");
+        }
+        return edificioOpt.get();
+    }
+
+    private Optional<Piano> findPianoInEdificio(Edificio edificio, String nomePiano) {
+        String target = nomePiano.trim();
+        for (Piano p : edificio.getPiani()) {
+            if (p.getNome().equalsIgnoreCase(target)) {
+                return Optional.of(p);
+            }
+        }
+        return Optional.empty();
+    }
+
+    private Piano getPianoOrThrow(Edificio edificio, String nomePiano) {
+        Optional<Piano> pianoOpt = findPianoInEdificio(edificio, nomePiano);
+        if (!pianoOpt.isPresent()) {
+            throw new EntitaNonTrovataException(
+                    "Nessun Piano trovato con nome '" + nomePiano.trim() + "' nell'Edificio '" + edificio.getNome() + "'.");
+        }
+        return pianoOpt.get();
     }
 }

@@ -20,11 +20,17 @@ import com.github.alessandroaccardo.unihub.model.Aula;
 import com.github.alessandroaccardo.unihub.model.Docente;
 import com.github.alessandroaccardo.unihub.model.Prenotazione;
 import com.github.alessandroaccardo.unihub.model.Strumentazione;
+import com.github.alessandroaccardo.unihub.model.TipoAttivita;
 import com.github.alessandroaccardo.unihub.persistence.Dao;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * @class PrenotazioneService
@@ -32,6 +38,8 @@ import java.util.Set;
  * @brief Servizio di dominio per la gestione dell'agenda delle prenotazioni dipartimentali.
  */
 public class PrenotazioneService {
+    private static final String PREFIX_SERIE = "SERIE_";
+
     private final Dao<Prenotazione, String> prenotazioneDao;
     private final Dao<Aula, String> aulaDao;
     private final Dao<Docente, String> docenteDao;
@@ -45,14 +53,14 @@ public class PrenotazioneService {
      *
      * @throws DatiNonValidiException Se uno dei DAO forniti risulta nullo.
      */
-    public PrenotazioneService(Dao<Prenotazione, String> prenotazioneDao, Dao<Aula,String> aulaDao, Dao<Docente, String> docenteDao) {
-	if (prenotazioneDao == null || aulaDao == null || docenteDao == null) {
-	    throw new DatiNonValidiException("I DAO forniti a PrenotazioneService non possono essere nulli.");
-	}
-	
-	this.prenotazioneDao = prenotazioneDao;
-	this.aulaDao = aulaDao;
-	this.docenteDao = docenteDao;
+    public PrenotazioneService(Dao<Prenotazione, String> prenotazioneDao, Dao<Aula, String> aulaDao, Dao<Docente, String> docenteDao) {
+        if (prenotazioneDao == null || aulaDao == null || docenteDao == null) {
+            throw new DatiNonValidiException("I DAO forniti a PrenotazioneService non possono essere nulli.");
+        }
+        
+        this.prenotazioneDao = prenotazioneDao;
+        this.aulaDao = aulaDao;
+        this.docenteDao = docenteDao;
     }
     
     /**
@@ -76,14 +84,37 @@ public class PrenotazioneService {
      * @throws SovrapposizioneOrariaException Se l'aula o il docente sono già impegnati nella fascia oraria indicata.
      */
     public Prenotazione addPrenotazioneSingola(String idAula, String emailDocente, LocalDate data, LocalTime oraInizio,
-	    LocalTime oraFine, String tipoAttivita, String denominazione) {
-	// DA IMPLEMENTARE
+            LocalTime oraFine, String tipoAttivita, String denominazione) {
+        OperatoreService.getInstance().verificaAutenticazione();
+        checkParametriInput(idAula, emailDocente, data, oraInizio, oraFine, tipoAttivita, denominazione);
+        checkInizioNonNelPassato(data, oraInizio);
+
+        TipoAttivita tipo = parseTipoAttivita(tipoAttivita);
+        Aula aula = findAndCheckAula(idAula);
+        Docente docente = findAndCheckDocente(emailDocente);
+
+        checkAssenzaSovrapposizioni(aula.getId(), docente.getEmail(), data, oraInizio, oraFine, null);
+
+        String idGenerato = "PREN_" + UUID.randomUUID().toString();
+        Prenotazione nuova = new Prenotazione(
+                aula,
+                docente,
+                tipo,
+                denominazione.trim(),
+                idGenerato,
+                data,
+                oraInizio,
+                oraFine
+        );
+
+        prenotazioneDao.save(nuova);
+        return nuova;
     }
     
     /**
      * @brief Registra una serie di prenotazioni ricorrenti settimanali in un intervallo di date.
      *
-     * @param idAula Codice identificativo univoco dell'aula da prenotare.
+     * @param codiceAula Codice identificativo univoco dell'aula da prenotare.
      * @param emailDocente Indirizzo e-mail istituzionale del docente richiedente.
      * @param dataInizio Data della prima occorrenza della serie.
      * @param dataTermine Data limite entro cui generare le occorrenze settimanali.
@@ -100,9 +131,57 @@ public class PrenotazioneService {
      * @throws EntitaNonTrovataException Se l'aula o il docente non esistono in archivio.
      * @throws AulaInagibileException Se l'aula selezionata risulta non agibile.
      */
-    public List<Prenotazione> addPrenotazioneRicorrente(String idAula, String emailDocente, LocalDate dataInizio,
+    public List<Prenotazione> addPrenotazioneRicorrente(String codiceAula, String emailDocente, LocalDate dataInizio,
             LocalDate dataTermine, LocalTime oraInizio, LocalTime oraFine, String tipoAttivita, String denominazione) {
-        // DA IMPLEMENTARE
+        OperatoreService.getInstance().verificaAutenticazione();
+        checkParametriInput(codiceAula, emailDocente, dataInizio, oraInizio, oraFine, tipoAttivita, denominazione);
+
+        if (dataTermine == null) {
+            throw new DatiNonValidiException("La data di termine della ricorrenza non può essere nulla.");
+        }
+        if (dataTermine.isBefore(dataInizio)) {
+            throw new DatiNonValidiException("La data di termine ricorrenza non può essere precedente alla data di inizio.");
+        }
+
+        checkInizioNonNelPassato(dataInizio, oraInizio);
+
+        TipoAttivita tipo = parseTipoAttivita(tipoAttivita);
+        Aula aula = findAndCheckAula(codiceAula);
+        Docente docente = findAndCheckDocente(emailDocente);
+
+        String serieToken = UUID.randomUUID().toString();
+        List<Prenotazione> create = new ArrayList<>();
+        LocalDate dataCorrente = dataInizio;
+        int indice = 1;
+
+        while (!dataCorrente.isAfter(dataTermine)) {
+            if (!hasSovrapposizione(aula.getId(), docente.getEmail(), dataCorrente, oraInizio, oraFine, null)) {
+                String idOccorrenza = PREFIX_SERIE + serieToken + "_" + indice;
+                Prenotazione occorrenza = new Prenotazione(
+                        aula,
+                        docente,
+                        tipo,
+                        denominazione.trim(),
+                        idOccorrenza,
+                        dataCorrente,
+                        oraInizio,
+                        oraFine,
+                        true,
+                        dataTermine
+                );
+                prenotazioneDao.save(occorrenza);
+                create.add(occorrenza);
+                indice++;
+            }
+            dataCorrente = dataCorrente.plusWeeks(1);
+        }
+
+        if (create.isEmpty()) {
+            throw new SovrapposizioneOrariaException(
+                    "Impossibile creare la serie ricorrente: tutte le date nell'intervallo risultano già occupate.");
+        }
+
+        return create;
     }
     
     /**
@@ -114,7 +193,19 @@ public class PrenotazioneService {
      * @throws EntitaNonTrovataException Se la prenotazione non risulta presente in archivio.
      */
     public void removePrenotazioneSingola(String idPrenotazione) {
-        // DA IMPLEMENTARE
+        OperatoreService.getInstance().verificaAutenticazione();
+
+        if (idPrenotazione == null || idPrenotazione.trim().isEmpty()) {
+            throw new DatiNonValidiException("L'ID della prenotazione da eliminare non può essere nullo o vuoto.");
+        }
+
+        String idTarget = idPrenotazione.trim();
+        Optional<Prenotazione> trovata = prenotazioneDao.findById(idTarget);
+        if (!trovata.isPresent()) {
+            throw new EntitaNonTrovataException("Nessuna prenotazione trovata con ID: " + idTarget);
+        }
+
+        prenotazioneDao.delete(trovata.get().getId());
     }
     
     /**
@@ -126,7 +217,34 @@ public class PrenotazioneService {
      * @throws EntitaNonTrovataException Se non esiste alcuna prenotazione associata alla serie indicata.
      */
     public void removePrenotazioneRicorrente(String idSerieRicorrente) {
-        // DA IMPLEMENTARE
+        OperatoreService.getInstance().verificaAutenticazione();
+
+        if (idSerieRicorrente == null || idSerieRicorrente.trim().isEmpty()) {
+            throw new DatiNonValidiException("L'identificativo della serie ricorrente non può essere nullo o vuoto.");
+        }
+
+        String chiaveSerie = estraiChiaveSerie(idSerieRicorrente.trim());
+        List<Prenotazione> tutte = prenotazioneDao.findAll();
+        List<Prenotazione> daEliminare = new ArrayList<>();
+
+        for (Prenotazione p : tutte) {
+            if (!p.isRicorrente()) {
+                continue;
+            }
+            if (p.getId().equalsIgnoreCase(chiaveSerie)
+                    || p.getId().startsWith(chiaveSerie + "_")
+                    || p.getId().contains(chiaveSerie)) {
+                daEliminare.add(p);
+            }
+        }
+
+        if (daEliminare.isEmpty()) {
+            throw new EntitaNonTrovataException("Nessuna serie ricorrente trovata per l'identificativo: " + idSerieRicorrente);
+        }
+
+        for (Prenotazione p : daEliminare) {
+            prenotazioneDao.delete(p.getId());
+        }
     }
     
     /**
@@ -135,7 +253,15 @@ public class PrenotazioneService {
      * @param idAula Codice identificativo univoco dell'aula.
      */
     public void removePrenotazioniPerAula(String idAula) {
-        // DA IMPLEMENTARE
+        if (idAula == null || idAula.trim().isEmpty()) {
+            return;
+        }
+        String target = idAula.trim();
+        for (Prenotazione p : prenotazioneDao.findAll()) {
+            if (p.getAula() != null && p.getAula().getId().equalsIgnoreCase(target)) {
+                prenotazioneDao.delete(p.getId());
+            }
+        }
     }
     
     /**
@@ -144,7 +270,15 @@ public class PrenotazioneService {
      * @param emailDocente Indirizzo e-mail istituzionale del docente.
      */
     public void removePrenotazioniPerDocente(String emailDocente) {
-        // DA IMPLEMENTARE
+        if (emailDocente == null || emailDocente.trim().isEmpty()) {
+            return;
+        }
+        String target = emailDocente.trim();
+        for (Prenotazione p : prenotazioneDao.findAll()) {
+            if (p.getDocente() != null && p.getDocente().getEmail().equalsIgnoreCase(target)) {
+                prenotazioneDao.delete(p.getId());
+            }
+        }
     }
     
     /**
@@ -153,7 +287,11 @@ public class PrenotazioneService {
      * @return Lista ordinata di tutte le prenotazioni registrate.
      */
     public List<Prenotazione> getTuttePrenotazioniOrdinate() {
-        // DA IMPLEMENTARE
+        List<Prenotazione> lista = new ArrayList<>(prenotazioneDao.findAll());
+        lista.sort(Comparator.comparing(Prenotazione::getData)
+                .thenComparing(Prenotazione::getOraInizio)
+                .thenComparing(Prenotazione::getOraFine));
+        return lista;
     }
     
     /**
@@ -168,7 +306,46 @@ public class PrenotazioneService {
      * @return Lista delle prenotazioni che soddisfano i criteri impostati.
      */
     public List<Prenotazione> findAndFilterPrenotazioni(String idAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine) {
-        // DA IMPLEMENTARE
+        List<Prenotazione> risultati = new ArrayList<>();
+
+        String aulaFiltro = (idAula != null && !idAula.trim().isEmpty()) ? idAula.trim().toLowerCase() : null;
+        String docenteFiltro = (emailDocente != null && !emailDocente.trim().isEmpty()) ? emailDocente.trim().toLowerCase() : null;
+
+        for (Prenotazione p : getTuttePrenotazioniOrdinate()) {
+            if (aulaFiltro != null) {
+                boolean matchId = p.getAula() != null && p.getAula().getId().toLowerCase().contains(aulaFiltro);
+                boolean matchNome = p.getAula() != null && p.getAula().getNome().toLowerCase().contains(aulaFiltro);
+                if (!matchId && !matchNome) {
+                    continue;
+                }
+            }
+            if (docenteFiltro != null) {
+                boolean matchEmail = p.getDocente() != null && p.getDocente().getEmail().toLowerCase().contains(docenteFiltro);
+                boolean matchCognome = p.getDocente() != null && p.getDocente().getCognome().toLowerCase().contains(docenteFiltro);
+                if (!matchEmail && !matchCognome) {
+                    continue;
+                }
+            }
+            if (data != null && !p.getData().equals(data)) {
+                continue;
+            }
+            if (oraInizio != null && oraFine != null) {
+                if (!isFasceSovrapposte(p.getOraInizio(), p.getOraFine(), oraInizio, oraFine)) {
+                    continue;
+                }
+            } else if (oraInizio != null) {
+                if (!p.getOraFine().isAfter(oraInizio)) {
+                    continue;
+                }
+            } else if (oraFine != null) {
+                if (!p.getOraInizio().isBefore(oraFine)) {
+                    continue;
+                }
+            }
+            risultati.add(p);
+        }
+
+        return risultati;
     }
     
     /**
@@ -183,7 +360,45 @@ public class PrenotazioneService {
      * @return Lista delle aule disponibili che soddisfano tutti i requisiti.
      */
     public List<Aula> findAuleLibere(LocalDate data, LocalTime oraInizio, LocalTime oraFine, int capienzaMinima, Set<Strumentazione> strumentazioniRichieste) {
-        // DA IMPLEMENTARE
+        if (data == null || oraInizio == null || oraFine == null || !oraFine.isAfter(oraInizio)) {
+            throw new DatiNonValidiException("Data e fascia oraria valide sono obbligatorie per verificare la disponibilità delle aule.");
+        }
+
+        List<Aula> auleLibere = new ArrayList<>();
+        List<Prenotazione> tuttePrenotazioni = prenotazioneDao.findAll();
+
+        for (Aula a : aulaDao.findAll()) {
+            if (!a.isAgibile()) {
+                continue;
+            }
+            if (capienzaMinima > 0 && a.getCapienza() < capienzaMinima) {
+                continue;
+            }
+            if (strumentazioniRichieste != null && !strumentazioniRichieste.isEmpty()) {
+                if (a.getStrumentazioni() == null || !a.getStrumentazioni().containsAll(strumentazioniRichieste)) {
+                    continue;
+                }
+            }
+
+            boolean occupata = false;
+            for (Prenotazione p : tuttePrenotazioni) {
+                if (p.getData().equals(data)
+                        && p.getAula() != null
+                        && p.getAula().getId().equalsIgnoreCase(a.getId())
+                        && isFasceSovrapposte(p.getOraInizio(), p.getOraFine(), oraInizio, oraFine)) {
+                    occupata = true;
+                    break;
+                }
+            }
+
+            if (!occupata) {
+                auleLibere.add(a);
+            }
+        }
+
+        auleLibere.sort(Comparator.comparing(Aula::getNome, String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(Aula::getId, String.CASE_INSENSITIVE_ORDER));
+        return auleLibere;
     }
     
     /**
@@ -197,7 +412,43 @@ public class PrenotazioneService {
      * @return Lista dei docenti disponibili nella fascia oraria specificata.
      */
     public List<Docente> findDocentiDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, String testoRicerca) {
-        // DA IMPLEMENTARE
+        if (data == null || oraInizio == null || oraFine == null || !oraFine.isAfter(oraInizio)) {
+            throw new DatiNonValidiException("Data e fascia oraria valide sono obbligatorie per verificare la disponibilità dei docenti.");
+        }
+
+        String filtro = (testoRicerca != null && !testoRicerca.trim().isEmpty()) ? testoRicerca.trim().toLowerCase() : null;
+        List<Docente> disponibili = new ArrayList<>();
+        List<Prenotazione> tuttePrenotazioni = prenotazioneDao.findAll();
+
+        for (Docente d : docenteDao.findAll()) {
+            if (filtro != null) {
+                boolean matchNome = d.getNome() != null && d.getNome().toLowerCase().contains(filtro);
+                boolean matchCognome = d.getCognome() != null && d.getCognome().toLowerCase().contains(filtro);
+                boolean matchEmail = d.getEmail() != null && d.getEmail().toLowerCase().contains(filtro);
+                if (!matchNome && !matchCognome && !matchEmail) {
+                    continue;
+                }
+            }
+
+            boolean impegnato = false;
+            for (Prenotazione p : tuttePrenotazioni) {
+                if (p.getData().equals(data)
+                        && p.getDocente() != null
+                        && p.getDocente().getEmail().equalsIgnoreCase(d.getEmail())
+                        && isFasceSovrapposte(p.getOraInizio(), p.getOraFine(), oraInizio, oraFine)) {
+                    impegnato = true;
+                    break;
+                }
+            }
+
+            if (!impegnato) {
+                disponibili.add(d);
+            }
+        }
+
+        disponibili.sort(Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER));
+        return disponibili;
     }
     
     // METODI PRIVATI
@@ -217,7 +468,27 @@ public class PrenotazioneService {
      */
     private void checkParametriInput(String idAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String tipoAttivita, String denominazione)
             throws DatiNonValidiException {
-        // DA IMPLEMENTARE
+        if (idAula == null || idAula.trim().isEmpty()) {
+            throw new DatiNonValidiException("Il codice dell'aula non può essere nullo o vuoto.");
+        }
+        if (emailDocente == null || emailDocente.trim().isEmpty()) {
+            throw new DatiNonValidiException("L'e-mail del docente non può essere nulla o vuota.");
+        }
+        if (data == null) {
+            throw new DatiNonValidiException("La data della prenotazione non può essere nulla.");
+        }
+        if (oraInizio == null || oraFine == null) {
+            throw new DatiNonValidiException("Gli orari di inizio e fine prenotazione non possono essere nulli.");
+        }
+        if (!oraFine.isAfter(oraInizio)) {
+            throw new DatiNonValidiException("L'orario di fine deve essere strettamente successivo all'orario di inizio.");
+        }
+        if (tipoAttivita == null || tipoAttivita.trim().isEmpty()) {
+            throw new DatiNonValidiException("La tipologia di attività non può essere nulla o vuota.");
+        }
+        if (denominazione == null || denominazione.trim().isEmpty()) {
+            throw new DatiNonValidiException("La denominazione dell'attività non può essere nulla o vuota.");
+        }
     }
     
     /**
@@ -229,7 +500,10 @@ public class PrenotazioneService {
      * @throws PrenotazioneScadutaException Se l'istante di inizio è precedente al momento attuale.
      */
     private void checkInizioNonNelPassato(LocalDate data, LocalTime oraInizio) throws PrenotazioneScadutaException {
-        // DA IMPLEMENTARE
+        LocalDateTime inizioPrenotazione = LocalDateTime.of(data, oraInizio);
+        if (inizioPrenotazione.isBefore(LocalDateTime.now())) {
+            throw new PrenotazioneScadutaException("Non è possibile prenotare una data o una fascia oraria già trascorsa.");
+        }
     }
     
     /**
@@ -243,7 +517,25 @@ public class PrenotazioneService {
      * @throws AulaInagibileException Se l'aula risulta non agibile.
      */
     private Aula findAndCheckAula(String idAula) throws EntitaNonTrovataException, AulaInagibileException {
-        // DA IMPLEMENTARE
+        String idTarget = idAula.trim();
+        Optional<Aula> aulaOpt = aulaDao.findById(idTarget);
+        if (!aulaOpt.isPresent()) {
+            for (Aula a : aulaDao.findAll()) {
+                if (a.getId().equalsIgnoreCase(idTarget)) {
+                    aulaOpt = Optional.of(a);
+                    break;
+                }
+            }
+        }
+        if (!aulaOpt.isPresent()) {
+            throw new EntitaNonTrovataException("Nessuna aula trovata con codice: " + idTarget);
+        }
+
+        Aula aula = aulaOpt.get();
+        if (!aula.isAgibile()) {
+            throw new AulaInagibileException("L'aula '" + aula.getNome() + "' (" + aula.getId() + ") risulta attualmente non agibile.");
+        }
+        return aula;
     }
     
     /**
@@ -256,13 +548,26 @@ public class PrenotazioneService {
      * @throws EntitaNonTrovataException Se il docente non esiste in archivio.
      */
     private Docente findAndCheckDocente(String emailDocente) throws EntitaNonTrovataException {
-        // DA IMPLEMENTARE
+        String emailTarget = emailDocente.trim().toLowerCase();
+        Optional<Docente> docenteOpt = docenteDao.findById(emailTarget);
+        if (!docenteOpt.isPresent()) {
+            for (Docente d : docenteDao.findAll()) {
+                if (d.getEmail().equalsIgnoreCase(emailTarget)) {
+                    docenteOpt = Optional.of(d);
+                    break;
+                }
+            }
+        }
+        if (!docenteOpt.isPresent()) {
+            throw new EntitaNonTrovataException("Nessun docente trovato con e-mail: " + emailTarget);
+        }
+        return docenteOpt.get();
     }
     
     /**
      * @brief Verifica che non vi siano sovrapposizioni orarie né per l'aula né per il docente.
      *
-     * @param idAula Codice dell'aula da verificare.
+     * @param codiceAula Codice dell'aula da verificare.
      * @param emailDocente E-mail del docente da verificare.
      * @param data Data della prenotazione.
      * @param oraInizio Orario di inizio.
@@ -271,15 +576,18 @@ public class PrenotazioneService {
      *
      * @throws SovrapposizioneOrariaException Se viene rilevato un conflitto orario per aula o docente.
      */
-    private void checkAssenzaSovrapposizioni(String idAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idPrenotazioneEsclusa)
+    private void checkAssenzaSovrapposizioni(String codiceAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idPrenotazioneEsclusa)
             throws SovrapposizioneOrariaException {
-        // DA IMPLEMENTARE
+        if (hasSovrapposizione(codiceAula, emailDocente, data, oraInizio, oraFine, idPrenotazioneEsclusa)) {
+            throw new SovrapposizioneOrariaException(
+                    "Sovrapposizione oraria rilevata in data " + data + " (" + oraInizio + " - " + oraFine + ") per aula o docente.");
+        }
     }
     
     /**
      * @brief Controlla se esiste almeno una prenotazione in conflitto per aula o docente nella fascia specificata.
      *
-     * @param idAula Codice dell'aula.
+     * @param codiceAula Codice dell'aula.
      * @param emailDocente E-mail del docente.
      * @param data Data da verificare.
      * @param oraInizio Orario di inizio.
@@ -288,8 +596,26 @@ public class PrenotazioneService {
      *
      * @return true se esiste una sovrapposizione; false altrimenti.
      */
-    private boolean hasSovrapposizione(String idAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idPrenotazioneEsclusa) {
-        // DA IMPLEMENTARE
+    private boolean hasSovrapposizione(String codiceAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idPrenotazioneEsclusa) {
+        for (Prenotazione p : prenotazioneDao.findAll()) {
+            if (idPrenotazioneEsclusa != null && p.getId().equalsIgnoreCase(idPrenotazioneEsclusa)) {
+                continue;
+            }
+            if (!p.getData().equals(data)) {
+                continue;
+            }
+            if (!isFasceSovrapposte(p.getOraInizio(), p.getOraFine(), oraInizio, oraFine)) {
+                continue;
+            }
+
+            boolean stessaAula = p.getAula() != null && p.getAula().getId().equalsIgnoreCase(codiceAula);
+            boolean stessoDocente = p.getDocente() != null && p.getDocente().getEmail().equalsIgnoreCase(emailDocente);
+
+            if (stessaAula || stessoDocente) {
+                return true;
+            }
+        }
+        return false;
     }
     
     /**
@@ -303,7 +629,33 @@ public class PrenotazioneService {
      * @return true se gli intervalli hanno almeno un istante in comune; false altrimenti.
      */
     private boolean isFasceSovrapposte(LocalTime inizio1, LocalTime fine1, LocalTime inizio2, LocalTime fine2) {
-        // DA IMPLEMENTARE
+        return inizio1.isBefore(fine2) && fine1.isAfter(inizio2);
+    }
+
+    /**
+     * @brief Converte la stringa della tipologia attività nella corrispondente costante TipoAttivita.
+     */
+    private TipoAttivita parseTipoAttivita(String tipoAttivita) {
+        String valore = tipoAttivita.trim();
+        for (TipoAttivita t : TipoAttivita.values()) {
+            if (t.name().equalsIgnoreCase(valore) || t.getAttivita().equalsIgnoreCase(valore)) {
+                return t;
+            }
+        }
+        throw new DatiNonValidiException("Tipologia di attività non valida: " + tipoAttivita);
+    }
+
+    /**
+     * @brief Normalizza l'identificativo comune della serie ricorrente a partire dall'ID della serie o di una sua occorrenza.
+     */
+    private String estraiChiaveSerie(String idInput) {
+        if (idInput.startsWith(PREFIX_SERIE)) {
+            int ultimoUnderscore = idInput.lastIndexOf('_');
+            if (ultimoUnderscore > PREFIX_SERIE.length()) {
+                return idInput.substring(0, ultimoUnderscore);
+            }
+        }
+        return idInput;
     }
     
 }

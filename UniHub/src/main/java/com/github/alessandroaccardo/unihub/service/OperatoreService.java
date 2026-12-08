@@ -25,13 +25,14 @@ import com.github.alessandroaccardo.unihub.persistence.Dao;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Optional;
 
 /**
  * @class OperatoreService
  * @brief Gestore Singleton dell'autenticazione e della sessione dell'operatore della segreteria didattica.
  */
 public class OperatoreService {
-    private static final OperatoreService instance = new OperatoreService();    // Istanza unica del servizio creata all'avvio al caricamento della classe
+    private static final OperatoreService instance = new OperatoreService(); // Istanza unica del servizio creata all'avvio al caricamento della classe
     private Dao<Operatore, String> operatoreDao;
     private Operatore operatore;
 
@@ -81,7 +82,27 @@ public class OperatoreService {
      * @throws PersistenceException Se si verifica un errore durante l'accesso al file di persistenza.
      */
     public Operatore login(String username, String passwordInserita) {
-        // DA IMPLEMENTARE
+        if (operatoreDao == null) {
+            throw new PersistenceException("OperatoreService non inizializzato: DAO operatore mancante.");
+        }
+        if (username == null || username.trim().isEmpty() || passwordInserita == null || passwordInserita.isEmpty()) {
+            throw new CredenzialiNonValideException("Username e password sono obbligatori.");
+        }
+
+        Optional<Operatore> optOperatore = operatoreDao.findById(username.trim());
+        if (!optOperatore.isPresent()) {
+            throw new CredenzialiNonValideException("Credenziali errate: username non trovato.");
+        }
+
+        Operatore candidato = optOperatore.get();
+        String hashCalcolato = hashPassword(passwordInserita);
+
+        if (!hashCalcolato.equalsIgnoreCase(candidato.getPasswordHash())) {
+            throw new CredenzialiNonValideException("Credenziali errate: password non valida.");
+        }
+
+        this.operatore = candidato;
+        return this.operatore;
     }
 
     /**

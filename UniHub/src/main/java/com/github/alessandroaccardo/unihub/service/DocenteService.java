@@ -13,11 +13,18 @@
  */
 package com.github.alessandroaccardo.unihub.service;
 
+import com.github.alessandroaccardo.unihub.exception.CaratteriNonValidiException;
 import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
+import com.github.alessandroaccardo.unihub.exception.EntitaGiaEsistenteException;
+import com.github.alessandroaccardo.unihub.exception.EntitaNonTrovataException;
+import com.github.alessandroaccardo.unihub.exception.FormatoEmailNonValidoException;
 import com.github.alessandroaccardo.unihub.model.Docente;
 import com.github.alessandroaccardo.unihub.model.Prenotazione;
 import com.github.alessandroaccardo.unihub.persistence.Dao;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @class DocenteService
@@ -28,7 +35,11 @@ import java.util.List;
  * e il coordinamento con il modulo prenotazioni e con l'archivio locale CSV.
  */
 public class DocenteService {
+    private static final String REGEX_NOME_COGNOME = "^[a-zA-ZÀ-ÿ'\\s]+$";
+    private static final String REGEX_EMAIL = "^[a-zA-Z0-9._-]+@unisa\\.it$";
+
     private final Dao<Docente, String> docenteDao;
+    private final Dao<Prenotazione, String> prenotazioneDao;
 
     /**
      * @brief Costruttore completo con iniezione delle dipendenze DAO.
@@ -44,6 +55,7 @@ public class DocenteService {
         }
         
         this.docenteDao = docenteDao;
+        this.prenotazioneDao = prenotazioneDao;
     }
 
     /**
@@ -68,7 +80,10 @@ public class DocenteService {
      * @return true se il valore rispetta i vincoli sintattici; false altrimenti.
      */
     public boolean isNomeCognomeValido(String valore) {
-	// DA IMPLEMENTARE
+        if (valore == null || valore.trim().isEmpty()) {
+            return false;
+        }
+        return valore.trim().matches(REGEX_NOME_COGNOME);
     }
 
     /**
@@ -82,7 +97,10 @@ public class DocenteService {
      * @return true se l'e-mail è sintatticamente valida; false altrimenti.
      */
     public boolean isEmailValida(String email) {
-        // DA IMPLEMENTARE
+        if (email == null || email.trim().isEmpty()) {
+            return false;
+        }
+        return email.trim().toLowerCase().matches(REGEX_EMAIL);
     }
 
     /**
@@ -95,7 +113,19 @@ public class DocenteService {
      * @return true se l'e-mail è già presente; false altrimenti.
      */
     public boolean existsEmail(String email) {
-        // DA IMPLEMENTARE
+        if (email == null || email.trim().isEmpty()) {
+            return false;
+        }
+        String emailNormalizzata = email.trim().toLowerCase();
+        if (docenteDao.findById(emailNormalizzata).isPresent()) {
+            return true;
+        }
+        for (Docente d : docenteDao.findAll()) {
+            if (d.getEmail().equalsIgnoreCase(emailNormalizzata)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -111,7 +141,26 @@ public class DocenteService {
      * @throws DatiNonValidiException Se i dati non sono validi o l'e-mail è già presente.
      */
     public Docente addDocente(Docente docente) {
-        // DA IMPLEMENTARE
+        OperatoreService.getInstance().verificaAutenticazione();
+
+        if (docente == null) {
+            throw new DatiNonValidiException("Il docente da aggiungere non può essere nullo.");
+        }
+        if (!isNomeCognomeValido(docente.getNome())) {
+            throw new CaratteriNonValidiException("Il nome del docente contiene caratteri non validi.");
+        }
+        if (!isNomeCognomeValido(docente.getCognome())) {
+            throw new CaratteriNonValidiException("Il cognome del docente contiene caratteri non validi.");
+        }
+        if (!isEmailValida(docente.getEmail())) {
+            throw new FormatoEmailNonValidoException("L'indirizzo e-mail istituzionale non è valido.");
+        }
+        if (existsEmail(docente.getEmail())) {
+            throw new EntitaGiaEsistenteException("Esiste già un docente registrato con l'e-mail: " + docente.getEmail());
+        }
+
+        docenteDao.save(docente);
+        return docente;
     }
 
     /**
@@ -127,8 +176,50 @@ public class DocenteService {
      * 
      * @throws DatiNonValidiException Se i campi obbligatori non sono validi o il docente non esiste.
      */
-    public Docente editDocente(Docente docenteModificato) {
-        // DA IMPLEMENTARE
+    public Docente updateDocente(Docente docenteModificato) {
+        OperatoreService.getInstance().verificaAutenticazione();
+
+        if (docenteModificato == null) {
+            throw new DatiNonValidiException("Il docente da modificare non può essere nullo.");
+        }
+        if (!isNomeCognomeValido(docenteModificato.getNome())) {
+            throw new CaratteriNonValidiException("Il nome del docente contiene caratteri non validi.");
+        }
+        if (!isNomeCognomeValido(docenteModificato.getCognome())) {
+            throw new CaratteriNonValidiException("Il cognome del docente contiene caratteri non validi.");
+        }
+        if (!isEmailValida(docenteModificato.getEmail())) {
+            throw new FormatoEmailNonValidoException("L'indirizzo e-mail istituzionale non è valido.");
+        }
+        if (!existsEmail(docenteModificato.getEmail())) {
+            throw new EntitaNonTrovataException("Nessun docente trovato con e-mail: " + docenteModificato.getEmail());
+        }
+
+        docenteDao.update(docenteModificato);
+
+        if (prenotazioneDao != null) {
+            String emailTarget = docenteModificato.getEmail();
+            List<Prenotazione> tuttePrenotazioni = prenotazioneDao.findAll();
+            for (Prenotazione p : tuttePrenotazioni) {
+                if (p.getDocente() != null && p.getDocente().getEmail().equalsIgnoreCase(emailTarget)) {
+                    Prenotazione aggiornata = new Prenotazione(
+                            p.getAula(),
+                            docenteModificato,
+                            p.getTipoAttivita(),
+                            p.getNomeAttivita(),
+                            p.getId(),
+                            p.getData(),
+                            p.getOraInizio(),
+                            p.getOraFine(),
+                            p.isRicorrente(),
+                            p.getDataFineRicorrenza()
+                    );
+                    prenotazioneDao.update(aggiornata);
+                }
+            }
+        }
+
+        return docenteModificato;
     }
 
     /**
@@ -140,7 +231,28 @@ public class DocenteService {
      * @param email Identificativo (e-mail istituzionale) del docente da eliminare.
      */
     public void removeDocente(String email) {
-	// DA IMPLEMENTARE
+        OperatoreService.getInstance().verificaAutenticazione();
+
+        if (email == null || email.trim().isEmpty()) {
+            throw new DatiNonValidiException("L'e-mail del docente da eliminare non può essere nulla o vuota.");
+        }
+
+        String emailNormalizzata = email.trim().toLowerCase();
+        Optional<Docente> docenteOpt = docenteDao.findById(emailNormalizzata);
+        if (!docenteOpt.isPresent()) {
+            throw new EntitaNonTrovataException("Nessun docente trovato con e-mail: " + emailNormalizzata);
+        }
+
+        if (prenotazioneDao != null) {
+            List<Prenotazione> tuttePrenotazioni = prenotazioneDao.findAll();
+            for (Prenotazione p : tuttePrenotazioni) {
+                if (p.getDocente() != null && p.getDocente().getEmail().equalsIgnoreCase(emailNormalizzata)) {
+                    prenotazioneDao.delete(p.getId());
+                }
+            }
+        }
+
+        docenteDao.delete(docenteOpt.get().getEmail());
     }
 
     /**
@@ -154,7 +266,21 @@ public class DocenteService {
      * @return Lista dei docenti corrispondenti ai criteri di ricerca.
      */
     public List<Docente> findDocente(String id) {
-        // DA IMPLEMENTARE
+        List<Docente> ordinati = sortDocente();
+        if (id == null || id.trim().isEmpty()) {
+            return ordinati;
+        }
+
+        String filtro = id.trim().toLowerCase();
+        List<Docente> risultati = new ArrayList<>();
+        for (Docente d : ordinati) {
+            boolean matchCognome = d.getCognome() != null && d.getCognome().toLowerCase().contains(filtro);
+            boolean matchEmail = d.getEmail() != null && d.getEmail().toLowerCase().contains(filtro);
+            if (matchCognome || matchEmail) {
+                risultati.add(d);
+            }
+        }
+        return risultati;
     }
 
     /**
@@ -165,7 +291,10 @@ public class DocenteService {
      * @return Lista ordinata di tutti i docenti registrati.
      */
     public List<Docente> sortDocente() {
-        // DA IMPLEMENTARE
+        List<Docente> lista = new ArrayList<>(docenteDao.findAll());
+        lista.sort(Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
+                .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER));
+        return lista;
     }
     
 }
