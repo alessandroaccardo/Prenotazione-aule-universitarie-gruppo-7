@@ -61,10 +61,14 @@ public class Edificio extends StrutturaContenitore<Piano> {
     
     /**
      * @brief Ricerca un piano all'interno dell'edificio in base al nome (case-insensitive).
-     * 
-     * @param nomePiano La denominazione del piano da cercare.
-     * 
-     * @return Un Optional contenente il Piano trovato, oppure Optional.empty() se inesistente.
+     *
+     * @details Delega la ricerca al metodo ereditato getStruttura(String) di StrutturaContenitore,
+     * normalizzando eventuali spazi ai margini e gestendo in sicurezza valori nulli o vuoti.
+     *
+     * @param nomePiano La denominazione del piano da ricercare.
+     *
+     * @return Un Optional contenente il Piano trovato, oppure Optional.empty() se non esiste
+     * alcun piano corrispondente o se il parametro è nullo o vuoto.
      */
     public Optional<Piano> getPiano(String nomePiano) {
         return getStruttura(nomePiano); // Delega al metodo generico di StrutturaContenitore

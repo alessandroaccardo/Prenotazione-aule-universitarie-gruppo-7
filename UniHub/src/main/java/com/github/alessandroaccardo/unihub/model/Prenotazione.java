@@ -20,6 +20,7 @@ package com.github.alessandroaccardo.unihub.model;
 import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Objects;
 
 /**
  * @class Prenotazione
@@ -239,7 +240,15 @@ public class Prenotazione {
      */
     @Override
     public boolean equals(Object o) {
-	// DA IMPLEMENTARE
+        if (this == o) {    // Se è l'oggetto stesso, restituisce true
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {  // Se è null o di classe diversa, restituisce false
+            return false;
+        }
+        
+        Prenotazione prenotazione = (Prenotazione) o;
+        return id.equals(prenotazione.id);
     }
 
     /**
@@ -249,7 +258,7 @@ public class Prenotazione {
      */
     @Override
     public int hashCode() {
-	// DA IMPLEMENTARE
+        return Objects.hashCode(id);    // Calcolo case-sensitive dell'hashCode
     }
 
     /**
@@ -259,6 +268,18 @@ public class Prenotazione {
      */
     @Override
     public String toString() {
-	// DA IMPLEMENTARE
+	StringBuilder sb = new StringBuilder();
+        sb.append("[").append(id).append("] ")
+          .append(data).append(" ").append(oraInizio).append("-").append(oraFine).append("\n")
+          .append("Aula: ").append(aula.getNome()).append(" (").append(aula.getId()).append(")\n")
+          .append("Docente: ").append(docente.getCognome()).append(" ").append(docente.getNome()).append("\n")
+          .append(tipoAttivita).append(": ").append(nomeAttivita);
+
+        if (ricorrente) {
+            sb.append("\n[Ricorrente fino al ").append(dataFineRicorrenza).append("]");
+        }
+        
+        return sb.toString();
     }
+
 }
