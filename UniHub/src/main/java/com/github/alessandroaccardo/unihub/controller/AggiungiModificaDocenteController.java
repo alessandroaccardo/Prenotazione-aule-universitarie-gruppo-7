@@ -12,7 +12,7 @@
  * @see com.github.alessandroaccardo.unihub.exception.FormatoEmailNonValidoException
  * @see com.github.alessandroaccardo.unihub.exception.EntitaGiaEsistenteException
  *
- * @author  Alessandro Accardo, Francesca Catena, Francesco D'Amora
+ * @author Alessandro Accardo, Francesca Catena, Francesco D'Amora
  */
 
 package com.github.alessandroaccardo.unihub.controller;
@@ -32,6 +32,8 @@ public class AggiungiModificaDocenteController {
     private DocentiController docenteController;
     private boolean isEditMode;
 
+    /*  -------------------- INIZIALIZZAZIONE --------------------  */
+    
     /**
      * @brief Inizializza il form impostando la modalità (nuovo inserimento o modifica di docente esistente).
      *
@@ -43,7 +45,7 @@ public class AggiungiModificaDocenteController {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- HANDLER --------------------  */
 
     /**
      * @brief Apre il FileChooser di sistema per la selezione della foto profilo del docente.

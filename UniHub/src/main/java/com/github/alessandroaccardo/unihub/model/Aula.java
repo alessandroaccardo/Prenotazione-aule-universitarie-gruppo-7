@@ -42,6 +42,8 @@ public class Aula {
     private final Set<Strumentazione> strumentazioni;
     private boolean agibile;
     
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
      * @brief Costruttore completo della classe Aula.
      *
@@ -114,7 +116,7 @@ public class Aula {
         this(campus, edificio, piano, nome, id, capienza, null, true);
     }
 
-    // GETTER
+    /*  -------------------- GETTER --------------------  */
 
     /**
      * @brief Restituisce il campus in cui si trova l'aula.
@@ -184,7 +186,7 @@ public class Aula {
         return agibile;
     }
 
-    // SETTER
+    /*  -------------------- SETTER --------------------  */
 
     /**
      * @brief Imposta o aggiorna il campus di appartenenza dell'aula.
@@ -284,7 +286,7 @@ public class Aula {
         this.agibile = agibile;
     }
     
-    // METODI PER LA GESTIONE DELLE STRUMENTAZIONI
+    /*  -------------------- METODI PER LA GESTIONE DELLA STRUMENTAZIONE --------------------  */
     
     /**
      * @brief Aggiunge una singola strumentazione alla dotazione dell'aula.
@@ -323,7 +325,7 @@ public class Aula {
         return strumentazione != null && this.strumentazioni.contains(strumentazione);
     }
 
-    // OVERRIDE
+    /*  -------------------- OVERRIDE --------------------  */
     
     /**
      * @brief Confronta questa aula con un altro oggetto per verificarne l'uguaglianza.

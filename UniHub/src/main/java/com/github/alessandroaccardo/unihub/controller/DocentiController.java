@@ -34,6 +34,8 @@ public class DocentiController implements Initializable {
     private DocenteService docenteService;
     private PrenotazioneService prenotazioneService;
     
+    /*  -------------------- INIZIALIZZAZIONE --------------------  */
+    
     /**
      * @brief Inietta le istanze dei servizi applicativi condivisi e carica la tabella dei docenti.
      *
@@ -62,7 +64,7 @@ public class DocentiController implements Initializable {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- HANDLER --------------------  */
     
     /**
      * @brief Filtra reattivamente la tabella dei docenti per cognome o e-mail.

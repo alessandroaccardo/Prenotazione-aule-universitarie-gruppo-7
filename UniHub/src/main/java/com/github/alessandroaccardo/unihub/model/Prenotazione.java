@@ -13,7 +13,7 @@
  * @see com.github.alessandroaccardo.unihub.model.TipoAttivita
  * @see com.github.alessandroaccardo.unihub.exception.DatiNonValidiException
  *
- * @author Francesco D'Amora, Francesca Catena, Alessandro Accardo
+ * @author Alessandro Accardo, Francesca Catena, Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.model;
 
@@ -41,6 +41,8 @@ public class Prenotazione {
     private final LocalTime oraFine;
     private final boolean ricorrente;
     private final LocalDate dataFineRicorrenza;
+    
+    /*  -------------------- COSTRUTTORI --------------------  */
     
     /**
      * @brief Costruttore completo della classe Prenotazione.
@@ -134,7 +136,7 @@ public class Prenotazione {
         this(aula, docente, tipoAttivita, nomeAttivita, id, data, oraInizio, oraFine, false, null);
     }
 
-    // GETTER
+    /*  -------------------- GETTER --------------------  */
     
     /**
      * @brief Restituisce l'aula associata alla prenotazione.
@@ -226,7 +228,7 @@ public class Prenotazione {
 	return dataFineRicorrenza;
     }
     
-    // OVERRIDE
+    /*  -------------------- OVERRIDE --------------------  */
     
     /**
      * @brief Verifica l'uguaglianza tra questa prenotazione e un altro oggetto.

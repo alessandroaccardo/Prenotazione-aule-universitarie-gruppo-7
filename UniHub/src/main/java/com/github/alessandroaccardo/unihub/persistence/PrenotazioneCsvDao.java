@@ -31,6 +31,8 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     private static final String DEFAULT_PATH = "prenotazioni.csv";
     private final String filePath;
 
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
      * @brief Costruttore di default che impiega il file "prenotazioni.csv".
      */
@@ -49,6 +51,8 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
         createCsv(); // Garantisce l'esistenza fisica del file al primo avvio
     }
 
+    /*  -------------------- METODI CRUD --------------------  */
+    
     /**
      * @brief Memorizza una nuova prenotazione nell'archivio CSV.
      *
@@ -114,7 +118,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
         // DA IMPLEMENTARE
     }
   
-    // METODI PRIVATI
+    /*  -------------------- METODI PER LA GESTIONE DEL CSV --------------------  */
 
     /**
      * @brief Verifica l'esistenza del file su disco e lo inizializza con l'intestazione CSV se assente.
@@ -144,6 +148,8 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     private void saveListToCsv(List<Prenotazione> lista) {
        //DA IMPLEMENTARE
     }
+    
+    /*  -------------------- METODI PER LA GESTIONE DELLE ATTIVITÀ DAL/NEL CSV --------------------  */
 
     /**
      * @brief Converte la rappresentazione testuale letta dal CSV nella corrispondente costante TipoAttivita.

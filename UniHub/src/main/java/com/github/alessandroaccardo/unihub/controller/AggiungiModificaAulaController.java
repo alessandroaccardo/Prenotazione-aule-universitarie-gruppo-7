@@ -12,7 +12,7 @@
  * @see com.github.alessandroaccardo.unihub.exception.CapienzaNonValidaException
  * @see com.github.alessandroaccardo.unihub.exception.AulaInagibileException
  *
- * @author  Alessandro Accardo, Francesca Catena, Francesco D'Amora
+ * @author Alessandro Accardo, Francesca Catena, Francesco D'Amora
  */
 
 package com.github.alessandroaccardo.unihub.controller;
@@ -36,6 +36,8 @@ public class AggiungiModificaAulaController {
     private PrenotazioneService prenotazioneService;
     private AuleController auleController;
     private boolean isEditMode;
+    
+    /*  -------------------- INIZIALIZZAZIONE --------------------  */
 
     /**
      * @brief Inizializza il form impostando la modalità (nuovo inserimento o modifica di un'aula esistente).
@@ -50,7 +52,7 @@ public class AggiungiModificaAulaController {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- HANDLER --------------------  */
 
     /**
      * @brief Gestisce l'aggiunta rapida di un nuovo Campus, Edificio o Piano tramite pop-up dedicato.

@@ -26,6 +26,8 @@ public class Operatore {
     private final String username;
     private final String passwordHash;
 
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
      * @brief Costruttore dell'Operatore.
      *
@@ -49,7 +51,7 @@ public class Operatore {
         this.passwordHash = passwordHash.trim();
     }
 
-    // GETTER
+    /*  -------------------- GETTER --------------------  */
     
     /**
      * @brief Restituisce lo username identificativo dell'operatore.
@@ -71,7 +73,7 @@ public class Operatore {
         return passwordHash;
     }
 
-    // OVERRIDE DEI METODI DI OBJECT
+    /*  -------------------- OVERRIDE --------------------  */
 
     /**
      * @brief Confronta due oggetti Operatore per verificare l'uguaglianza di identità.

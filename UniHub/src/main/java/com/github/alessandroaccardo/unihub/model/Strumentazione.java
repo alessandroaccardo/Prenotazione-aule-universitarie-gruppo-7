@@ -29,6 +29,8 @@ public enum Strumentazione {
 
     private final String strumentazione;
 
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
      * @brief Costruttore privato dell'enumerazione.
      * 
@@ -38,6 +40,8 @@ public enum Strumentazione {
         this.strumentazione = strumentazione;
     }
 
+    /*  -------------------- GETTER --------------------  */
+    
     /**
      * @brief Restituisce la descrizione formattata della dotazione strumentale.
      * 
@@ -46,6 +50,8 @@ public enum Strumentazione {
     public String getStrumentazione() {
         return strumentazione;
     }
+    
+    /*  -------------------- OVERRIDE --------------------  */
 
     /**
      * @brief Restituisce la rappresentazione testuale della strumentazione per l'interfaccia grafica.

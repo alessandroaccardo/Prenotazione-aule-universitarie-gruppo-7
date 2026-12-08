@@ -1,5 +1,6 @@
 /**
  * @file DocenteCsvDao.java
+ * 
  * @brief Implementazione del DAO per la persistenza su file CSV dell'anagrafica dei docenti.
  *
  * @details Realizza l'interfaccia generica Dao<Docente, String> per il salvataggio e la lettura
@@ -29,6 +30,8 @@ public class DocenteCsvDao implements Dao<Docente, String> {
     private static final String DEFAULT_PATH = "docenti.csv";
     private final String filePath;
     
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
      * @brief Costruttore di default legato al file predefinito "docenti.csv".
      */
@@ -52,6 +55,8 @@ public class DocenteCsvDao implements Dao<Docente, String> {
         createCsv(); // Assicura l'esistenza del file al primo avvio del sistema
     }
 
+    /*  -------------------- METODI CRUD --------------------  */
+    
     /**
      * @brief Memorizza un nuovo docente nell'archivio CSV previa verifica di unicità dell'e-mail.
      *
@@ -116,7 +121,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- METODI PER LA GESTIONE DEL CSV --------------------  */
     
     /**
      * @brief Verifica l'esistenza del file su disco e lo inizializza con l'intestazione CSV se assente.

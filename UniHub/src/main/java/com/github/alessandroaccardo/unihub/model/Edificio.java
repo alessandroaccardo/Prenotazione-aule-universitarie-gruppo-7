@@ -29,6 +29,8 @@ import java.util.Optional;
  */
 public class Edificio extends StrutturaContenitore<Piano> {
     
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
     * @brief Costruttore che inizializza un nuovo Edificio con la denominazione specificata.
     *
@@ -44,6 +46,8 @@ public class Edificio extends StrutturaContenitore<Piano> {
         super(nome);
     }
 
+    /*  -------------------- GETTER --------------------  */
+    
     /**
     * @brief Restituisce la collezione dei piani afferenti all'edificio.
     *
@@ -62,6 +66,8 @@ public class Edificio extends StrutturaContenitore<Piano> {
         return getStruttura(nomePiano); // Delega al metodo generico di StrutturaContenitore
     }
 
+    /*  -------------------- METODI PER LA GESTIONE DEI PIANI --------------------  */
+    
     /**
     * @brief Aggiunge un nuovo piano alla collezione dell'edificio.
     *

@@ -35,6 +35,8 @@ public class SchedaPrenotazioneController {
     private PrenotazioneService prenotazioneService;
     private NavbarController navbarController;
 
+    /*  -------------------- INIZIALIZZAZIONE --------------------  */
+    
     /**
      * @brief Inizializza i dati della scheda dettaglio ed inietta i riferimenti ai servizi e alla shell principale.
      *
@@ -49,7 +51,7 @@ public class SchedaPrenotazioneController {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- GESTIONE VISUALIZZAZIONE DATI --------------------  */
 
     /**
      * @brief Popola i componenti grafici della schermata con le informazioni dettagliate della prenotazione (FI4.18).
@@ -61,6 +63,8 @@ public class SchedaPrenotazioneController {
         // DA IMPLEMENTARE
     }
 
+    /*  -------------------- HANDLER --------------------  */
+    
     /**
      * @brief Richiede conferma tramite Alert a 3 pulsanti ed elimina la singola occorrenza o l'intera serie (FI4.19-FI4.23).
      *

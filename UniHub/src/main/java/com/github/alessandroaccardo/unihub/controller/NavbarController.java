@@ -12,7 +12,7 @@
  * @see com.github.alessandroaccardo.unihub.controller.PrenotazioniController
  * @see com.github.alessandroaccardo.unihub.controller.LoginController
  *
- * @author  Alessandro Accardo, Francesca Catena, Francesco D'Amora
+ * @author Alessandro Accardo, Francesca Catena, Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.controller;
 
@@ -33,6 +33,8 @@ public class NavbarController implements Initializable {
     private AulaService aulaService;
     private PrenotazioneService prenotazioneService;
     private StrutturaService strutturaService;
+    
+    /*  -------------------- INIZIALIZZAZIONE --------------------  */
     
     /**
      * @brief Inietta le istanze condivise dei Servizi applicativi nel controller principale della navigazione.
@@ -59,7 +61,7 @@ public class NavbarController implements Initializable {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- HANDLER --------------------  */
 
     /**
      * @brief Mostra la schermata di gestione dell'anagrafica Docenti.
@@ -98,6 +100,8 @@ public class NavbarController implements Initializable {
     private void handleLogout(ActionEvent event) {
         // DA IMPLEMENTARE
     }
+    
+    /*  -------------------- CARICAMENTO VISTA SELEZIONATA --------------------  */
 
     /**
      * @brief Carica dinamicamente la vista FXML selezionata nell'area centrale e inietta i servizi di dominio al controller figlio.
