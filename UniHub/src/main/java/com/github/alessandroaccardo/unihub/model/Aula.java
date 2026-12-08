@@ -369,7 +369,7 @@ public class Aula {
      */
     @Override
     public String toString() {
-        // DA IMPLEMENTARE
+        return nome + " (" + id + ")";
     }
     
 }
