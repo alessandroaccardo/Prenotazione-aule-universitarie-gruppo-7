@@ -40,7 +40,7 @@ public class Edificio extends StrutturaContenitore<Piano> {
     *
     * @param nome La denominazione ufficiale dell'edificio.
     *
-    * @throws DatiNonValidiException Se la stringa del nome è null o composta unicamente da spazi vuoti.
+    * @throws com.github.alessandroaccardo.unihub.exception.DatiNonValidiException Se la stringa del nome è null o composta unicamente da spazi vuoti.
     */
     public Edificio(String nome) {
         super(nome);
@@ -61,6 +61,10 @@ public class Edificio extends StrutturaContenitore<Piano> {
     
     /**
      * @brief Ricerca un piano all'interno dell'edificio in base al nome (case-insensitive).
+     * 
+     * @param nomePiano La denominazione del piano da cercare.
+     * 
+     * @return Un Optional contenente il Piano trovato, oppure Optional.empty() se inesistente.
      */
     public Optional<Piano> getPiano(String nomePiano) {
         return getStruttura(nomePiano); // Delega al metodo generico di StrutturaContenitore
