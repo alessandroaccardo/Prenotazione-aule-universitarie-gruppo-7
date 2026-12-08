@@ -85,7 +85,14 @@ public class Operatore {
      */
     @Override
     public boolean equals(Object o) {
-        // DA IMPLEMENTARE
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Operatore operatore = (Operatore) o;
+        return username.equals(operatore.username);
     }
 
     /**
@@ -97,7 +104,7 @@ public class Operatore {
      */
     @Override
     public int hashCode() {
-        // DA IMPLEMENTARE
+        return Objects.hash(username);
     }
 
     /**
@@ -110,6 +117,6 @@ public class Operatore {
      */
     @Override
     public String toString() {
-        // DA IMPLEMENTARE (Nota: non restituire passwordHash per questioni di sicurezza)
+        return "Operatore{username='" + username + "'}";
     }
 }
