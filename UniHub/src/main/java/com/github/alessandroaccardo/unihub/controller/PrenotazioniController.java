@@ -44,6 +44,8 @@ public class PrenotazioniController implements Initializable {
     private DocenteService docenteService;
     private NavbarController navbarController;
 
+    /*  -------------------- INIZIALIZZAZIONE --------------------  */
+    
     /**
      * @brief Inietta le istanze dei servizi applicativi di dominio e il controller della shell principale.
      *
@@ -80,7 +82,7 @@ public class PrenotazioniController implements Initializable {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- HANDLER --------------------  */
 
     /**
      * @brief Applica i filtri combinati sull'agenda (aula, docente, data, ora inizio e ora fine).
@@ -110,6 +112,8 @@ public class PrenotazioniController implements Initializable {
     private void handleAddPrenotazione(ActionEvent event) {
         // DA IMPLEMENTARE
     }
+    
+    /*  -------------------- GESTIONE PASSAGGIO SCHERMATA --------------------  */
 
     /**
      * @brief Passa alla schermata di dettaglio della prenotazione selezionata.

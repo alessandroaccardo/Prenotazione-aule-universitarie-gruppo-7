@@ -12,7 +12,7 @@
  * @see com.github.alessandroaccardo.unihub.exception.CredenzialiNonValideException
  * @see com.github.alessandroaccardo.unihub.exception.PersistenceException
  *
- * @author  Alessandro Accardo, Francesca Catena, Francesco D'Amora
+ * @author Alessandro Accardo, Francesca Catena, Francesco D'Amora
  */
 
 package com.github.alessandroaccardo.unihub.controller;
@@ -33,6 +33,8 @@ import java.util.ResourceBundle;
  */
 public class LoginController implements Initializable {
     private OperatoreService operatoreService;
+    
+    /*  -------------------- INIZIALIZZAZIONE --------------------  */
     
     /**
      * @brief Inietta l'istanza del servizio applicativo SessioneService.
@@ -56,7 +58,7 @@ public class LoginController implements Initializable {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- HANDLER --------------------  */
 
     /**
      * @brief Handler del pulsante di Login.
@@ -70,6 +72,8 @@ public class LoginController implements Initializable {
     private void handleLogin(ActionEvent event) {
         // DA IMPLEMENTARE
     }
+    
+    /*  -------------------- GESTIONE ERRORI --------------------  */
     
     /**
      * @brief Gestisce gli errori di autenticazione imputabili all'operatore (es. password errata o username non trovato).
@@ -93,10 +97,12 @@ public class LoginController implements Initializable {
         // DA IMPLEMENTARE
     }
     
+    /*  -------------------- CARICAMENTO VISTA PRINCIPALE --------------------  */
+    
     /**
      * @brief Effettua la transizione dalla finestra di Login alla schermata principale dell'applicazione.
      */
-    private void caricaVistaPrincipale() {
+    private void loadVistaPrincipale() {
         // DA IMPLEMENTARE
     }
 }

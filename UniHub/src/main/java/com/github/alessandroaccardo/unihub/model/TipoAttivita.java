@@ -32,6 +32,8 @@ public enum TipoAttivita {
 
     private final String attivita;
 
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
      * @brief Costruttore privato dell'enumerazione.
      * 
@@ -40,6 +42,8 @@ public enum TipoAttivita {
     TipoAttivita(String attivita) {
         this.attivita = attivita;
     }
+    
+    /*  -------------------- GETTER --------------------  */
 
     /**
      * @brief Restituisce la descrizione formattata dell'attività.
@@ -50,6 +54,8 @@ public enum TipoAttivita {
         return attivita;
     }
 
+    /*  -------------------- OVERRIDE --------------------  */
+    
     /**
      * @brief Restituisce la rappresentazione testuale dell'attività per l'interfaccia grafica.
      * 

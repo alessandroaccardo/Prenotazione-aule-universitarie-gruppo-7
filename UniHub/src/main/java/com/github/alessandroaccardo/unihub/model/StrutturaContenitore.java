@@ -31,6 +31,8 @@ import java.util.Optional;
 public abstract class StrutturaContenitore<T extends Struttura> extends Struttura {
     protected final List<T> strutture;
 
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
     * @brief Costruttore che inizializza una nuova struttura contenitore con la denominazione specificata.
     *
@@ -46,6 +48,8 @@ public abstract class StrutturaContenitore<T extends Struttura> extends Struttur
 	
 	this.strutture = new ArrayList<>();
     }
+    
+    /*  -------------------- GETTER --------------------  */
     
     /**
     * @brief Restituisce la collezione delle strutture figlie contenute.
@@ -68,6 +72,8 @@ public abstract class StrutturaContenitore<T extends Struttura> extends Struttur
     public Optional<T> getStruttura(String nomeStruttura) {
         // DA IMPLEMENTARE
     }
+    
+    /*  -------------------- METODI PER LA GESTIONE DELLE STRUTTURE --------------------  */
     
     /**
     * @brief Aggiunge una nuova struttura figlia al contenitore.

@@ -30,6 +30,8 @@ import java.util.Optional;
  */
 public interface Dao<T, K> {
     
+    /*  -------------------- METODI CRUD --------------------  */
+    
     /**
     * @brief Memorizza una nuova entità nell'archivio di persistenza.
     *

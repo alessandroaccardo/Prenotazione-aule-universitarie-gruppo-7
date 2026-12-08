@@ -30,6 +30,8 @@ import java.util.Optional;
 public class OperatoreCsvDao implements Dao<Operatore, String> {
     private static final String DEFAULT_PATH = "operatore.csv";
     
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
      * @brief Costruttore di default che vincola il DAO all'utilizzo esclusivo del file "operatore.csv".
      */
@@ -37,6 +39,8 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
 
     }
    
+    /*  -------------------- METODI CRUD --------------------  */
+    
     /**
      * @brief Ricerca l'operatore unico confrontando lo username fornito con le credenziali a file.
      *
@@ -62,6 +66,8 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
     public List<Operatore> findAll() {
         return loadListFromCsv();
     }
+    
+    /*  -------------------- METODI CRUD DISABILITATI PER L'OPERATORE --------------------  */
 
     /**
      * @brief Operazione disabilitata: il file delle credenziali è fornito a corredo ed è in sola lettura.
@@ -99,7 +105,7 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
         throw new UnsupportedOperationException("OperatoreCsvDao è un repository in sola lettura: l'eliminazione non è consentita.");
     }
 
-    // METODI PRIVATI
+    /*  -------------------- METODI PER LA GESTIONE DEL CSV --------------------  */
 
     /**
      * @brief Legge e ricostruisce le credenziali dell'operatore dal file CSV.

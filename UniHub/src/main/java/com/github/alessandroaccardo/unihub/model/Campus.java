@@ -27,6 +27,8 @@ import java.util.Optional;
  */
 public class Campus extends StrutturaContenitore<Edificio> {
     
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
     * @brief Costruttore che inizializza un nuovo Campus con la denominazione specificata.
     *
@@ -42,6 +44,8 @@ public class Campus extends StrutturaContenitore<Edificio> {
     public Campus(String nome) {
 	super(nome);
     }
+    
+    /*  -------------------- GETTER --------------------  */
     
     /**
     * @brief Restituisce la collezione degli edifici afferenti al campus.
@@ -60,6 +64,8 @@ public class Campus extends StrutturaContenitore<Edificio> {
     public Optional<Edificio> getEdificio(String nomeEdificio) {
         return getStruttura(nomeEdificio); // Delega al metodo generico di StrutturaContenitore
     }
+    
+    /*  -------------------- METODI PER LA GESTIONE DEGLI EDIFICI --------------------  */
     
     /**
     * @brief Aggiunge un nuovo edificio alla collezione del campus.

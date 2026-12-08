@@ -36,6 +36,8 @@ public class SchedaAulaController {
     private PrenotazioneService prenotazioneService;
     private AuleController auleController;
 
+    /*  -------------------- INIZIALIZZAZIONE --------------------  */
+    
     /**
      * @brief Inizializza i dati dell'aula da visualizzare e i riferimenti ai servizi applicativi.
      *
@@ -49,7 +51,7 @@ public class SchedaAulaController {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- GESTIONE VISUALIZZAZIONE DATI --------------------  */
 
     /**
      * @brief Popola le etichette della GUI con i dettagli dell'aula.
@@ -58,6 +60,8 @@ public class SchedaAulaController {
         // DA IMPLEMENTARE
     }
 
+    /*  -------------------- HANDLER --------------------  */
+    
     /**
      * @brief Apre la finestra modale di modifica pre-compilata con i dati dell'aula.
      *

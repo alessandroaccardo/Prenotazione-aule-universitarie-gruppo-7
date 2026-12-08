@@ -14,7 +14,7 @@
  * @see com.github.alessandroaccardo.unihub.controller.SchedaAulaController
  * @see com.github.alessandroaccardo.unihub.controller.AggiungiModificaAulaController
  *
- * @author  Alessandro Accardo, Francesca Catena, Francesco D'Amora
+ * @author Alessandro Accardo, Francesca Catena, Francesco D'Amora
  */
 
 package com.github.alessandroaccardo.unihub.controller;
@@ -38,6 +38,8 @@ public class AuleController implements Initializable {
     private StrutturaService strutturaService;
     private PrenotazioneService prenotazioneService;
 
+    /*  -------------------- INIZIALIZZAZIONE --------------------  */
+    
     /**
      * @brief Inietta le istanze dei servizi applicativi condivisi e popola la tabella iniziale.
      *
@@ -67,7 +69,7 @@ public class AuleController implements Initializable {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- HANDLER --------------------  */
 
     /**
      * @brief Applica reattivamente i filtri combinati (ricerca testo, capienza minima, strumentazioni e agibilità).

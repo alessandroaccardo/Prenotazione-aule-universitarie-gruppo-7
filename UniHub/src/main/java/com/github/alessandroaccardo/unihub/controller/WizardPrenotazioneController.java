@@ -44,6 +44,8 @@ public class WizardPrenotazioneController {
     private Aula aulaSelezionata;
     private Docente docenteSelezionato;
 
+    /*  -------------------- INIZIALIZZAZIONE --------------------  */
+    
     /**
      * @brief Inizializza il wizard iniettando i Servizi applicativi di dominio e il controller della shell principale.
      *
@@ -64,9 +66,9 @@ public class WizardPrenotazioneController {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- HANDLER --------------------  */
 
-    // STEP 1: SELEZIONE AULA
+    /*  ******************** STEP 1: SELEZIONE AULA ********************  */    
 
     /**
      * @brief Filtra reattivamente la tabella delle aule disponibili nello Step 1 del wizard.
@@ -90,7 +92,7 @@ public class WizardPrenotazioneController {
         // DA IMPLEMENTARE
     }
 
-    // STEP 2: SELEZIONE DOCENTE ED ATTIVITÀ
+    /*  ******************** STEP 2: SELEZIONE DOCENTE E ATTIVITÀ ********************  */   
 
     /**
      * @brief Cerca e filtra i docenti non occupati nello Step 2 del wizard.

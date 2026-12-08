@@ -42,6 +42,8 @@ public class Docente implements Serializable {
     private String dipartimento;
     private String descrizione;
     private String fotoPath;
+    
+    /*  -------------------- COSTRUTTORI --------------------  */
 
     /**
      * @brief Costruttore completo per l'inizializzazione di un nuovo Docente.
@@ -97,7 +99,7 @@ public class Docente implements Serializable {
         this(nome, cognome, email, "", "", "");
     }
 
-    // GETTER
+    /*  -------------------- GETTER --------------------  */
     
     /**
      * @brief Restituisce il nome del docente.
@@ -153,7 +155,7 @@ public class Docente implements Serializable {
         return fotoPath;
     }
     
-    // SETTER
+    /*  -------------------- SETTER --------------------  */
     
     /**
      * @brief Aggiorna il nome del docente previa validazione sintattica.
@@ -211,7 +213,7 @@ public class Docente implements Serializable {
         this.fotoPath = (fotoPath == null || fotoPath.trim().isEmpty()) ? "" : fotoPath.trim();
     }
     
-    // OVERRIDE
+    /*  -------------------- OVERRIDE --------------------  */
     
     /**
      * @brief Verifica l'uguaglianza logica tra due docenti basandosi sull'e-mail istituzionale.

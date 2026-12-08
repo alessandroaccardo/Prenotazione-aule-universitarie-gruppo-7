@@ -26,6 +26,8 @@ import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 public abstract class Struttura {
     private final String nome;
     
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
     * @brief Costruttore che inizializza una nuova struttura con la denominazione specificata.
     *
@@ -44,6 +46,8 @@ public abstract class Struttura {
 	this.nome = nome.trim();
     }
     
+    /*  -------------------- GETTER --------------------  */
+    
     /**
     * @brief Restituisce la denominazione della struttura.
     *
@@ -52,6 +56,9 @@ public abstract class Struttura {
     public String getNome() {
 	return nome;
     }
+    
+    
+    /*  -------------------- OVERRIDE --------------------  */
     
     /**
     * @brief Confronta questa struttura con un altro oggetto per verificarne l'uguaglianza logica.

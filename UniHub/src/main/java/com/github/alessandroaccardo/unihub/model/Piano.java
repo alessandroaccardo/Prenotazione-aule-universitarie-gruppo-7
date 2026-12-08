@@ -33,6 +33,8 @@ import java.util.Optional;
 public class Piano extends Struttura {
     private final Map<String, Aula> aule;
 
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
      * @brief Costruttore della classe Piano.
      *
@@ -45,6 +47,8 @@ public class Piano extends Struttura {
         
         this.aule = new HashMap<>();
     }
+    
+    /*  -------------------- GETTER --------------------  */
 
     /**
      * @brief Restituisce una vista non modificabile della collezione delle aule afferenti a questo piano.
@@ -76,6 +80,8 @@ public class Piano extends Struttura {
     public boolean hasAula(String id) {
         // DA IMPLEMENTARE
     }
+    
+    /*  -------------------- METODI PER LA GESTIONE DELLE AULE --------------------  */
 
     /**
      * @brief Aggiunge un'aula al piano garantendo l'unicità dell'ID.

@@ -36,6 +36,8 @@ public class AulaCsvDao implements Dao<Aula, String> {
     private final Dao<Campus, String> strutturaDao;
     private final String filePath;
     
+    /*  -------------------- COSTRUTTORI --------------------  */
+    
     /**
      * @brief Costruttore di default legato al file "aule.csv".
      */
@@ -68,7 +70,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
         createCsv(); // Garantisce l'esistenza fisica del file al primo avvio
     }
 
-    // METODI CRUD
+    /*  -------------------- METODI CRUD --------------------  */
     
     /**
      * @brief Memorizza un'aula nell'archivio CSV previa verifica di unicità del codice ID.
@@ -134,7 +136,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
         // DA IMPLEMENTARE
     }
 
-    // METODI PRIVATI
+    /*  -------------------- METODI PER LA GESTIONE DEL CSV --------------------  */
     
     /**
      * @brief Verifica l'esistenza del file su disco e lo inizializza con l'intestazione CSV se assente.
@@ -164,6 +166,8 @@ public class AulaCsvDao implements Dao<Aula, String> {
     private void saveListToCsv(List<Aula> lista) {
 	// DA IMPLEMENTARE
     }
+    
+    /*  -------------------- METODI PER LA GESTIONE DELLE STRUMENTAZIONI DAL/NEL CSV --------------------  */
 
     /**
      * @brief Deserializza l'insieme delle dotazioni strumentali dalla rappresentazione testuale CSV.

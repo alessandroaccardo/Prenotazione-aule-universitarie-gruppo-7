@@ -1,9 +1,9 @@
 /**
  * @file UniHubApp.java
  *
- * @brief Classe di avvio principale (Composition Root) dell'applicazione gestionale UniHub.
+ * @brief Classe di avvio principale dell'applicazione gestionale UniHub.
  *
- * @details Estende javafx.application.Application e agisce come punto di ingresso (Main Entry Point)
+ * @details Estende javafx.application.Application e agisce come punto di ingresso
  * del software gestionale stand-alone. Inizializza lo strato di persistenza locale (DAO),
  * costruisce lo strato dei servizi applicativi (Service Layer), carica il layout FXML iniziale
  * della schermata di Login e configura lo Stage principale della finestra desktop.
@@ -65,7 +65,7 @@ public class UniHubApp extends Application {
      * @param titolo Il titolo della finestra di avviso.
      * @param messaggio Il dettaglio dell'errore riscontrato durante la fase di start.
      */
-    private void mostraAlertErroreAvvio(String titolo, String messaggio) {
+    private void showAlertErroreAvvio(String titolo, String messaggio) {
         // DA IMPLEMENTARE
     }
 

@@ -32,6 +32,8 @@ public class SchedaDocenteController {
     private PrenotazioneService prenotazioneService;
     private DocentiController docentiController;
 
+    /*  -------------------- INIZIALIZZAZIONE --------------------  */
+    
     /**
      * @brief Inizializza i dati del docente da visualizzare e i riferimenti ai servizi applicativi.
      *
@@ -44,7 +46,7 @@ public class SchedaDocenteController {
         // DA IMPLEMENTARE
     }
     
-    // METODI PRIVATI
+    /*  -------------------- GESTIONE VISUALIZZAZIONE DATI --------------------  */
 
     /**
      * @brief Popola le etichette della GUI e imposta l'immagine del profilo del docente.
@@ -52,6 +54,8 @@ public class SchedaDocenteController {
     private void showInformazioniDocente() {
         // DA IMPLEMENTARE
     }
+    
+    /*  -------------------- HANDLER --------------------  */
 
     /**
      * @brief Apre la finestra modale di modifica dati pre-compilata con l'anagrafica del docente.
