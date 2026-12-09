@@ -12,7 +12,7 @@
  * @see com.github.alessandroaccardo.unihub.persistence.Dao
  * @see com.github.alessandroaccardo.unihub.service.AulaService
  *
- * @author Alessandro Accardo
+ * @author Alessandro Accardo, Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.service;
 

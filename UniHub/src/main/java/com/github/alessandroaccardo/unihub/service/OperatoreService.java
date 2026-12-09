@@ -11,7 +11,7 @@
  * @see com.github.alessandroaccardo.unihub.exception.CredenzialiNonValideException
  * @see com.github.alessandroaccardo.unihub.exception.OperatoreNonAutenticatoException
  * 
- * @author Alessandro Accardo
+ * @author Alessandro Accardo, Francesco D'Amora
  */
 
 package com.github.alessandroaccardo.unihub.service;

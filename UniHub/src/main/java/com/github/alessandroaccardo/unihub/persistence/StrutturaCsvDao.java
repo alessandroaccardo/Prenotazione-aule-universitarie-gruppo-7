@@ -14,11 +14,26 @@
  */
 package com.github.alessandroaccardo.unihub.persistence;
 
+import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import com.github.alessandroaccardo.unihub.exception.EntitaGiaEsistenteException;
 import com.github.alessandroaccardo.unihub.exception.EntitaNonTrovataException;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
+import com.github.alessandroaccardo.unihub.exception.UniHubException;
 import com.github.alessandroaccardo.unihub.model.Campus;
+import com.github.alessandroaccardo.unihub.model.Edificio;
+import com.github.alessandroaccardo.unihub.model.Piano;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 
 /**
@@ -28,6 +43,8 @@ import java.util.Optional;
  */
 public class StrutturaCsvDao implements Dao<Campus, String> {
     private static final String DEFAULT_PATH = "strutture.csv";
+    private static final String CSV_HEADER = "campus;edificio;piano";
+    private static final char SEPARATORE = ';';
     private final String filePath;
     
     /*  -------------------- COSTRUTTORI --------------------  */
@@ -45,7 +62,9 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
       * @param filePath Il percorso del file di persistenza su disco (non null, non vuoto).
       */
     public StrutturaCsvDao(String filePath) {
-	// DA IMPLEMENTARE CONTROLLO
+	if (filePath == null || filePath.trim().isEmpty()) {
+            throw new DatiNonValidiException("Il percorso del file strutture.csv non può essere nullo o vuoto.");
+        }
 	this.filePath = filePath.trim();
         
 	createCsv(); // Garantisce l'esistenza fisica del file al primo avvio
@@ -58,12 +77,21 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
       *
       * @param campus L'oggetto Campus da salvare (non null).
       * 
-      * @throws PersistenceException In caso di errori I/O di scrittura su disco.
       * @throws EntitaGiaEsistenteException Se esiste già un Campus registrato con lo stesso nome.
       */
     @Override
     public void save(Campus campus) {
-	// DA IMPLEMENTARE
+	if (campus == null) {
+            throw new DatiNonValidiException("Il Campus da salvare non può essere nullo.");
+        }
+        
+        List<Campus> lista = loadListFromCsv();
+        if (lista.contains(campus)) {
+            throw new EntitaGiaEsistenteException("Campus già presente in archivio: " + campus.getNome());
+        }
+        
+        lista.add(campus);
+        saveListToCsv(lista);
     }
 
     /**
@@ -71,12 +99,22 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
       *
       * @param campus L'oggetto Campus aggiornato (non null).
       * 
-      * @throws PersistenceException In caso di errore durante il salvataggio su file.
       * @throws EntitaNonTrovataException Se il Campus non risulta presente nell'archivio.
       */
     @Override
     public void update(Campus campus) {
-	// DA IMPLEMENTARE
+	if (campus == null) {
+            throw new DatiNonValidiException("Il Campus da aggiornare non può essere nullo.");
+        }
+
+        List<Campus> lista = loadListFromCsv();
+        int index = lista.indexOf(campus);  // Restituisce -1 se non trova l'elemento nella lista
+        if (index == -1) {
+            throw new EntitaNonTrovataException("Campus non trovato in archivio: " + campus.getNome());
+        }
+
+        lista.set(index, campus);   // Sostituisce l'elemento all'indice index
+        saveListToCsv(lista);
     }
 
     /**
@@ -89,7 +127,18 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
       */
     @Override
     public void delete(String id) {
-	// DA IMPLEMENTARE
+	if (id == null || id.trim().isEmpty()) {
+            throw new DatiNonValidiException("Il nome del Campus da eliminare non può essere vuoto.");
+        }
+
+        String idPulito = id.trim();
+        List<Campus> lista = loadListFromCsv();
+        boolean removed = lista.removeIf(c -> c.getNome().equalsIgnoreCase(idPulito));  // Rimuove dalla lista se trova l'ID
+        if (!removed) {
+            throw new EntitaNonTrovataException("Campus non trovato in archivio: " + idPulito);
+        }
+
+        saveListToCsv(lista);
     }
 
     /**
@@ -103,7 +152,12 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
       */
     @Override
     public Optional<Campus> findById(String id) {
-	// DA IMPLEMENTARE
+	if (id == null || id.trim().isEmpty()) {
+            return Optional.empty();
+        }
+
+        String idPulito = id.trim();
+        return loadListFromCsv().stream().filter(c -> c.getNome().equalsIgnoreCase(idPulito)).findFirst();
     }
 
     /**
@@ -115,7 +169,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
       */
     @Override
     public List<Campus> findAll() {
-	// DA IMPLEMENTARE
+	return loadListFromCsv();
     }
     
     /*  -------------------- METODI PER LA GESTIONE DEL CSV --------------------  */
@@ -124,7 +178,23 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
       * @brief Verifica l'esistenza del file su disco; se assente, lo crea e vi scrive una lista vuota.
       */
     private void createCsv() {
-	// DA IMPLEMENTARE
+	Path path = Paths.get(filePath);    // Converte filePath in un oggetto Path 
+        if (Files.exists(path)) {           // Se il file esiste già, ritorna
+            return;
+        }
+
+        try {
+            Path parent = path.getParent(); // Estrae il percorso della cartella che contiene il file
+            if (parent != null && !Files.exists(parent)) {  
+                Files.createDirectories(parent);    // Se la cartella non esiste ancora, la crea (incluse quelle del percorso)
+            }
+            try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {   // Crea il file se non esiste e apre un BUfferedWriter codificato in UTF_8
+                writer.write(CSV_HEADER);   // Scrive nel file l'intestazione, necessario per la lettura
+                writer.newLine();           // Inserisce il fine riga
+            }
+        } catch (IOException e) {
+            throw new PersistenceException("Impossibile creare il file di persistenza strutture: " + filePath, e);
+        }
     }
     
     /**
@@ -135,7 +205,76 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
       * @throws PersistenceException In caso di errore di lettura o parsing.
       */
     private List<Campus> loadListFromCsv() {
-	// DA IMPLEMENTARE
+	Path path = Paths.get(filePath);
+        if (!Files.exists(path)) {
+            createCsv();
+            return new ArrayList<>();
+        }
+
+        Map<String, Campus> campusMap = new LinkedHashMap<>();
+        /* Ogni Campus può contenere più edifici e più piani, occupando più righe consecutive del file.
+            Usando una LinkedHashMap accediamo in tempo costante preservando l'ordine di inserimento. */
+
+        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+            String line;
+            boolean firstLine = true;
+            int currLine = 0;
+
+            while ((line = reader.readLine()) != null) {
+                currLine++;
+                if (firstLine) {
+                    firstLine = false;
+                    if (line.trim().equalsIgnoreCase(CSV_HEADER)) { // Salta la prima riga contenente l'intestazione. Se non contiene l'intestazione, al riga viene elaborata
+                        continue;
+                    }
+                }
+                if (line.trim().isEmpty()) {    // Salta riga vuota
+                    continue;
+                }
+
+                List<String> colonne = parseCsvLine(line); // Richiama parseCsvLine(), che suddivide la riga rispettando il separatore
+                if (colonne.size() != 3) { // Controlla che ci siano tutte le colonne necessarie
+                    throw new PersistenceException("Formato CSV non valido alla riga " + currLine + " in " + filePath + ": attese 3 colonne.");
+                }
+
+                String nomeCampus = colonne.get(0).trim();     // Estrae il Campus dalla prima colonna della riga
+                String nomeEdificio = colonne.get(1).trim();   // Estrae l'Edificio dalla seconda colonna della riga
+                String nomePiano = colonne.get(2).trim();      // Estrae il Piano dalla terza colonna della riga
+                
+                if (nomeCampus.isEmpty()) {
+                    throw new PersistenceException("Nome Campus mancante alla riga " + currLine + " in " + filePath + ".");
+                }
+
+                String campusId = nomeCampus.toLowerCase(Locale.ROOT);  // Il nome del Campus, in minuscolo, funge da id univoco
+                Campus campus = campusMap.get(campusId);    // Recupera il campus sulla base del nome (id)
+                if (campus == null) {
+                    campus = new Campus(nomeCampus);        // Se il campus non esiste, lo crea
+                    campusMap.put(campusId, campus);        // Aggiunge il campus alla Map
+                }
+
+                if (!nomeEdificio.isEmpty()) {  // Controlla se è presente un edificio nella riga
+                    Edificio edificio = campus.getEdificio(nomeEdificio).orElse(null);  // Cerca l'edificio nel campus: se assente, restituisce null
+                    if (edificio == null) {
+                        edificio = new Edificio(nomeEdificio);  // Se assente, l'edificio viene creato
+                        campus.addEdificio(edificio);           // L'edificio viene aggiunto nella gerarchia del campus padre
+                    }
+
+                    if (!nomePiano.isEmpty()) { // Controlla se è presente un piano
+                        if (!edificio.getPiano(nomePiano).isPresent()) {    // Controlla se il piano è presente nell'edificio
+                            edificio.addPiano(new Piano(nomePiano));        // Il piano (che funge da foglia) viene aggiunto nella gerarchia dell'edifico
+                        }
+                    }
+                } else if (!nomePiano.isEmpty()) {
+                    throw new PersistenceException("Piano '" + nomePiano + "' senza Edificio alla riga " + currLine + " in " + filePath + ".");
+                }
+            }
+        } catch (IOException e) {
+            throw new PersistenceException("Errore durante la lettura del file strutture: " + filePath, e);
+        } catch (UniHubException e) {
+            throw new PersistenceException("Dati corrotti nel file strutture: " + e.getMessage(), e);
+        }
+
+        return new ArrayList<>(campusMap.values());
     }
     
     /**
@@ -146,7 +285,93 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
       * @throws PersistenceException In caso di errore di scrittura su file.
       */
     private void saveListToCsv(List<Campus> lista) {
-	// DA IMPLEMENTARE
+	Path path = Paths.get(filePath);
+        try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+            writer.write(CSV_HEADER);   // Scrive la riga di intestazione
+            writer.newLine();
+
+            for (Campus campus : lista) {   // Scorre i campus
+                List<Edificio> edifici = campus.getEdifici();   // Recupera la lista degli edifici
+                if (edifici.isEmpty()) {
+                    writeCsvRow(writer, campus.getNome(), "", "");  // Se il campus non ha ancora edifici, scrive una riga con le colonne edificio e piano vuote
+                    continue;
+                }
+
+                for (Edificio edificio : edifici) { // Scorre gli edifici
+                    List<Piano> piani = edificio.getPiani();    // Recupera la lista dei piani
+                    if (piani.isEmpty()) {
+                        writeCsvRow(writer, campus.getNome(), edificio.getNome(), "");  // Se l'edifico non ha piani, scrive una riga con la colonna piano vuota
+                        continue;
+                    }
+
+                    for (Piano piano : piani) { // Scorre i piani
+                        writeCsvRow(writer, campus.getNome(), edificio.getNome(), piano.getNome()); // Scrive la riga completa
+                    }
+                }
+            }
+        } catch (IOException e) {
+            throw new PersistenceException("Errore durante il salvataggio del file strutture: " + filePath, e);
+        }
+    }
+
+    /*  -------------------- FORMATTAZIONE/PARSING CSV --------------------  */
+
+    private void writeCsvRow(BufferedWriter writer, String campus, String edificio, String piano) throws IOException {
+        writer.write(escapeCsv(campus));
+        writer.write(SEPARATORE);
+        writer.write(escapeCsv(edificio));
+        writer.write(SEPARATORE);
+        writer.write(escapeCsv(piano));
+        writer.newLine();
+    }
+
+    private String escapeCsv(String value) {
+        if (value == null) {
+            return "";
+        }
+        
+        // mustQuote verifica se value contiene almeno uno tra: separatore, doppi apici, caratteri di fine riga
+        boolean mustQuote = value.indexOf(SEPARATORE) >= 0 || value.indexOf('"') >= 0 || value.indexOf('\n') >= 0 || value.indexOf('\r') >= 0;
+        if (!mustQuote) {
+            return value;   
+        }
+        return "\"" + value.replace("\"", "\"\"") + "\"";   // Se necessita quote, racchiude la stringa tra doppi apici e raddoppia quelli interni
+    }
+
+    private List<String> parseCsvLine(String line) {
+        List<String> fields = new ArrayList<>();
+        StringBuilder current = new StringBuilder();
+        boolean inQuotes = false;   // Indica se il cursore è attualmente dentro (true) o fuori (false) da un campo racchiuso tra virgolette
+
+        for (int i = 0; i < line.length(); i++) {   // Scorre la riga
+            char c = line.charAt(i);    // Carattere attuale
+            if (inQuotes) {
+                if (c == '"') { // Se il carattere successivo è ", aggiunge un solo ", altrimenti inQuotes = false (è la chiusura del campo)
+                    if (i + 1 < line.length() && line.charAt(i + 1) == '"') {
+                        current.append('"');
+                        i++;
+                    } else {
+                        inQuotes = false;
+                    }
+                } else {
+                    current.append(c);  // Se è un altro carattere, viene aggiunto a current
+                }
+            } else {    // Fuori dalle virgolette
+                if (c == '"') {
+                    inQuotes = true;
+                } else if (c == SEPARATORE) {   // La colonna è terminata 
+                    fields.add(current.toString()); // Salva la stringa in fields
+                    current.setLength(0);   // Azzera il buffer
+                } else {
+                    current.append(c);
+                }
+            }
+        }
+        if (inQuotes) { // Una virgoletta di apertura non è mai stata chiusa
+            throw new PersistenceException("Riga CSV malformata (virgolette non chiuse) in " + filePath + ".");
+        }
+        fields.add(current.toString());
+        return fields;
     }
     
 }

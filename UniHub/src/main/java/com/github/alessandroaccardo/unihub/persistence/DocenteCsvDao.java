@@ -10,7 +10,7 @@
  * @see com.github.alessandroaccardo.unihub.model.Docente
  * @see com.github.alessandroaccardo.unihub.exception.PersistenceException
  * 
- * @author Francesco D'Amora
+ * @author Alessandro Accardo, Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.persistence;
 
@@ -18,7 +18,16 @@ import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import com.github.alessandroaccardo.unihub.exception.EntitaGiaEsistenteException;
 import com.github.alessandroaccardo.unihub.exception.EntitaNonTrovataException;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
+import com.github.alessandroaccardo.unihub.exception.UniHubException;
 import com.github.alessandroaccardo.unihub.model.Docente;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,6 +37,8 @@ import java.util.Optional;
  */
 public class DocenteCsvDao implements Dao<Docente, String> {
     private static final String DEFAULT_PATH = "docenti.csv";
+    private static final String CSV_HEADER = "nome;cognome;email;dipartimento;descrizione;fotoPath";
+    private static final char SEPARATORE = ';';
     private final String filePath;
     
     /*  -------------------- COSTRUTTORI --------------------  */
@@ -67,7 +78,17 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      */
     @Override
     public void save(Docente docente) {
-        // DA IMPLEMENTARE
+        if (docente == null) {
+            throw new DatiNonValidiException("Il docente da salvare non può essere nullo.");
+        }
+
+        List<Docente> lista = loadListFromCsv();
+        if (lista.contains(docente)) {
+            throw new EntitaGiaEsistenteException("Docente già presente nel sistema con e-mail: " + docente.getEmail());
+        }
+
+        lista.add(docente);
+        saveListToCsv(lista);
     }
 
     /**
@@ -80,7 +101,18 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      */
     @Override
     public void update(Docente docente) {
-        // DA IMPLEMENTARE
+        if (docente == null) {
+            throw new DatiNonValidiException("Il docente da aggiornare non può essere nullo.");
+        }
+
+        List<Docente> lista = loadListFromCsv();
+        int index = lista.indexOf(docente);
+        if (index == -1) {
+            throw new EntitaNonTrovataException("Docente non trovato in archivio con e-mail: " + docente.getEmail());
+        }
+
+        lista.set(index, docente);
+        saveListToCsv(lista);
     }
 
     /**
@@ -92,22 +124,37 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      * @throws EntitaNonTrovataException Se l'e-mail non corrisponde ad alcun docente in archivio.
      */
     @Override
-    public void delete(String email) {
-        // DA IMPLEMENTARE
+    public void delete(String id) {
+        if (id == null || id.trim().isEmpty()) {
+            throw new DatiNonValidiException("L'e-mail del docente da eliminare non può essere vuota.");
+        }
+
+        String idPulito = id.trim();
+        List<Docente> lista = loadListFromCsv();
+        boolean removed = lista.removeIf(d -> d.getEmail().equalsIgnoreCase(idPulito));
+        if (!removed) {
+            throw new EntitaNonTrovataException("Docente non trovato in archivio con e-mail: " + idPulito);
+        }
+
+        saveListToCsv(lista);
     }
 
     /**
      * @brief Cerca un docente specifico nell'archivio CSV tramite la sua e-mail istituzionale.
      *
-     * @param email L'e-mail del docente da cercare.
+     * @param id L'e-mail del docente da cercare.
      * 
      * @return Optional contenente il Docente se trovato, oppure Optional.empty() se inesistente.
      * @throws PersistenceException In caso di errore I/O durante la lettura del file.
      */
     @Override
-    public Optional<Docente> findById(String email) {
-        // DA IMPLEMENTARE
-        return Optional.empty();
+    public Optional<Docente> findById(String id) {
+        if (id == null || id.trim().isEmpty()) {
+            return Optional.empty();
+        }
+
+        String idPulito = id.trim();
+        return loadListFromCsv().stream().filter(d -> d.getEmail().equalsIgnoreCase(idPulito)).findFirst();
     }
 
     /**
@@ -118,7 +165,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      */
     @Override
     public List<Docente> findAll() {
-        // DA IMPLEMENTARE
+        return loadListFromCsv();
     }
     
     /*  -------------------- METODI PER LA GESTIONE DEL CSV --------------------  */
@@ -127,7 +174,23 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      * @brief Verifica l'esistenza del file su disco e lo inizializza con l'intestazione CSV se assente.
      */
     private void createCsv() {
-        // DA IMPLEMENTARE
+        Path path = Paths.get(filePath);
+        if (Files.exists(path)) {
+            return;
+        }
+
+        try {
+            Path parent = path.getParent();
+            if (parent != null && !Files.exists(parent)) {
+                Files.createDirectories(parent);
+            }
+            try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+                writer.write(CSV_HEADER);
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            throw new PersistenceException("Impossibile creare il file di persistenza docenti: " + filePath, e);
+        }
     }
 
     /**
@@ -138,7 +201,48 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      * @throws PersistenceException In caso di errore di lettura o parsing.
      */
     private List<Docente> loadListFromCsv() {
-        // DA IMPLEMENTARE
+        Path path = Paths.get(filePath);
+        if (!Files.exists(path)) {
+            createCsv();
+            return new ArrayList<>();
+        }
+
+        List<Docente> lista = new ArrayList<>();
+
+        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+            String line;
+            boolean firstLine = true;
+            int currLine = 0;
+
+            while ((line = reader.readLine()) != null) {
+                currLine++;
+                if (firstLine) {
+                    firstLine = false;
+                    if (line.trim().equalsIgnoreCase(CSV_HEADER)) {
+                        continue;
+                    }
+                }
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
+                List<String> colonne = parseCsvLine(line);
+                if (colonne.size() != 6) {
+                    throw new PersistenceException("Formato CSV non valido alla riga " + currLine + " in " + filePath + ": attese 6 colonne.");
+                }
+
+                Docente docente = new Docente(colonne.get(0), colonne.get(1), colonne.get(2), colonne.get(3), colonne.get(4), colonne.get(5));
+                lista.add(docente);
+            }
+        } catch (IOException e) {
+            throw new PersistenceException("Errore durante la lettura del file docenti: " + filePath, e);
+        } catch (PersistenceException e) {
+            throw e;
+        } catch (UniHubException e) {
+            throw new PersistenceException("Dati corrotti nel file docenti: " + e.getMessage(), e);
+        }
+        
+        return lista;
     }
 
     /**
@@ -149,6 +253,81 @@ public class DocenteCsvDao implements Dao<Docente, String> {
      * @throws PersistenceException In caso di errore di scrittura su file.
      */
     private void saveListToCsv(List<Docente> lista) {
-        // DA IMPLEMENTARE
+        Path path = Paths.get(filePath);
+        try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+            writer.write(CSV_HEADER);
+            writer.newLine();
+
+            for (Docente docente : lista) {
+                writeCsvRow(writer, docente.getNome(), docente.getCognome(), docente.getEmail(), docente.getDipartimento(), docente.getDescrizione(), docente.getFotoPath());
+            }
+        } catch (IOException e) {
+            throw new PersistenceException("Errore durante il salvataggio del file docenti: " + filePath, e);
+        }
     }
+    
+    /*  -------------------- FORMATTAZIONE/PARSING CSV --------------------  */
+    
+    private void writeCsvRow(BufferedWriter writer, String nome, String cognome, String email, String dipartimento, String descrizione, String fotoPath) throws IOException {
+        writer.write(escapeCsv(nome));
+        writer.write(SEPARATORE);
+        writer.write(escapeCsv(cognome));
+        writer.write(SEPARATORE);
+        writer.write(escapeCsv(email));
+        writer.write(SEPARATORE);
+        writer.write(escapeCsv(dipartimento));
+        writer.write(SEPARATORE);
+        writer.write(escapeCsv(descrizione));
+        writer.write(SEPARATORE);
+        writer.write(escapeCsv(fotoPath));
+        writer.newLine();
+    }
+
+    private String escapeCsv(String value) {
+        if (value == null) {
+            return "";
+        }
+        boolean mustQuote = value.indexOf(SEPARATORE) >= 0 || value.indexOf('"') >= 0 || value.indexOf('\n') >= 0 || value.indexOf('\r') >= 0;
+        if (!mustQuote) {
+            return value;
+        }
+        return "\"" + value.replace("\"", "\"\"") + "\"";
+    }
+
+    private List<String> parseCsvLine(String line) {
+        List<String> fields = new ArrayList<>();
+        StringBuilder current = new StringBuilder();
+        boolean inQuotes = false;
+
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            if (inQuotes) {
+                if (c == '"') {
+                    if (i + 1 < line.length() && line.charAt(i + 1) == '"') {
+                        current.append('"');
+                        i++;
+                    } else {
+                        inQuotes = false;
+                    }
+                } else {
+                    current.append(c);
+                }
+            } else {
+                if (c == '"') {
+                    inQuotes = true;
+                } else if (c == SEPARATORE) {
+                    fields.add(current.toString());
+                    current.setLength(0);
+                } else {
+                    current.append(c);
+                }
+            }
+        }
+        if (inQuotes) {
+            throw new PersistenceException("Riga CSV malformata (virgolette non chiuse) in " + filePath + ".");
+        }
+        fields.add(current.toString());
+        return fields;
+    }
+    
 }
