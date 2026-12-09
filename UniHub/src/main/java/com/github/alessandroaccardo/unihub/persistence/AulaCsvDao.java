@@ -21,7 +21,19 @@ import com.github.alessandroaccardo.unihub.exception.EntitaNonTrovataException;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
 import com.github.alessandroaccardo.unihub.model.Aula;
 import com.github.alessandroaccardo.unihub.model.Campus;
+import com.github.alessandroaccardo.unihub.model.Edificio;
+import com.github.alessandroaccardo.unihub.model.Piano;
 import com.github.alessandroaccardo.unihub.model.Strumentazione;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -33,6 +45,10 @@ import java.util.Set;
  */
 public class AulaCsvDao implements Dao<Aula, String> {
     private static final String DEFAULT_PATH = "aule.csv";
+    private static final String HEADER = "id;nome;campus;edificio;piano;capienza;strumentazioni;agibile";
+    private static final String DELIMITATORE_CAMPI = ";";
+    private static final String DELIMITATORE_STRUMENTAZIONI = ",";
+
     private final Dao<Campus, String> strutturaDao;
     private final String filePath;
     
@@ -46,6 +62,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
     }
 
     /**
+     * @param strutturaDao
      * @brief Costruttore che accetta la dipendenza dal DAO delle strutture per il collegamento delle entità.
      */
     public AulaCsvDao(Dao<Campus, String> strutturaDao) {
@@ -82,7 +99,19 @@ public class AulaCsvDao implements Dao<Aula, String> {
      */
     @Override
     public void save(Aula aula) {
-	// DA IMPLEMENTARE
+        if (aula == null) {
+            throw new DatiNonValidiException("Impossibile salvare un'aula nulla.");
+        }
+
+        List<Aula> lista = loadListFromCsv();
+        for (int i = 0; i < lista.size(); i++) {
+            if (lista.get(i).getId().equalsIgnoreCase(aula.getId())) {
+                throw new EntitaGiaEsistenteException("Esiste già un'aula registrata con codice ID: " + aula.getId());
+            }
+        }
+
+        lista.add(aula);
+        saveListToCsv(lista);
     }
 
     /**
@@ -95,7 +124,25 @@ public class AulaCsvDao implements Dao<Aula, String> {
      */
     @Override
     public void update(Aula aula) {
-	// DA IMPLEMENTARE
+        if (aula == null) {
+            throw new DatiNonValidiException("Impossibile aggiornare un'aula nulla.");
+        }
+
+        List<Aula> lista = loadListFromCsv();
+        boolean trovata = false;
+        for (int i = 0; i < lista.size(); i++) {
+            if (lista.get(i).getId().equalsIgnoreCase(aula.getId())) {
+                lista.set(i, aula);
+                trovata = true;
+                break;
+            }
+        }
+
+        if (!trovata) {
+            throw new EntitaNonTrovataException("Nessuna aula trovata con codice ID: " + aula.getId());
+        }
+
+        saveListToCsv(lista);
     }
 
     /**
@@ -108,7 +155,26 @@ public class AulaCsvDao implements Dao<Aula, String> {
      */
     @Override
     public void delete(String id) {
-	// DA IMPLEMENTARE
+        if (id == null || id.trim().isEmpty()) {
+            throw new DatiNonValidiException("Il codice ID dell'aula da eliminare non può essere nullo o vuoto.");
+        }
+
+        String idNormalizzato = id.trim();
+        List<Aula> lista = loadListFromCsv();
+        boolean rimossa = false;
+        for (int i = 0; i < lista.size(); i++) {
+            if (lista.get(i).getId().equalsIgnoreCase(idNormalizzato)) {
+                lista.remove(i);
+                rimossa = true;
+                break;
+            }
+        }
+
+        if (!rimossa) {
+            throw new EntitaNonTrovataException("Nessuna aula trovata con codice ID: " + idNormalizzato);
+        }
+
+        saveListToCsv(lista);
     }
 
     /**
@@ -121,6 +187,19 @@ public class AulaCsvDao implements Dao<Aula, String> {
      */
     @Override
     public Optional<Aula> findById(String id) {
+        if (id == null || id.trim().isEmpty()) {
+            return Optional.empty();
+        }
+
+        String idNormalizzato = id.trim();
+        List<Aula> lista = loadListFromCsv();
+        for (int i = 0; i < lista.size(); i++) {
+            Aula aula = lista.get(i);
+            if (aula.getId().equalsIgnoreCase(idNormalizzato)) {
+                return Optional.of(aula);
+            }
+        }
+
         return Optional.empty();
     }
 
@@ -133,7 +212,7 @@ public class AulaCsvDao implements Dao<Aula, String> {
      */
     @Override
     public List<Aula> findAll() {
-        // DA IMPLEMENTARE
+        return loadListFromCsv();
     }
 
     /*  -------------------- METODI PER LA GESTIONE DEL CSV --------------------  */
@@ -142,7 +221,20 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @brief Verifica l'esistenza del file su disco e lo inizializza con l'intestazione CSV se assente.
      */
     private void createCsv() {
-	// DA IMPLEMENTARE
+        Path path = Paths.get(filePath);
+        try {
+            if (path.getParent() != null && !Files.exists(path.getParent())) {
+                Files.createDirectories(path.getParent());
+            }
+            if (!Files.exists(path)) {
+                try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+                    writer.write(HEADER);
+                    writer.newLine();
+                }
+            }
+        } catch (IOException e) {
+            throw new PersistenceException("Errore durante l'inizializzazione del file CSV delle aule: " + filePath, e);
+        }
     }
 
     /**
@@ -153,7 +245,56 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws PersistenceException In caso di errore di lettura o parsing.
      */
     private List<Aula> loadListFromCsv() {
-        // DA IMPLEMENTARE
+        createCsv();
+        Path path = Paths.get(filePath);
+        List<Aula> lista = new ArrayList<>();
+
+        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+            String riga;
+            boolean primaRiga = true;
+            while ((riga = reader.readLine()) != null) {
+                if (primaRiga) {
+                    primaRiga = false;
+                    if (riga.trim().equalsIgnoreCase(HEADER)) {
+                        continue;
+                    }
+                }
+                if (riga.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] campi = riga.split(DELIMITATORE_CAMPI, -1);
+                if (campi.length < 8) {
+                    throw new PersistenceException("Riga CSV aula malformata: " + riga);
+                }
+
+                String id = campi[0].trim();
+                String nome = campi[1].trim();
+                String nomeCampus = campi[2].trim();
+                String nomeEdificio = campi[3].trim();
+                String nomePiano = campi[4].trim();
+
+                int capienza;
+                try {
+                    capienza = Integer.parseInt(campi[5].trim());
+                } catch (NumberFormatException e) {
+                    throw new PersistenceException("Capienza non valida nel file CSV per l'aula " + id + ": " + campi[5], e);
+                }
+
+                Set<Strumentazione> strumentazioni = parseStrumentazioni(campi[6]);
+                boolean agibile = Boolean.parseBoolean(campi[7].trim());
+
+                Campus campus = risolviCampus(nomeCampus);
+                Edificio edificio = risolviEdificio(campus, nomeEdificio);
+                Piano piano = risolviPiano(edificio, nomePiano);
+
+                lista.add(new Aula(campus, edificio, piano, nome, id, capienza, strumentazioni, agibile));
+            }
+        } catch (IOException e) {
+            throw new PersistenceException("Errore durante la lettura del file CSV delle aule: " + filePath, e);
+        }
+
+        return lista;
     }
 
     /**
@@ -164,7 +305,28 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @throws PersistenceException In caso di errore di scrittura su file.
      */
     private void saveListToCsv(List<Aula> lista) {
-	// DA IMPLEMENTARE
+        createCsv();
+        Path path = Paths.get(filePath);
+
+        try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+            writer.write(HEADER);
+            writer.newLine();
+            for (int i = 0; i < lista.size(); i++) {
+                Aula aula = lista.get(i);
+                String riga = escapeCsv(aula.getId()) + DELIMITATORE_CAMPI
+                        + escapeCsv(aula.getNome()) + DELIMITATORE_CAMPI
+                        + escapeCsv(aula.getCampus().getNome()) + DELIMITATORE_CAMPI
+                        + escapeCsv(aula.getEdificio().getNome()) + DELIMITATORE_CAMPI
+                        + escapeCsv(aula.getPiano().getNome()) + DELIMITATORE_CAMPI
+                        + aula.getCapienza() + DELIMITATORE_CAMPI
+                        + formatStrumentazioni(aula.getStrumentazioni()) + DELIMITATORE_CAMPI
+                        + aula.isAgibile();
+                writer.write(riga);
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            throw new PersistenceException("Errore durante la scrittura del file CSV delle aule: " + filePath, e);
+        }
     }
     
     /*  -------------------- METODI PER LA GESTIONE DELLE STRUMENTAZIONI DAL/NEL CSV --------------------  */
@@ -177,7 +339,24 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @return Set di Strumentazione corrispondenti.
      */
     private Set<Strumentazione> parseStrumentazioni(String strumentazioni) {
-        // DA IMPLEMENTARE
+        Set<Strumentazione> risultato = EnumSet.noneOf(Strumentazione.class);
+        if (strumentazioni == null || strumentazioni.trim().isEmpty()) {
+            return risultato;
+        }
+
+        String[] tokens = strumentazioni.trim().split(DELIMITATORE_STRUMENTAZIONI);
+        for (int i = 0; i < tokens.length; i++) {
+            String token = tokens[i].trim();
+            if (!token.isEmpty()) {
+                try {
+                    risultato.add(Strumentazione.valueOf(token));
+                } catch (IllegalArgumentException e) {
+                    throw new PersistenceException("Strumentazione non valida nel file CSV: " + token, e);
+                }
+            }
+        }
+
+        return risultato;
     }
 
     /**
@@ -188,7 +367,58 @@ public class AulaCsvDao implements Dao<Aula, String> {
      * @return Stringa formattata pronta per essere salvata nella colonna CSV.
      */
     private String formatStrumentazioni(Set<Strumentazione> strumentazioni) {
-        // DA IMPLEMENTARE
+        if (strumentazioni == null || strumentazioni.isEmpty()) {
+            return "";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        Iterator<Strumentazione> it = strumentazioni.iterator();
+        while (it.hasNext()) {
+            sb.append(it.next().name());
+            if (it.hasNext()) {
+                sb.append(DELIMITATORE_STRUMENTAZIONI);
+            }
+        }
+        return sb.toString();
+    }
+
+    private Campus risolviCampus(String nomeCampus) {
+        if (strutturaDao != null) {
+            Optional<Campus> campusOpt = strutturaDao.findById(nomeCampus);
+            if (campusOpt.isPresent()) {
+                return campusOpt.get();
+            }
+            List<Campus> tuttiCampus = strutturaDao.findAll();
+            for (int i = 0; i < tuttiCampus.size(); i++) {
+                if (tuttiCampus.get(i).getNome().equalsIgnoreCase(nomeCampus)) {
+                    return tuttiCampus.get(i);
+                }
+            }
+        }
+        return new Campus(nomeCampus);
+    }
+
+    private Edificio risolviEdificio(Campus campus, String nomeEdificio) {
+        Optional<Edificio> edificioOpt = campus.getEdificio(nomeEdificio);
+        if (edificioOpt.isPresent()) {
+            return edificioOpt.get();
+        }
+        return new Edificio(nomeEdificio);
+    }
+
+    private Piano risolviPiano(Edificio edificio, String nomePiano) {
+        Optional<Piano> pianoOpt = edificio.getPiano(nomePiano);
+        if (pianoOpt.isPresent()) {
+            return pianoOpt.get();
+        }
+        return new Piano(nomePiano);
+    }
+
+    private String escapeCsv(String valore) {
+        if (valore == null) {
+            return "";
+        }
+        return valore.replace(DELIMITATORE_CAMPI, " ").trim();
     }
     
 }
