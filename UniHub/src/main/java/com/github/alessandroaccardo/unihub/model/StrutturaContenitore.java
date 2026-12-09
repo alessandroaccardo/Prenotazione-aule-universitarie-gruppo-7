@@ -41,8 +41,6 @@ public abstract class StrutturaContenitore<T extends Struttura> extends Struttur
      * del nome immutabile e alloca una nuova ArrayList vuota per la gestione degli elementi figli.
      *
      * @param nome La denominazione ufficiale della struttura contenitore (non null, non vuota).
-     *
-     * @throws DatiNonValidiException Se la stringa del nome è null o composta unicamente da spazi vuoti.
      */
     public StrutturaContenitore(String nome) {
 	super(nome);

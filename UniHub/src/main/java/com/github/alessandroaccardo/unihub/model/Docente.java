@@ -207,7 +207,7 @@ public class Docente implements Serializable {
     /**
      * @brief Aggiorna il percorso dell'immagine profilo del docente.
      * 
-     * @param percorsoFoto Il nuovo path del file immagine (se null o vuoto viene memorizzato come null).
+     * @param fotoPath Il nuovo path del file immagine (se null o vuoto viene memorizzato come null).
      */
     public void setFotoPath(String fotoPath) {
         this.fotoPath = (fotoPath == null || fotoPath.trim().isEmpty()) ? "" : fotoPath.trim();

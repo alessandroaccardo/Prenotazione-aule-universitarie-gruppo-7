@@ -11,7 +11,7 @@
  * @see com.github.alessandroaccardo.unihub.model.Docente
  * @see com.github.alessandroaccardo.unihub.persistence.Dao
  *
- * @author Francesca Catena
+ * @author Francesca Catena, Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.service;
 

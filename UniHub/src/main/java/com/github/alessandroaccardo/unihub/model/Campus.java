@@ -37,9 +37,6 @@ public class Campus extends StrutturaContenitore<Edificio> {
      * della lista interna degli edifici.
      *
      * @param nome La denominazione ufficiale del campus.
-     *
-     * @throws DatiNonValidiException Se la stringa del nome è null o composta unicamente da spazi vuoti.
-     *
      */
     public Campus(String nome) {
 	super(nome);

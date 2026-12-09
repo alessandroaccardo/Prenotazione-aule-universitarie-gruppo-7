@@ -18,6 +18,7 @@ import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import com.github.alessandroaccardo.unihub.exception.EntitaGiaEsistenteException;
 import com.github.alessandroaccardo.unihub.exception.EntitaNonTrovataException;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
+import com.github.alessandroaccardo.unihub.exception.UniHubException;
 import com.github.alessandroaccardo.unihub.model.Campus;
 import com.github.alessandroaccardo.unihub.model.Edificio;
 import com.github.alessandroaccardo.unihub.model.Piano;
@@ -217,10 +218,10 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
         try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
             String line;
             boolean firstLine = true;
-            int lineaCurr = 0;
+            int currLine = 0;
 
             while ((line = reader.readLine()) != null) {
-                lineaCurr++;
+                currLine++;
                 if (firstLine) {
                     firstLine = false;
                     if (line.trim().equalsIgnoreCase(CSV_HEADER)) { // Salta la prima riga contenente l'intestazione. Se non contiene l'intestazione, al riga viene elaborata
@@ -233,7 +234,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
 
                 List<String> colonne = parseCsvLine(line); // Richiama parseCsvLine(), che suddivide la riga rispettando il separatore
                 if (colonne.size() != 3) { // Controlla che ci siano tutte le colonne necessarie
-                    throw new PersistenceException("Formato CSV non valido alla riga " + lineaCurr + " in " + filePath + ": attese 3 colonne.");
+                    throw new PersistenceException("Formato CSV non valido alla riga " + currLine + " in " + filePath + ": attese 3 colonne.");
                 }
 
                 String nomeCampus = colonne.get(0).trim();     // Estrae il Campus dalla prima colonna della riga
@@ -241,7 +242,7 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
                 String nomePiano = colonne.get(2).trim();      // Estrae il Piano dalla terza colonna della riga
                 
                 if (nomeCampus.isEmpty()) {
-                    throw new PersistenceException("Nome Campus mancante alla riga " + lineaCurr + " in " + filePath + ".");
+                    throw new PersistenceException("Nome Campus mancante alla riga " + currLine + " in " + filePath + ".");
                 }
 
                 String campusId = nomeCampus.toLowerCase(Locale.ROOT);  // Il nome del Campus, in minuscolo, funge da id univoco
@@ -264,12 +265,12 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
                         }
                     }
                 } else if (!nomePiano.isEmpty()) {
-                    throw new PersistenceException("Piano '" + nomePiano + "' senza Edificio alla riga " + lineaCurr + " in " + filePath + ".");
+                    throw new PersistenceException("Piano '" + nomePiano + "' senza Edificio alla riga " + currLine + " in " + filePath + ".");
                 }
             }
         } catch (IOException e) {
             throw new PersistenceException("Errore durante la lettura del file strutture: " + filePath, e);
-        } catch (DatiNonValidiException e) {
+        } catch (UniHubException e) {
             throw new PersistenceException("Dati corrotti nel file strutture: " + e.getMessage(), e);
         }
 
