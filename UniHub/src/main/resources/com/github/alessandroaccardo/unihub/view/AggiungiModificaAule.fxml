@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefWidth="440.0" spacing="12.0" style="-fx-border-color: black; -fx-border-width: 1;"
+      xmlns="http://javafx.com" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.github.alessandroaccardo.unihub.controller.AggiungiModificaAulaController">
+   <padding>
+      <Insets bottom="20.0" left="25.0" right="25.0" top="15.0" />
+   </padding>
+   <children>
+      <!-- TITOLO IN ALTO -->
+      <Label alignment="CENTER" maxWidth="1.7976931348623157E308" style="-fx-font-weight: bold; -fx-font-size: 14px;" text="Aggiungi aula" />
+      <Separator />
+
+      <!-- GRIGLIA CAMPI PRINCIPALI -->
+      <GridPane hgap="10.0" vgap="12.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="95.0" />
+            <ColumnConstraints minWidth="15.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="160.0" />
+            <ColumnConstraints minWidth="65.0" />
+         </columnConstraints>
+         <children>
+            <!-- CAMPUS -->
+            <Label text="CAMPUS" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <Label text="*" textFill="RED" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <ComboBox fx:id="cmbCampus" maxWidth="1.7976931348623157E308" promptText="Seleziona" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+            <HBox spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="0">
+               <children>
+                  <Button fx:id="btnAddCampus" onAction="#handleAddCampus" prefWidth="28.0" text="+" />
+                  <Button fx:id="btnRemoveCampus" onAction="#handleRemoveCampus" prefWidth="28.0" text="-" />
+               </children>
+            </HBox>
+
+            <!-- EDIFICIO -->
+            <Label text="EDIFICIO" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <Label text="*" textFill="RED" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cmbEdificio" maxWidth="1.7976931348623157E308" promptText="Seleziona" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <HBox spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
+               <children>
+                  <Button fx:id="btnAddEdificio" onAction="#handleAddEdificio" prefWidth="28.0" text="+" />
+                  <Button fx:id="btnRemoveEdificio" onAction="#handleRemoveEdificio" prefWidth="28.0" text="-" />
+               </children>
+            </HBox>
+
+            <!-- PIANO -->
+            <Label text="PIANO" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <Label text="*" textFill="RED" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <ComboBox fx:id="cmbPiano" maxWidth="1.7976931348623157E308" promptText="Seleziona" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <HBox spacing="5.0" GridPane.columnIndex="3" GridPane.rowIndex="2">
+               <children>
+                  <Button fx:id="btnAddPiano" onAction="#handleAddPiano" prefWidth="28.0" text="+" />
+                  <Button fx:id="btnRemovePiano" onAction="#handleRemovePiano" prefWidth="28.0" text="-" />
+               </children>
+            </HBox>
+
+            <!-- NOME -->
+            <Label text="NOME" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <Label text="*" textFill="RED" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <TextField fx:id="txtNome" promptText="Inserisci nome" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="3" />
+
+            <!-- ID -->
+            <Label text="ID" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <Label text="*" textFill="RED" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <TextField fx:id="txtId" promptText="Inserisci ID" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="4" />
+
+            <!-- CAPIENZA -->
+            <Label text="CAPIENZA" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+            <Label text="*" textFill="RED" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <TextField fx:id="txtCapienza" maxWidth="80.0" promptText="0" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+         </children>
+      </GridPane>
+
+      <!-- MESSAGGIO ERRORE VALIDAZIONE (es. ID già presente o capienza <= 0) -->
+      <Label fx:id="lblErrore" managed="false" textFill="RED" visible="false" wrapText="true" />
+
+      <!-- SEZIONE STRUMENTAZIONI -->
+      <VBox spacing="8.0">
+         <padding>
+            <Insets top="5.0" />
+         </padding>
+         <children>
+            <Label text="STRUMENTAZIONI" />
+            <CheckBox fx:id="chkProiettore" text="PROIETTORE" />
+            <CheckBox fx:id="chkPrese" text="PRESE ELETTRICHE" />
+            <CheckBox fx:id="chkAudio" text="IMPIANTO AUDIO" />
+         </children>
+      </VBox>
+
+      <Separator />
+
+      <!-- CHECKBOX INAGIBILE -->
+      <CheckBox fx:id="chkInagibile" text="INAGIBILE" />
+
+      <!-- PULSANTI ANNULLA E CONFERMA -->
+      <HBox alignment="CENTER" spacing="40.0">
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+         <children>
+            <Button fx:id="btnAnnulla" onAction="#handleAnnulla" prefHeight="32.0" prefWidth="110.0" text="ANNULLA" />
+            <Button fx:id="btnConferma" disable="true" onAction="#handleConferma" prefHeight="32.0" prefWidth="110.0" text="CONFERMA" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
