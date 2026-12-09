@@ -316,6 +316,20 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
 
     /*  -------------------- FORMATTAZIONE/PARSING CSV --------------------  */
 
+    /**
+     * @brief Scrive una singola riga CSV formattata con i tre livelli della gerarchia strutturale.
+     *
+     * @details Serializza le denominazioni di campus, edificio e piano proteggendo ciascun campo
+     * tramite {@link #escapeCsv(String)}, separando le colonne con {@code SEPARATORE} e
+     * terminando la riga con il separatore di linea specifico della piattaforma.
+     *
+     * @param writer Flusso di scrittura bufferizzato aperto sul file CSV (non null).
+     * @param campus Denominazione del campus.
+     * @param edificio Denominazione dell'edificio (può essere vuota se il campus non ha edifici).
+     * @param piano Denominazione del piano (può essere vuota se l'edificio non ha piani).
+     *
+     * @throws IOException In caso di errore di I/O durante la scrittura sullo stream.
+     */
     private void writeCsvRow(BufferedWriter writer, String campus, String edificio, String piano) throws IOException {
         writer.write(escapeCsv(campus));
         writer.write(SEPARATORE);
@@ -325,6 +339,18 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
         writer.newLine();
     }
 
+    /**
+     * @brief Protegge una stringa per la scrittura sicura all'interno di una cella CSV.
+     *
+     * @details Restituisce la stringa vuota se il parametro è {@code null}. Verifica la presenza
+     * di caratteri speciali ({@code SEPARATORE}, doppi apici {@code "}, oppure {@code \n} / {@code \r}):
+     * se assenti restituisce il valore inalterato; altrimenti racchiude la stringa tra doppi apici
+     * esterni e raddoppia ogni doppio apice interno.
+     *
+     * @param value La stringa grezza da serializzare nella cella CSV.
+     *
+     * @return La stringa formattata per il CSV, oppure {@code ""} se {@code value} è {@code null}.
+     */
     private String escapeCsv(String value) {
         if (value == null) {
             return "";
@@ -338,6 +364,20 @@ public class StrutturaCsvDao implements Dao<Campus, String> {
         return "\"" + value.replace("\"", "\"\"") + "\"";   // Se necessita quote, racchiude la stringa tra doppi apici e raddoppia quelli interni
     }
 
+    /**
+     * @brief Esegue il parsing di una riga CSV suddividendola nei campi corrispondenti.
+     *
+     * @details Analizza la riga carattere per carattere mediante un automa a due stati ({@code inQuotes}),
+     * gestendo correttamente i campi racchiusi tra doppi apici, le sequenze di escape {@code ""},
+     * i caratteri {@code SEPARATORE} interni ai campi quotati e gli eventuali campi vuoti finali
+     * (es. campus senza edifici o edificio senza piani).
+     *
+     * @param line La riga di testo letta dal file CSV (non null).
+     *
+     * @return La lista ordinata delle stringhe estratte dalla riga.
+     *
+     * @throws PersistenceException Se la riga termina con virgolette di apertura non chiuse.
+     */
     private List<String> parseCsvLine(String line) {
         List<String> fields = new ArrayList<>();
         StringBuilder current = new StringBuilder();

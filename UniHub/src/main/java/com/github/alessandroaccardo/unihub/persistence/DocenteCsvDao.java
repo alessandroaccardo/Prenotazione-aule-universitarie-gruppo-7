@@ -118,7 +118,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
     /**
      * @brief Rimuove un docente dall'archivio CSV tramite la sua e-mail.
      *
-     * @param email L'e-mail del docente da eliminare.
+     * @param id L'e-mail del docente da eliminare.
      * 
      * @throws PersistenceException In caso di errori durante la riscrittura del file CSV.
      * @throws EntitaNonTrovataException Se l'e-mail non corrisponde ad alcun docente in archivio.
@@ -268,6 +268,23 @@ public class DocenteCsvDao implements Dao<Docente, String> {
     
     /*  -------------------- FORMATTAZIONE/PARSING CSV --------------------  */
     
+    /**
+     * @brief Scrive una singola riga CSV formattata con i 6 campi anagrafici del docente.
+     *
+     * @details Serializza ciascun campo proteggendolo tramite {@code escapeCsv(String)},
+     * intercala il carattere {@code SEPARATORE} tra una colonna e la successiva e
+     * chiude la riga con il terminatore di linea dipendente dalla piattaforma.
+     *
+     * @param writer Flusso di scrittura bufferizzato aperto sul file CSV (non null).
+     * @param nome Nome del docente.
+     * @param cognome Cognome del docente.
+     * @param email E-mail istituzionale univoca del docente.
+     * @param dipartimento Dipartimento di appartenenza (opzionale, può essere vuoto).
+     * @param descrizione Note descrittive sul docente (opzionale, può essere vuoto).
+     * @param fotoPath Percorso dell'immagine profilo (opzionale, può essere vuoto).
+     *
+     * @throws IOException In caso di errore di I/O durante la scrittura sullo stream.
+     */
     private void writeCsvRow(BufferedWriter writer, String nome, String cognome, String email, String dipartimento, String descrizione, String fotoPath) throws IOException {
         writer.write(escapeCsv(nome));
         writer.write(SEPARATORE);
@@ -283,17 +300,44 @@ public class DocenteCsvDao implements Dao<Docente, String> {
         writer.newLine();
     }
 
+    /**
+     * @brief Protegge una stringa per la scrittura sicura in una cella CSV.
+     *
+     * @details Gestisce eventuali valori {@code null} restituendo la stringa vuota.
+     * Se il testo contiene il separatore di colonna, doppi apici o caratteri di fine riga,
+     * raddoppia ogni doppio apice interno e racchiude l'intero valore tra doppi apici esterni.
+     *
+     * @param value Il valore testuale grezzo da serializzare nella colonna CSV.
+     *
+     * @return La stringa pronta per la scrittura nel file CSV (oppure {@code ""} se {@code value} è nullo).
+     */
     private String escapeCsv(String value) {
         if (value == null) {
             return "";
         }
+
         boolean mustQuote = value.indexOf(SEPARATORE) >= 0 || value.indexOf('"') >= 0 || value.indexOf('\n') >= 0 || value.indexOf('\r') >= 0;
         if (!mustQuote) {
             return value;
         }
+
         return "\"" + value.replace("\"", "\"\"") + "\"";
     }
 
+    /**
+     * @brief Esegue il parsing di una riga CSV rispettando separatori, campi quotati e campi vuoti in coda.
+     *
+     * @details Implementa un parser carattere per carattere a due stati ({@code inQuotes})
+     * evitando {@code String.split()}, che troncherebbe gli eventuali campi opzionali vuoti
+     * finali ({@code dipartimento}, {@code descrizione}, {@code fotoPath}) e spezzerebbe
+     * erroneamente i punti e virgola contenuti all'interno di campi racchiusi tra virgolette.
+     *
+     * @param line La singola riga di testo letta dal file CSV (non null).
+     *
+     * @return La lista ordinata dei campi estratti dalla riga.
+     *
+     * @throws PersistenceException Se la riga termina con virgolette di apertura non chiuse.
+     */
     private List<String> parseCsvLine(String line) {
         List<String> fields = new ArrayList<>();
         StringBuilder current = new StringBuilder();
@@ -323,9 +367,11 @@ public class DocenteCsvDao implements Dao<Docente, String> {
                 }
             }
         }
+
         if (inQuotes) {
             throw new PersistenceException("Riga CSV malformata (virgolette non chiuse) in " + filePath + ".");
         }
+
         fields.add(current.toString());
         return fields;
     }

@@ -336,6 +336,19 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
         return attivita != null ? attivita.name() : "";
     }
     
+    /**
+     * @brief Protegge una stringa per la scrittura sicura all'interno di una cella CSV.
+     *
+     * @details Se il valore passato è nullo restituisce la stringa vuota. Verifica la presenza
+     * di caratteri speciali che comprometterebbero la struttura del file (il carattere
+     * `SEPARATORE`, i doppi apici `"`, o i caratteri di fine riga `\n` e `\r`): se assenti
+     * restituisce la stringa invariata; in caso contrario racchiude il valore tra doppi apici
+     * esterni e raddoppia ogni doppio apice interno.
+     *
+     * @param value La stringa grezza da serializzare nella colonna CSV.
+     *
+     * @return La stringa formattata per il CSV, oppure `""` se `value` è `null`.
+     */
     private String escapeCsv(String value) {
         if (value == null) {
             return "";
@@ -355,8 +368,19 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
         return "\"" + value.replace("\"", "\"\"") + "\"";
     }
 
-    
-    
+    /**
+     * @brief Esegue il parsing di una singola riga CSV suddividendola nei rispettivi campi.
+     *
+     * @details Analizza la riga carattere per carattere mediante un automa a due stati (`inQuotes`),
+     * gestendo correttamente eventuali campi racchiusi tra doppi apici, doppi apici escapati
+     * (`""`), caratteri `SEPARATORE` contenuti all'interno di campi quotati e campi vuoti in coda.
+     *
+     * @param line La riga di testo letta dal file CSV (non null).
+     *
+     * @return La lista ordinata delle stringhe corrispondenti alle colonne estratte.
+     *
+     * @throws PersistenceException Se la riga termina con virgolette di apertura non chiuse.
+     */
     private List<String> parseCsvLine(String line) {
         List<String> fields = new ArrayList<>();
         StringBuilder current = new StringBuilder();
@@ -394,8 +418,5 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
         fields.add(current.toString());
         return fields;
     }
-    
-    
-
     
 }

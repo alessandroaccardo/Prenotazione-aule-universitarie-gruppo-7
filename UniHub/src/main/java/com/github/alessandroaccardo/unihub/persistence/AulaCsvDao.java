@@ -382,6 +382,24 @@ public class AulaCsvDao implements Dao<Aula, String> {
         return sb.toString();
     }
 
+    
+    /**
+     * @brief Risolve un'istanza di Campus a partire dalla sua denominazione.
+     *
+     * @details Se il riferimento a {@code strutturaDao} è disponibile, tenta prima il recupero
+     * diretto tramite {@code findById(nomeCampus)} e, in caso di esito negativo, effettua un
+     * controllo di ripiego scorrendo tutti i campus con confronto case-insensitive.
+     * Se il campus non risulta presente in archivio (o se {@code strutturaDao} è nullo),
+     * istanzia e restituisce un nuovo oggetto {@code Campus} senza persisterlo.
+     *
+     * @param nomeCampus La denominazione del campus da risolvere (non null, non vuota).
+     *
+     * @return L'istanza di {@code Campus} recuperata dal DAO oppure una nuova istanza.
+     *
+     * @throws DatiNonValidiException Se {@code nomeCampus} è nullo o vuoto al momento della
+     * eventuale creazione di un nuovo {@code Campus}.
+     * @throws PersistenceException Se l'interrogazione di {@code strutturaDao} fallisce per errori di I/O.
+     */
     private Campus risolviCampus(String nomeCampus) {
         if (strutturaDao != null) {
             Optional<Campus> campusOpt = strutturaDao.findById(nomeCampus);
@@ -398,6 +416,22 @@ public class AulaCsvDao implements Dao<Aula, String> {
         return new Campus(nomeCampus);
     }
 
+    
+    /**
+     * @brief Risolve un'istanza di Edificio all'interno del Campus specificato.
+     *
+     * @details Ricerca l'edificio nella collezione del {@code campus} passato come argomento
+     * mediante confronto case-insensitive; se non è presente, ne istanzia uno nuovo senza
+     * aggiungerlo al campus.
+     *
+     * @param campus Il {@code Campus} genitore in cui ricercare l'edificio (non null).
+     * @param nomeEdificio La denominazione dell'edificio da risolvere (non null, non vuota).
+     *
+     * @return L'istanza di {@code Edificio} esistente nel campus oppure una nuova istanza.
+     *
+     * @throws DatiNonValidiException Se {@code nomeEdificio} è nullo o vuoto al momento della
+     * eventuale creazione di un nuovo {@code Edificio}.
+     */
     private Edificio risolviEdificio(Campus campus, String nomeEdificio) {
         Optional<Edificio> edificioOpt = campus.getEdificio(nomeEdificio);
         if (edificioOpt.isPresent()) {
@@ -406,6 +440,21 @@ public class AulaCsvDao implements Dao<Aula, String> {
         return new Edificio(nomeEdificio);
     }
 
+    /**
+     * @brief Risolve un'istanza di Piano all'interno dell'Edificio specificato.
+     *
+     * @details Ricerca il piano nella collezione dell'{@code edificio} passato come argomento
+     * mediante confronto case-insensitive; se non è presente, ne istanzia uno nuovo senza
+     * aggiungerlo all'edificio.
+     *
+     * @param edificio L'{@code Edificio} genitore in cui ricercare il piano (non null).
+     * @param nomePiano La denominazione del piano da risolvere (non null, non vuota).
+     *
+     * @return L'istanza di {@code Piano} esistente nell'edificio oppure una nuova istanza.
+     *
+     * @throws DatiNonValidiException Se {@code nomePiano} è nullo o vuoto al momento della
+     * eventuale creazione di un nuovo {@code Piano}.
+     */
     private Piano risolviPiano(Edificio edificio, String nomePiano) {
         Optional<Piano> pianoOpt = edificio.getPiano(nomePiano);
         if (pianoOpt.isPresent()) {
@@ -414,6 +463,18 @@ public class AulaCsvDao implements Dao<Aula, String> {
         return new Piano(nomePiano);
     }
 
+    /**
+     * @brief "Sanitizza" una stringa prima della scrittura in una cella CSV.
+     *
+     * @details Gestisce in sicurezza eventuali valori nulli restituendo la stringa vuota.
+     * Sostituisce ogni occorrenza di {@code DELIMITATORE_CAMPI} con uno spazio singolo e rimuove
+     * gli spazi bianchi ai margini tramite {@code trim()}, evitando l'alterazione del numero
+     * di colonne nel file CSV.
+     *
+     * @param valore Il testo grezzo da formattare per la serializzazione su CSV.
+     *
+     * @return La stringa sanitizzata, oppure {@code ""} se {@code valore} è nullo.
+     */
     private String escapeCsv(String valore) {
         if (valore == null) {
             return "";
