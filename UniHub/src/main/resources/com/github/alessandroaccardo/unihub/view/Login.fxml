@@ -1,11 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
 <?import java.lang.*?>
 <?import java.util.*?>
 <?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.github.alessandroaccardo.unihub.controller.LoginController">
-    
-</AnchorPane>
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.github.alessandroaccardo.unihub.controller.LoginController">
+   <children>
+      <FlowPane alignment="CENTER" prefHeight="121.0" prefWidth="600.0">
+         <children>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="UniHub" textAlignment="CENTER" wrappingWidth="278.0">
+               <font>
+                  <Font size="69.0" />
+               </font>
+            </Text>
+         </children>
+      </FlowPane>
+      <GridPane alignment="CENTER" prefHeight="229.0" prefWidth="327.0">
+         <children>
+            <TextField fx:id="usernameField" prefHeight="29.0" prefWidth="184.0" promptText="Inserire Username" GridPane.columnIndex="1" GridPane.columnSpan="2" />
+            <PasswordField fx:id="passwordField" promptText="Inserire Password" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="1" />
+            <Label fx:id="errorLabel" prefHeight="57.0" prefWidth="203.0" text="Credenziali errate." textFill="RED" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="2" />
+            <Button fx:id="loginButton" defaultButton="true" mnemonicParsing="false" onAction="#handleLogin" prefHeight="29.0" prefWidth="225.0" text="Accedi" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Username:" wrappingWidth="75.13000106811523" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Password:" wrappingWidth="75.13000106811523" GridPane.rowIndex="1" />
+         </children>
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="86.0" minWidth="10.0" prefWidth="76.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="178.0" minWidth="10.0" prefWidth="113.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="95.0" minWidth="10.0" prefWidth="92.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints maxHeight="105.0" minHeight="10.0" prefHeight="69.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="98.0" minHeight="10.0" prefHeight="49.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="98.0" minHeight="0.0" prefHeight="43.0" vgrow="SOMETIMES" />
+            <RowConstraints maxHeight="144.0" minHeight="10.0" prefHeight="76.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+      </GridPane>
+   </children>
+</VBox>

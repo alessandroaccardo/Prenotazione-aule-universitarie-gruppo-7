@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.text.*?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<SplitPane dividerPositions="0.15217391304347827" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
+   <items>
+      <AnchorPane minHeight="0.0" minWidth="200.0" prefHeight="398.0" prefWidth="200.0" SplitPane.resizableWithParent="false">
+         <children>
+            <VBox maxWidth="200.0" minWidth="200.0" prefHeight="400.0" prefWidth="200.0">
+               <children>
+                  <Button id="docentiButton" mnemonicParsing="false" onAction="#handleDocenti" prefHeight="29.0" prefWidth="200.0" text="Docenti">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button id="auleButton" mnemonicParsing="false" onAction="#handleAule" prefHeight="29.0" prefWidth="200.0" text="Aule">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Button>
+                  <Button id="prenotazioniButton" mnemonicParsing="false" onAction="#handlePrenotazioni" prefHeight="29.0" prefWidth="200.0" text="Prenotazioni">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Button>
+               </children>
+            </VBox>
+            <Button id="logoutButton" layoutY="370.0" mnemonicParsing="false" onAction="#handleLogout" prefHeight="29.0" prefWidth="200.0" text="Logout">
+               <font>
+                  <Font size="12.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+      <StackPane fx:id="contentArea" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="398.0" prefWidth="480.0" />
+   </items>
+</SplitPane>

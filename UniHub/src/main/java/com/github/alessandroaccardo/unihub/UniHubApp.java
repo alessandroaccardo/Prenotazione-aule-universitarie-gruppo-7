@@ -5,11 +5,12 @@
  *
  * @details Estende javafx.application.Application e agisce come punto di ingresso
  * del software gestionale stand-alone. Inizializza lo strato di persistenza locale (DAO),
- * costruisce lo strato dei servizi applicativi (Service Layer), carica il layout FXML iniziale
- * della schermata di Login e configura lo Stage principale della finestra desktop.
+ * costruisce lo strato dei servizi applicativi (Service Layer) e gestisce la navigazione
+ * tra la finestra compatta di Login e l'area gestionale (Navbar) a tutto schermo.
  *
  * @see javafx.application.Application
  * @see com.github.alessandroaccardo.unihub.controller.LoginController
+ * @see com.github.alessandroaccardo.unihub.controller.NavbarController
  * @see com.github.alessandroaccardo.unihub.service.OperatoreService
  * @see com.github.alessandroaccardo.unihub.service.DocenteService
  * @see com.github.alessandroaccardo.unihub.service.AulaService
@@ -19,10 +20,10 @@
  *
  * @author Alessandro Accardo, Francesca Catena, Francesco D'Amora
  */
-
 package com.github.alessandroaccardo.unihub;
 
 import com.github.alessandroaccardo.unihub.controller.LoginController;
+import com.github.alessandroaccardo.unihub.controller.NavbarController;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
 import com.github.alessandroaccardo.unihub.persistence.AulaCsvDao;
 import com.github.alessandroaccardo.unihub.persistence.DocenteCsvDao;
@@ -39,9 +40,11 @@ import java.net.URL;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 /**
@@ -50,10 +53,14 @@ import javafx.stage.Stage;
  * @brief Main Entry Point dell'applicazione JavaFX per la prenotazione delle aule universitarie.
  *
  * @details Gestisce il ciclo di vita dell'applicazione JavaFX, coordinando l'inizializzazione dei servizi,
- * l'iniezione delle dipendenze nei controller e la gestione delle eccezioni critiche di avvio.
+ * il passaggio tra la scena di Login e la scena principale e la gestione delle eccezioni critiche di avvio.
  */
 public class UniHubApp extends Application {
+
     private static final String LOGIN_FXML_PATH = "/com/github/alessandroaccardo/unihub/view/Login.fxml";
+    private static final String NAVBAR_FXML_PATH = "/com/github/alessandroaccardo/unihub/view/Navbar.fxml";
+
+    private Stage primaryStage;
 
     private OperatoreService operatoreService;
     private DocenteService docenteService;
@@ -64,57 +71,114 @@ public class UniHubApp extends Application {
     /**
      * @brief Metodo di avvio dell'applicazione JavaFX invocato automaticamente dopo l'inizializzazione del runtime.
      *
-     * @details Istanzia i componenti DAO e Service dell'architettura, carica il file FXML della schermata
-     * di Login, inietta le dipendenze nel LoginController e mostra lo Stage principale a schermo.
-     * In caso di eccezioni fatali di I/O o persistenza, mostra un Alert di errore e termina l'esecuzione.
+     * @details Istanzia i componenti DAO e Service dell'architettura nell'ordine delle dipendenze,
+     * carica la schermata iniziale di Login e mostra lo Stage principale a schermo.
      *
      * @param primaryStage Lo Stage principale (finestra della GUI) fornito dall'ambiente runtime JavaFX.
      */
     @Override
     public void start(Stage primaryStage) {
+        this.primaryStage = primaryStage;
         try {
-            // Inizializzazione dello strato di persistenza (DAO)
+            // 1. Inizializzazione dello strato di persistenza (DAO)
             OperatoreCsvDao operatoreDao = new OperatoreCsvDao();
             StrutturaCsvDao strutturaDao = new StrutturaCsvDao();
             DocenteCsvDao docenteDao = new DocenteCsvDao();
             AulaCsvDao aulaDao = new AulaCsvDao(strutturaDao);
             PrenotazioneCsvDao prenotazioneDao = new PrenotazioneCsvDao();
 
-            // Inizializzazione dello strato dei servizi applicativi (Service Layer)
+            // 2. Inizializzazione dello strato dei servizi applicativi (Service Layer)
             this.operatoreService = OperatoreService.getInstance();
             this.operatoreService.init(operatoreDao);
+
             this.docenteService = new DocenteService(docenteDao, prenotazioneDao);
             this.aulaService = new AulaService(aulaDao);
             this.strutturaService = new StrutturaService(strutturaDao, aulaService);
             this.prenotazioneService = new PrenotazioneService(prenotazioneDao, aulaDao, docenteDao);
 
-            // Caricamento della vista iniziale FXML (Login)
-            URL fxmlUrl = getClass().getResource(LOGIN_FXML_PATH);
-            if (fxmlUrl == null) {  // Controlla che Login.fxml sia nella cartella
-                throw new IOException("Risorsa FXML non trovata nel classpath: " + LOGIN_FXML_PATH);
-            }
-
-            FXMLLoader loader = new FXMLLoader(fxmlUrl);
-            Parent root = loader.load();
-
-            // Iniezione delle dipendenze nel Controller
-            LoginController loginController = loader.getController();
-            loginController.setOperatoreService(operatoreService);
-
-            // Configurazione e visualizzazione dello Stage principale
-            Scene scene = new Scene(root);
-            primaryStage.setTitle("UniHub - Gestione Prenotazioni Aule");
-            primaryStage.setScene(scene);
-            primaryStage.setResizable(false);
-            primaryStage.show();
+            // 3. Caricamento della schermata iniziale di Login e visualizzazione Stage
+            mostraLogin();
+            this.primaryStage.show();
 
         } catch (PersistenceException | IOException e) {
-            showAlertErroreAvvio("Errore critico di avvio", "Impossibile inizializzare gli archivi locali o caricare l'interfaccia grafica:\n" + e.getMessage());
+            showAlertErroreAvvio(
+                    "Errore critico di avvio",
+                    "Impossibile inizializzare gli archivi locali o caricare l'interfaccia grafica:\n" + e.getMessage()
+            );
             Platform.exit();
         } catch (Exception e) {
-            showAlertErroreAvvio("Errore imprevisto di avvio", "Si è verificato un errore inatteso durante l'avvio di UniHub:\n" + e.getMessage());
+            showAlertErroreAvvio(
+                    "Errore imprevisto di avvio",
+                    "Si è verificato un errore inatteso durante l'avvio di UniHub:\n" + e.getMessage()
+            );
             Platform.exit();
         }
+    }
+
+    /**
+     * @brief Carica e imposta nello Stage principale la scena compatta di Login.
+     *
+     * @throws IOException Se il file Login.fxml non è presente nel classpath o non può essere caricato.
+     */
+    public void mostraLogin() throws IOException {
+        URL fxmlUrl = getClass().getResource(LOGIN_FXML_PATH);
+        if (fxmlUrl == null) {
+            throw new IOException("Risorsa FXML non trovata nel classpath: " + LOGIN_FXML_PATH);
+        }
+
+        FXMLLoader loader = new FXMLLoader(fxmlUrl);
+        Parent root = loader.load();
+
+        LoginController loginController = loader.getController();
+        loginController.setOperatoreService(operatoreService);
+        loginController.setMainApp(this);
+
+        // Ripristina le dimensioni compatte (necessario quando si rientra dal Logout)
+        primaryStage.setFullScreen(false);
+        primaryStage.setMaximized(false);
+        primaryStage.setMinWidth(0);
+        primaryStage.setMinHeight(0);
+
+        primaryStage.setTitle("UniHub - Gestione Prenotazioni Aule");
+        primaryStage.setScene(new Scene(root));
+        primaryStage.setResizable(false);
+        primaryStage.sizeToScene();
+        primaryStage.centerOnScreen();
+    }
+
+    /**
+     * @brief Carica e imposta nello Stage principale l'area gestionale (Navbar) a tutto schermo.
+     *
+     * @throws IOException Se il file Navbar.fxml non è presente nel classpath o non può essere caricato.
+     */
+    public void mostraAreaPrincipale() throws IOException {
+        URL fxmlUrl = getClass().getResource(NAVBAR_FXML_PATH);
+        if (fxmlUrl == null) {
+            throw new IOException("Risorsa FXML non trovata nel classpath: " + NAVBAR_FXML_PATH);
+        }
+
+        FXMLLoader loader = new FXMLLoader(fxmlUrl);
+        Parent root = loader.load();
+
+        NavbarController navbarController = loader.getController();
+        navbarController.setMainApp(this);
+        navbarController.initServices(
+                operatoreService,
+                docenteService,
+                aulaService,
+                prenotazioneService,
+                strutturaService
+        );
+
+        Rectangle2D visualBounds = Screen.getPrimary().getVisualBounds();
+
+        primaryStage.setTitle("UniHub - Area Gestionale Segreteria Didattica");
+        primaryStage.setScene(new Scene(root, visualBounds.getWidth(), visualBounds.getHeight()));
+        primaryStage.setX(visualBounds.getMinX());
+        primaryStage.setY(visualBounds.getMinY());
+        primaryStage.setWidth(visualBounds.getWidth());
+        primaryStage.setHeight(visualBounds.getHeight());
+        primaryStage.setResizable(false);
     }
 
     /**
@@ -133,8 +197,6 @@ public class UniHubApp extends Application {
 
     /**
      * @brief Punto d'ingresso standard del programma per la JVM.
-     *
-     * @details Invoca il metodo statico Application.launch() fornito dal framework JavaFX.
      *
      * @param args Eventuali argomenti passati da riga di comando all'avvio.
      */
