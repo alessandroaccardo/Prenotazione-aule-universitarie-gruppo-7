@@ -19,6 +19,12 @@ package com.github.alessandroaccardo.unihub.persistence;
 import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import com.github.alessandroaccardo.unihub.exception.PersistenceException;
 import com.github.alessandroaccardo.unihub.model.Operatore;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -29,6 +35,9 @@ import java.util.Optional;
  */
 public class OperatoreCsvDao implements Dao<Operatore, String> {
     private static final String DEFAULT_PATH = "operatore.csv";
+    
+    private static final String CSV_HEADER = "username;passwordHash";
+    private static final char SEPARATORE = ';';
     
     /*  -------------------- COSTRUTTORI --------------------  */
     
@@ -52,7 +61,16 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
      */
     @Override
     public Optional<Operatore> findById(String username) {
-        // DA IMPLEMENTARE
+        if (username == null || username.trim().isEmpty()) {
+            return Optional.empty();
+        }
+        String usernamePulito = username.trim();
+        for (Operatore op : loadListFromCsv()) {
+            if (op.getUsername().equals(usernamePulito)) {
+                return Optional.of(op);
+            }
+        }
+        return Optional.empty();
     }
 
     /**
@@ -115,7 +133,42 @@ public class OperatoreCsvDao implements Dao<Operatore, String> {
      * @throws PersistenceException Se il file non esiste, è vuoto o si verifica un errore I/O.
      */
     private List<Operatore> loadListFromCsv() {
-        // DA IMPLEMENTARE
+        Path path = Paths.get(DEFAULT_PATH);
+        if (!Files.exists(path)) {
+            throw new PersistenceException("File delle credenziali non trovato: " + DEFAULT_PATH);
+        }
+
+        List<Operatore> operatori = new ArrayList<>();
+        try {
+            List<String> righe = Files.readAllLines(path, StandardCharsets.UTF_8);
+
+            for (int i = 0; i < righe.size(); i++) {
+                String riga = righe.get(i).trim();
+
+                // Salta l'intestazione alla prima riga o eventuali righe vuote
+                if (riga.isEmpty() || (i == 0 && riga.equalsIgnoreCase(CSV_HEADER))) {
+                    continue;
+                }
+
+                String[] parti = riga.split(";", -1);
+                if (parti.length != 2) {
+                    throw new PersistenceException("Formato non valido alla riga " + (i + 1) + " in " + DEFAULT_PATH);
+                }
+
+                operatori.add(new Operatore(parti[0].trim(), parti[1].trim()));
+            }
+        } catch (IOException e) {
+            throw new PersistenceException("Errore di lettura del file operatore: " + DEFAULT_PATH, e);
+        } catch (DatiNonValidiException e) {
+            throw new PersistenceException("Dati operatore corrotti: " + e.getMessage(), e);
+        }
+
+        if (operatori.isEmpty()) {
+            throw new PersistenceException("Il file " + DEFAULT_PATH + " è vuoto o non contiene credenziali valide.");
+        }
+
+        return operatori;
+    
     }
    
 }

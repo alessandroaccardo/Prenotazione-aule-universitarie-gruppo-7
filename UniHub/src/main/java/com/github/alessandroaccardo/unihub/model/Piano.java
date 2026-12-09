@@ -20,6 +20,7 @@ import com.github.alessandroaccardo.unihub.exception.DatiNonValidiException;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
@@ -67,7 +68,17 @@ public class Piano extends Struttura {
      * @return Optional contenente l'Aula se presente, oppure Optional.empty() se l'ID è nullo, vuoto o non trovato.
      */
     public Optional<Aula> getAulaById(String id) {
-        // DA IMPLEMENTARE
+        if (id == null || id.trim().isEmpty()) {
+            return Optional.empty();
+        }
+       String chiave = id.trim().toLowerCase(Locale.ROOT); //trasforma tutti i caratteri in minuscolo in modo standard e neutro, evitando comportamenti anomali legati alla lingua del sistema operativo. 
+        Aula aulaTrovata = aule.get(chiave);
+
+        if (aulaTrovata == null) {
+            return Optional.empty();
+        }
+
+        return Optional.of(aulaTrovata);
     }
 
     /**
@@ -78,7 +89,10 @@ public class Piano extends Struttura {
      * @return true se l'aula è presente nel piano, false altrimenti.
      */
     public boolean hasAula(String id) {
-        // DA IMPLEMENTARE
+           
+        return getAulaById(id).isPresent();
+    
+
     }
     
     /*  -------------------- METODI PER LA GESTIONE DELLE AULE --------------------  */
@@ -94,7 +108,12 @@ public class Piano extends Struttura {
      * @return true se l'aula è stata aggiunta con successo, false se l'aula è nulla o già esistente.
      */
     public boolean addAula(Aula aula) {
-        // DA IMPLEMENTARE
+        if (aula == null) {
+            return false;
+        }
+
+        String chiave = aula.getId().toLowerCase(Locale.ROOT);
+        return aule.putIfAbsent(chiave, aula) == null; //se null la classe è stata inserita
     }
 
     /**
@@ -105,6 +124,10 @@ public class Piano extends Struttura {
      * @return true se l'aula era presente ed è stata rimossa, false se l'aula era nulla o non trovata.
      */
     public boolean removeAula(Aula aula) {
-        // DA IMPLEMENTARE
+        if (aula == null) {
+            return false;
+        }
+        String key = aula.getId().toLowerCase(Locale.ROOT);
+        return aule.remove(key) != null; // se null non ha trovato l'aula da rimuovere
     }
 }
