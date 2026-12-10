@@ -1,53 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.text.*?>
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<SplitPane dividerPositions="0.15217391304347827" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1">
-   <items>
-      <AnchorPane minHeight="0.0" minWidth="200.0" prefHeight="398.0" prefWidth="200.0" SplitPane.resizableWithParent="false">
-         <children>
-            <VBox maxWidth="200.0" minWidth="200.0" prefHeight="400.0" prefWidth="200.0">
-               <children>
-                  <Button id="docentiButton" mnemonicParsing="false" onAction="#handleDocenti" prefHeight="29.0" prefWidth="200.0" text="Docenti">
-                     <font>
-                        <Font size="12.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets top="10.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button id="auleButton" mnemonicParsing="false" onAction="#handleAule" prefHeight="29.0" prefWidth="200.0" text="Aule">
-                     <font>
-                        <Font size="12.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets top="10.0" />
-                     </VBox.margin>
-                  </Button>
-                  <Button id="prenotazioniButton" mnemonicParsing="false" onAction="#handlePrenotazioni" prefHeight="29.0" prefWidth="200.0" text="Prenotazioni">
-                     <font>
-                        <Font size="12.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets top="10.0" />
-                     </VBox.margin>
-                  </Button>
-               </children>
-            </VBox>
-            <Button id="logoutButton" layoutY="370.0" mnemonicParsing="false" onAction="#handleLogout" prefHeight="29.0" prefWidth="200.0" text="Logout">
-               <font>
-                  <Font size="12.0" />
-               </font>
-            </Button>
-         </children>
-      </AnchorPane>
-      <StackPane fx:id="contentArea" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="398.0" prefWidth="480.0" />
-   </items>
-</SplitPane>
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.github.alessandroaccardo.unihub.controller.NavbarController"
+            prefWidth="1040.0" prefHeight="680.0"
+            style="-fx-background-color: #f8fafc;">
+
+    <left>
+        <VBox prefWidth="220.0"
+              spacing="6.0"
+              style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0;">
+            <padding>
+                <Insets top="24.0" right="14.0" bottom="20.0" left="14.0"/>
+            </padding>
+
+            <Label text="UniHub"
+                   maxWidth="Infinity"
+                   style="-fx-text-fill: #0f172a; -fx-padding: 0 8 2 8;">
+                <font>
+                    <Font name="System Bold" size="24.0"/>
+                </font>
+            </Label>
+
+            <Label text="Segreteria didattica"
+                   maxWidth="Infinity"
+                   style="-fx-text-fill: #64748b; -fx-font-size: 12px; -fx-padding: 0 8 12 8;">
+            </Label>
+
+            <Separator style="-fx-background-color: #e2e8f0;">
+                <VBox.margin>
+                    <Insets bottom="8.0"/>
+                </VBox.margin>
+            </Separator>
+
+            <Button fx:id="docentiButton"
+                    text="Docenti"
+                    maxWidth="Infinity"
+                    alignment="CENTER_LEFT"
+                    prefHeight="40.0"
+                    onAction="#handleDocenti"
+                    style="-fx-background-color: #eff6ff; -fx-background-radius: 10; -fx-border-color: #bfdbfe; -fx-border-radius: 10; -fx-text-fill: #1d4ed8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 0 14 0 14; -fx-cursor: hand;"/>
+
+            <Button fx:id="auleButton"
+                    text="Aule"
+                    maxWidth="Infinity"
+                    alignment="CENTER_LEFT"
+                    prefHeight="40.0"
+                    onAction="#handleAule"
+                    style="-fx-background-color: transparent; -fx-background-radius: 10; -fx-text-fill: #334155; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 0 14 0 14; -fx-cursor: hand;"/>
+
+            <Button fx:id="prenotazioniButton"
+                    text="Prenotazioni"
+                    maxWidth="Infinity"
+                    alignment="CENTER_LEFT"
+                    prefHeight="40.0"
+                    onAction="#handlePrenotazioni"
+                    style="-fx-background-color: transparent; -fx-background-radius: 10; -fx-text-fill: #334155; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 0 14 0 14; -fx-cursor: hand;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator style="-fx-background-color: #e2e8f0;">
+                <VBox.margin>
+                    <Insets bottom="6.0"/>
+                </VBox.margin>
+            </Separator>
+
+            <Button fx:id="logoutButton"
+                    text="⏻  Logout"
+                    maxWidth="Infinity"
+                    alignment="CENTER_LEFT"
+                    prefHeight="40.0"
+                    onAction="#handleLogout"
+                    style="-fx-background-color: #fef2f2; -fx-background-radius: 10; -fx-border-color: #fecaca; -fx-border-radius: 10; -fx-text-fill: #b91c1c; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 0 14 0 14; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea"
+                   style="-fx-background-color: #f8fafc;">
+            <padding>
+                <Insets top="20.0" right="24.0" bottom="20.0" left="24.0"/>
+            </padding>
+        </StackPane>
+    </center>
+
+</BorderPane>
