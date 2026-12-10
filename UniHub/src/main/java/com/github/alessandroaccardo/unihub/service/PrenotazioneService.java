@@ -177,8 +177,7 @@ public class PrenotazioneService {
         }
 
         if (create.isEmpty()) {
-            throw new SovrapposizioneOrariaException(
-                    "Impossibile creare la serie ricorrente: tutte le date nell'intervallo risultano già occupate.");
+            throw new SovrapposizioneOrariaException("Impossibile creare la serie ricorrente: tutte le date nell'intervallo risultano già occupate.");
         }
 
         return create;
@@ -579,8 +578,7 @@ public class PrenotazioneService {
     private void checkAssenzaSovrapposizioni(String codiceAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String idPrenotazioneEsclusa)
             throws SovrapposizioneOrariaException {
         if (hasSovrapposizione(codiceAula, emailDocente, data, oraInizio, oraFine, idPrenotazioneEsclusa)) {
-            throw new SovrapposizioneOrariaException(
-                    "Sovrapposizione oraria rilevata in data " + data + " (" + oraInizio + " - " + oraFine + ") per aula o docente.");
+            throw new SovrapposizioneOrariaException("Sovrapposizione oraria rilevata in data " + data + " (" + oraInizio + " - " + oraFine + ") per aula o docente.");
         }
     }
     
