@@ -202,6 +202,17 @@ public class NavbarController implements Initializable {
             mostraErroreNavigazione("Impossibile caricare la vista richiesta (" + fxmlPath + "):\n" + e.getMessage());
         }
     }
+    
+    /**
+     * @brief Sostituisce direttamente la vista corrente nell'area centrale della shell.
+     *
+     * @param view Il nodo radice della nuova schermata da visualizzare.
+     */
+    public void setView(Parent view) {
+        if (contentArea != null && view != null) {
+            contentArea.getChildren().setAll(view);
+        }
+    }
 
     /**
      * @brief Evidenzia il pulsante corrispondente alla sezione attiva e riporta gli altri allo stato inattivo.
