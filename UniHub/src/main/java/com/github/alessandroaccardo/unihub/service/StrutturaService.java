@@ -178,8 +178,7 @@ public class StrutturaService {
         Campus campus = getCampusOrThrow(nomeCampus);
 
         if (findEdificioInCampus(campus, nomeEdificio).isPresent()) {
-            throw new EntitaGiaEsistenteException(
-                    "Nel Campus '" + campus.getNome() + "' esiste già un Edificio con nome: " + nomeEdificio.trim());
+            throw new EntitaGiaEsistenteException("Nel Campus '" + campus.getNome() + "' esiste già un Edificio con nome: " + nomeEdificio.trim());
         }
 
         Edificio nuovoEdificio = new Edificio(nomeEdificio.trim());
@@ -260,8 +259,7 @@ public class StrutturaService {
         Edificio edificio = getEdificioOrThrow(campus, nomeEdificio);
 
         if (findPianoInEdificio(edificio, nomePiano).isPresent()) {
-            throw new EntitaGiaEsistenteException(
-                    "Nell'Edificio '" + edificio.getNome() + "' esiste già un Piano con nome: " + nomePiano.trim());
+            throw new EntitaGiaEsistenteException("Nell'Edificio '" + edificio.getNome() + "' esiste già un Piano con nome: " + nomePiano.trim());
         }
 
         Piano nuovoPiano = new Piano(nomePiano.trim());
@@ -351,8 +349,7 @@ public class StrutturaService {
     private Edificio getEdificioOrThrow(Campus campus, String nomeEdificio) {
         Optional<Edificio> edificioOpt = findEdificioInCampus(campus, nomeEdificio);
         if (!edificioOpt.isPresent()) {
-            throw new EntitaNonTrovataException(
-                    "Nessun Edificio trovato con nome '" + nomeEdificio.trim() + "' nel Campus '" + campus.getNome() + "'.");
+            throw new EntitaNonTrovataException("Nessun Edificio trovato con nome '" + nomeEdificio.trim() + "' nel Campus '" + campus.getNome() + "'.");
         }
         return edificioOpt.get();
     }
@@ -370,8 +367,7 @@ public class StrutturaService {
     private Piano getPianoOrThrow(Edificio edificio, String nomePiano) {
         Optional<Piano> pianoOpt = findPianoInEdificio(edificio, nomePiano);
         if (!pianoOpt.isPresent()) {
-            throw new EntitaNonTrovataException(
-                    "Nessun Piano trovato con nome '" + nomePiano.trim() + "' nell'Edificio '" + edificio.getNome() + "'.");
+            throw new EntitaNonTrovataException("Nessun Piano trovato con nome '" + nomePiano.trim() + "' nell'Edificio '" + edificio.getNome() + "'.");
         }
         return pianoOpt.get();
     }
