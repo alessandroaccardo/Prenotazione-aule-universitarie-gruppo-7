@@ -34,7 +34,7 @@ public class AggiungiModificaAulaController {
     private AulaService aulaService;
     private StrutturaService strutturaService;
     private PrenotazioneService prenotazioneService;
-    private AuleController auleController;
+    private AulaController aulaController;
     private boolean isEditMode;
     
     /*  -------------------- INIZIALIZZAZIONE --------------------  */
@@ -46,9 +46,9 @@ public class AggiungiModificaAulaController {
      * @param strutturaService Servizio applicativo per la gerarchia delle strutture.
      * @param prenotazioneService Servizio applicativo per le prenotazioni.
      * @param aulaDaModificare L'istanza di Aula da modificare, oppure null per un nuovo inserimento.
-     * @param auleController Riferimento al controller principale per aggiornare la tabella.
+     * @param aulaController Riferimento al controller principale per aggiornare la tabella.
      */
-    public void initData(AulaService aulaService, StrutturaService strutturaService, PrenotazioneService prenotazioneService, Aula aulaDaModificare, AuleController auleController) {
+    public void initData(AulaService aulaService, StrutturaService strutturaService, PrenotazioneService prenotazioneService, Aula aulaDaModificare, AulaController aulaController) {
         // DA IMPLEMENTARE
     }
     

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefWidth="580.0" spacing="14.0"
+      style="-fx-background-color: #ffffff; -fx-background-radius: 16; -fx-border-color: #e2e8f0; -fx-border-radius: 16; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 24, 0.0, 0, 8);"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.github.alessandroaccardo.unihub.controller.AggiungiModificaAulaController">
+    <padding>
+        <Insets bottom="24.0" left="28.0" right="28.0" top="24.0" />
+    </padding>
+    <children>
+        <Label fx:id="titoloLabel" alignment="CENTER" maxWidth="1.7976931348623157E308"
+               style="-fx-text-fill: #0f172a;" text="Aggiungi aula">
+            <font>
+                <Font name="System Bold" size="20.0" />
+            </font>
+        </Label>
+
+        <Separator style="-fx-background-color: #e2e8f0;" />
+
+        <GridPane hgap="12.0" vgap="8.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="135.0" prefWidth="140.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="260.0" prefWidth="360.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints vgrow="SOMETIMES" />
+                <RowConstraints vgrow="SOMETIMES" />
+                <RowConstraints vgrow="SOMETIMES" />
+                <RowConstraints vgrow="SOMETIMES" />
+                <RowConstraints vgrow="SOMETIMES" />
+                <RowConstraints vgrow="SOMETIMES" />
+                <RowConstraints vgrow="SOMETIMES" />
+                <RowConstraints vgrow="SOMETIMES" />
+            </rowConstraints>
+            <children>
+                <!-- CAMPUS -->
+                <HBox alignment="CENTER_LEFT" spacing="4.0">
+                    <children>
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12.5px;" text="CAMPUS" />
+                        <Label style="-fx-text-fill: #dc2626; -fx-font-weight: bold;" text="*" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="6.0" GridPane.columnIndex="1">
+                    <children>
+                        <ComboBox fx:id="campusComboBox" maxWidth="1.7976931348623157E308" prefHeight="38.0"
+                                  promptText="Seleziona un campus" HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10;" />
+                        <Button fx:id="addCampusButton" mnemonicParsing="false" onAction="#handleAddCampus"
+                                prefHeight="38.0" prefWidth="38.0" text="+"
+                                style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" />
+                        <Button fx:id="removeCampusButton" mnemonicParsing="false" onAction="#handleRemoveCampus"
+                                prefHeight="38.0" prefWidth="38.0" text="-"
+                                style="-fx-background-color: #fef2f2; -fx-text-fill: #b91c1c; -fx-background-radius: 8; -fx-border-color: #fecaca; -fx-border-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" />
+                    </children>
+                </HBox>
+
+                <!-- EDIFICIO -->
+                <HBox alignment="CENTER_LEFT" spacing="4.0" GridPane.rowIndex="1">
+                    <children>
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12.5px;" text="EDIFICIO" />
+                        <Label style="-fx-text-fill: #dc2626; -fx-font-weight: bold;" text="*" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <children>
+                        <ComboBox fx:id="edificioComboBox" maxWidth="1.7976931348623157E308" prefHeight="38.0"
+                                  promptText="Seleziona un edificio" HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10;" />
+                        <Button fx:id="addEdificioButton" mnemonicParsing="false" onAction="#handleAddEdificio"
+                                prefHeight="38.0" prefWidth="38.0" text="+"
+                                style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" />
+                        <Button fx:id="removeEdificioButton" mnemonicParsing="false" onAction="#handleRemoveEdificio"
+                                prefHeight="38.0" prefWidth="38.0" text="-"
+                                style="-fx-background-color: #fef2f2; -fx-text-fill: #b91c1c; -fx-background-radius: 8; -fx-border-color: #fecaca; -fx-border-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" />
+                    </children>
+                </HBox>
+
+                <!-- PIANO -->
+                <HBox alignment="CENTER_LEFT" spacing="4.0" GridPane.rowIndex="2">
+                    <children>
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12.5px;" text="PIANO" />
+                        <Label style="-fx-text-fill: #dc2626; -fx-font-weight: bold;" text="*" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <children>
+                        <ComboBox fx:id="pianoComboBox" maxWidth="1.7976931348623157E308" prefHeight="38.0"
+                                  promptText="Seleziona un piano" HBox.hgrow="ALWAYS"
+                                  style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10;" />
+                        <Button fx:id="addPianoButton" mnemonicParsing="false" onAction="#handleAddPiano"
+                                prefHeight="38.0" prefWidth="38.0" text="+"
+                                style="-fx-background-color: #f1f5f9; -fx-background-radius: 8; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" />
+                        <Button fx:id="removePianoButton" mnemonicParsing="false" onAction="#handleRemovePiano"
+                                prefHeight="38.0" prefWidth="38.0" text="-"
+                                style="-fx-background-color: #fef2f2; -fx-text-fill: #b91c1c; -fx-background-radius: 8; -fx-border-color: #fecaca; -fx-border-radius: 8; -fx-font-weight: bold; -fx-cursor: hand;" />
+                    </children>
+                </HBox>
+
+                <!-- NOME AULA -->
+                <HBox alignment="CENTER_LEFT" spacing="4.0" GridPane.rowIndex="3">
+                    <children>
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12.5px;" text="NOME" />
+                        <Label style="-fx-text-fill: #dc2626; -fx-font-weight: bold;" text="*" />
+                    </children>
+                </HBox>
+                <TextField fx:id="nomeField" prefHeight="38.0" promptText="es. Aula P1"
+                           style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1; -fx-padding: 0 12 0 12; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-font-size: 13px;"
+                           GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <!-- CODICE ID -->
+                <HBox alignment="CENTER_LEFT" spacing="4.0" GridPane.rowIndex="4">
+                    <children>
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12.5px;" text="CODICE (ID)" />
+                        <Label style="-fx-text-fill: #dc2626; -fx-font-weight: bold;" text="*" />
+                    </children>
+                </HBox>
+                <TextField fx:id="idField" prefHeight="38.0" promptText="es. F3-P1-A01"
+                           style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1; -fx-padding: 0 12 0 12; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-font-size: 13px;"
+                           GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                <Label fx:id="idErrorLabel" managed="false" visible="false"
+                       style="-fx-background-color: #fef2f2; -fx-background-radius: 8; -fx-border-color: #fecaca; -fx-border-radius: 8; -fx-padding: 4 10 4 10; -fx-text-fill: #b91c1c; -fx-font-size: 11.5px; -fx-font-weight: bold;"
+                       text="Codice aula già esistente"
+                       GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                <!-- CAPIENZA -->
+                <HBox alignment="CENTER_LEFT" spacing="4.0" GridPane.rowIndex="6">
+                    <children>
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12.5px;" text="CAPIENZA" />
+                        <Label style="-fx-text-fill: #dc2626; -fx-font-weight: bold;" text="*" />
+                    </children>
+                </HBox>
+                <TextField fx:id="capienzaField" prefHeight="38.0" promptText="Numero massimo di posti (&gt; 0)"
+                           style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1; -fx-padding: 0 12 0 12; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-font-size: 13px;"
+                           GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                <Label fx:id="capienzaErrorLabel" managed="false" visible="false"
+                       style="-fx-background-color: #fef2f2; -fx-background-radius: 8; -fx-border-color: #fecaca; -fx-border-radius: 8; -fx-padding: 4 10 4 10; -fx-text-fill: #b91c1c; -fx-font-size: 11.5px; -fx-font-weight: bold;"
+                       text="Capienza non valida"
+                       GridPane.columnIndex="1" GridPane.rowIndex="7" />
+            </children>
+        </GridPane>
+
+        <Separator style="-fx-background-color: #e2e8f0;" />
+
+        <!-- SEZIONE STRUMENTAZIONI -->
+        <VBox spacing="8.0">
+            <padding>
+                <Insets top="4.0" />
+            </padding>
+            <children>
+                <Label style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12.5px;" text="STRUMENTAZIONI" />
+                <CheckBox fx:id="proiettoreCheckBox" mnemonicParsing="false"
+                          style="-fx-text-fill: #1e293b; -fx-font-size: 12.5px; -fx-cursor: hand;"
+                          text="PROIETTORE" />
+                <CheckBox fx:id="preseElettricheCheckBox" mnemonicParsing="false"
+                          style="-fx-text-fill: #1e293b; -fx-font-size: 12.5px; -fx-cursor: hand;"
+                          text="PRESE ELETTRICHE" />
+                <CheckBox fx:id="impiantoAudioCheckBox" mnemonicParsing="false"
+                          style="-fx-text-fill: #1e293b; -fx-font-size: 12.5px; -fx-cursor: hand;"
+                          text="IMPIANTO AUDIO" />
+            </children>
+        </VBox>
+
+        <Separator style="-fx-background-color: #e2e8f0;" />
+
+        <!-- STATO DI AGIBILITÀ -->
+        <CheckBox fx:id="inagibileCheckBox" mnemonicParsing="false"
+                  style="-fx-text-fill: #b91c1c; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-cursor: hand;"
+                  text="INAGIBILE" />
+
+        <Label style="-fx-text-fill: #dc2626; -fx-font-size: 11.5px;" text="* Campi obbligatori" />
+
+        <HBox alignment="CENTER" spacing="24.0">
+            <VBox.margin>
+                <Insets top="4.0" />
+            </VBox.margin>
+            <children>
+                <Button fx:id="annullaButton" mnemonicParsing="false" onAction="#handleAnnulla"
+                        prefHeight="40.0" prefWidth="140.0"
+                        style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-cursor: hand;"
+                        text="ANNULLA" />
+                <Button fx:id="confermaButton" defaultButton="true" mnemonicParsing="false" onAction="#handleConferma"
+                        prefHeight="40.0" prefWidth="140.0"
+                        style="-fx-background-color: #2563eb; -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 10; -fx-cursor: hand;"
+                        text="CONFERMA" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

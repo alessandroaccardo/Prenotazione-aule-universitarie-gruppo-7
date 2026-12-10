@@ -4,10 +4,10 @@
  * @brief Controller JavaFX per la vista principale della gestione docenti.
  *
  * @details Mantiene un'interfaccia contenente la tabella dei docenti ordinata alfabeticamente
- * per cognome e nome (FI2.1), la barra di ricerca in tempo reale per cognome o e-mail (FI2.2)
- * e il pulsante per l'aggiunta di un nuovo docente (FI2.3).
+ * per cognome e nome, la barra di ricerca in tempo reale per cognome o e-mail
+ * e il pulsante per l'aggiunta di un nuovo docente.
  * La selezione tramite click su una riga della tabella (gestita con RowFactory per evitare
- * riaperture accidentali durante il refresh) apre il pop-up modale SchedaDocenteController (FI2.10).
+ * riaperture accidentali durante il refresh) apre il pop-up modale SchedaDocenteController.
  *
  * @see com.github.alessandroaccardo.unihub.service.DocenteService
  * @see com.github.alessandroaccardo.unihub.service.PrenotazioneService
@@ -53,32 +53,30 @@ import javafx.stage.Stage;
  */
 public class DocenteController implements Initializable {
 
-    private static final String AGGIUNGI_MODIFICA_DOCENTE_FXML =
-            "/com/github/alessandroaccardo/unihub/view/AggiungiModificaDocente.fxml"; ///< Percorso FXML della modale di aggiunta/modifica docente.
+    private static final String AGGIUNGI_MODIFICA_DOCENTE_FXML = "/com/github/alessandroaccardo/unihub/view/AggiungiModificaDocente.fxml"; // Percorso FXML della modale di aggiunta/modifica docente.
 
-    private static final String SCHEDA_DOCENTE_FXML =
-            "/com/github/alessandroaccardo/unihub/view/SchedaDocente.fxml"; ///< Percorso FXML della scheda dettaglio docente.
+    private static final String SCHEDA_DOCENTE_FXML = "/com/github/alessandroaccardo/unihub/view/SchedaDocente.fxml"; // Percorso FXML della scheda dettaglio docente.
 
     @FXML
-    private TextField searchField; ///< Barra di ricerca testuale per filtrare i docenti per cognome o e-mail.
+    private TextField searchField; // Barra di ricerca testuale per filtrare i docenti per cognome o e-mail.
 
     @FXML
-    private Button addDocenteButton; ///< Pulsante per avviare la procedura di inserimento di un nuovo docente.
+    private Button addDocenteButton; // Pulsante per avviare la procedura di inserimento di un nuovo docente.
 
     @FXML
-    private TableView<Docente> docentiTable; ///< Tabella principale dell'anagrafica docenti.
+    private TableView<Docente> docentiTable; // Tabella principale dell'anagrafica docenti.
 
     @FXML
-    private TableColumn<Docente, String> cognomeColumn; ///< Colonna della tabella associata al cognome del docente.
+    private TableColumn<Docente, String> cognomeColumn; // Colonna della tabella associata al cognome del docente.
 
     @FXML
-    private TableColumn<Docente, String> nomeColumn; ///< Colonna della tabella associata al nome del docente.
+    private TableColumn<Docente, String> nomeColumn; // Colonna della tabella associata al nome del docente.
 
     @FXML
-    private TableColumn<Docente, String> emailColumn; ///< Colonna della tabella associata all'e-mail istituzionale.
+    private TableColumn<Docente, String> emailColumn; // Colonna della tabella associata all'e-mail istituzionale.
 
-    private DocenteService docenteService; ///< Servizio applicativo di dominio per la gestione dei docenti.
-    private PrenotazioneService prenotazioneService; ///< Servizio applicativo di dominio per la gestione delle prenotazioni.
+    private DocenteService docenteService; // Servizio applicativo di dominio per la gestione dei docenti.
+    private PrenotazioneService prenotazioneService; // Servizio applicativo di dominio per la gestione delle prenotazioni.
 
     /*  -------------------- INIZIALIZZAZIONE --------------------  */
 
@@ -121,9 +119,7 @@ public class DocenteController implements Initializable {
         docentiTable.setRowFactory(tv -> {
             TableRow<Docente> row = new TableRow<>();
             row.setOnMouseClicked(event -> {
-                if (!row.isEmpty()
-                        && event.getButton() == MouseButton.PRIMARY
-                        && event.getClickCount() == 1) {
+                if (!row.isEmpty() && event.getButton() == MouseButton.PRIMARY && event.getClickCount() == 1) {
                     Docente selezionato = row.getItem();
                     openPopUpDettaglioDocente(selezionato);
                     docentiTable.getSelectionModel().clearSelection();
@@ -137,7 +133,8 @@ public class DocenteController implements Initializable {
      * @brief Ricarica la tabella dei docenti mantenendo l'ordinamento alfabetico per cognome e nome.
      *
      * @details Se è attivo un filtro nella barra di ricerca, riapplica la ricerca corrente;
-     * altrimenti carica l'intero elenco ordinato tramite DocenteService.sortDocente().
+     * altrimenti carica l'intero elenco ordinato tramite DocenteService.sortDocente() e forza
+     * il ridisegno della TableView tramite refresh().
      */
     public void refreshTable() {
         if (docenteService == null) {
@@ -156,6 +153,7 @@ public class DocenteController implements Initializable {
             docentiTable.setPlaceholder(new Label(""));
             List<Docente> docenti = docenteService.sortDocente();
             docentiTable.setItems(FXCollections.observableArrayList(docenti));
+            docentiTable.refresh();
         } catch (UniHubException e) {
             showErrorAlert("Errore caricamento docenti", e.getMessage());
         }
@@ -166,7 +164,7 @@ public class DocenteController implements Initializable {
     /**
      * @brief Filtra reattivamente la tabella dei docenti per cognome o e-mail.
      *
-     * @details Se la barra di ricerca è vuota ripristina l'elenco completo ordinato (FI2.2);
+     * @details Se la barra di ricerca è vuota ripristina l'elenco completo ordinato;
      * se la ricerca non produce risultati mostra il messaggio dedicato nel placeholder della tabella.
      */
     @FXML
@@ -181,6 +179,7 @@ public class DocenteController implements Initializable {
             if (query.isEmpty()) {
                 docentiTable.setPlaceholder(new Label(""));
                 docentiTable.setItems(FXCollections.observableArrayList(docenteService.sortDocente()));
+                docentiTable.refresh();
             } else {
                 List<Docente> risultati = docenteService.findDocente(query);
                 if (risultati.isEmpty()) {
@@ -189,6 +188,7 @@ public class DocenteController implements Initializable {
                     docentiTable.setPlaceholder(new Label(""));
                 }
                 docentiTable.setItems(FXCollections.observableArrayList(risultati));
+                docentiTable.refresh();
             }
         } catch (UniHubException e) {
             showErrorAlert("Errore durante la ricerca", e.getMessage());
@@ -199,7 +199,8 @@ public class DocenteController implements Initializable {
      * @brief Apre il pop-up modale AggiungiModificaDocenteController per la creazione di un nuovo docente.
      *
      * @details Carica AggiungiModificaDocente.fxml in modalità WINDOW_MODAL rispetto alla vista corrente,
-     * inizializzando il form in modalità inserimento (docenteDaModificare = null).
+     * inizializzando il form in modalità inserimento (docenteDaModificare = null) e intercettando la
+     * chiusura tramite 'X' per mostrare lo stesso pop-up di conferma del pulsante "ANNULLA".
      *
      * @param event L'evento di azione generato dalla pressione del bottone "Aggiungi".
      */
@@ -227,6 +228,10 @@ public class DocenteController implements Initializable {
             modalStage.initOwner(addDocenteButton.getScene().getWindow());
             modalStage.setScene(new Scene(root));
             modalStage.setResizable(false);
+            modalStage.setOnCloseRequest(e -> {
+                e.consume();
+                controller.richiediChiusuraConConferma();
+            });
             modalStage.showAndWait();
         } catch (IOException e) {
             showErrorAlert("Errore apertura finestra",
@@ -267,8 +272,7 @@ public class DocenteController implements Initializable {
             modalStage.setResizable(false);
             modalStage.showAndWait();
         } catch (IOException e) {
-            showErrorAlert("Errore apertura scheda",
-                    "Impossibile aprire la scheda dettaglio del docente:\n" + e.getMessage());
+            showErrorAlert("Errore apertura scheda", "Impossibile aprire la scheda dettaglio del docente:\n" + e.getMessage());
         }
     }
 

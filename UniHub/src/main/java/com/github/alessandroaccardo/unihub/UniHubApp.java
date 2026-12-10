@@ -4,9 +4,10 @@
  * @brief Classe di avvio principale dell'applicazione gestionale UniHub.
  *
  * @details Estende javafx.application.Application e agisce come punto di ingresso
- * del software gestionale stand-alone. Inizializza lo strato di persistenza locale (DAO),
- * costruisce lo strato dei servizi applicativi (Service Layer) e gestisce la navigazione
- * tra la finestra compatta di Login e l'area gestionale (Navbar) a tutto schermo.
+ * dell'applicazione desktop stand-alone. Istanzia lo strato di persistenza (DAO CSV),
+ * costruisce lo strato dei servizi applicativi (Service Layer), carica il layout FXML iniziale
+ * della schermata di Login, coordina la transizione verso l'area gestionale principale
+ * (NavbarController) e gestisce eventuali errori fatali di avvio tramite Alert bloccante.
  *
  * @see javafx.application.Application
  * @see com.github.alessandroaccardo.unihub.controller.LoginController
@@ -24,8 +25,14 @@ package com.github.alessandroaccardo.unihub;
 
 import com.github.alessandroaccardo.unihub.controller.LoginController;
 import com.github.alessandroaccardo.unihub.controller.NavbarController;
-import com.github.alessandroaccardo.unihub.exception.PersistenceException;
+import com.github.alessandroaccardo.unihub.exception.UniHubException;
+import com.github.alessandroaccardo.unihub.model.Aula;
+import com.github.alessandroaccardo.unihub.model.Campus;
+import com.github.alessandroaccardo.unihub.model.Docente;
+import com.github.alessandroaccardo.unihub.model.Operatore;
+import com.github.alessandroaccardo.unihub.model.Prenotazione;
 import com.github.alessandroaccardo.unihub.persistence.AulaCsvDao;
+import com.github.alessandroaccardo.unihub.persistence.Dao;
 import com.github.alessandroaccardo.unihub.persistence.DocenteCsvDao;
 import com.github.alessandroaccardo.unihub.persistence.OperatoreCsvDao;
 import com.github.alessandroaccardo.unihub.persistence.PrenotazioneCsvDao;
@@ -40,11 +47,9 @@ import java.net.URL;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 /**
@@ -53,72 +58,74 @@ import javafx.stage.Stage;
  * @brief Main Entry Point dell'applicazione JavaFX per la prenotazione delle aule universitarie.
  *
  * @details Gestisce il ciclo di vita dell'applicazione JavaFX, coordinando l'inizializzazione dei servizi,
- * il passaggio tra la scena di Login e la scena principale e la gestione delle eccezioni critiche di avvio.
+ * l'iniezione delle dipendenze nei controller principali, il cambio scena tra Login e Area Gestionale
+ * e la gestione delle eccezioni critiche di avvio.
  */
 public class UniHubApp extends Application {
 
-    private static final String LOGIN_FXML_PATH = "/com/github/alessandroaccardo/unihub/view/Login.fxml";
-    private static final String NAVBAR_FXML_PATH = "/com/github/alessandroaccardo/unihub/view/Navbar.fxml";
+    private static final String LOGIN_FXML_PATH = "/com/github/alessandroaccardo/unihub/view/Login.fxml"; // Percorso della risorsa FXML per la schermata di Login.
 
-    private Stage primaryStage;
+    private static final String NAVBAR_FXML_PATH = "/com/github/alessandroaccardo/unihub/view/Navbar.fxml"; // Percorso della risorsa FXML per la shell principale con Navbar.
 
-    private OperatoreService operatoreService;
-    private DocenteService docenteService;
-    private AulaService aulaService;
-    private PrenotazioneService prenotazioneService;
-    private StrutturaService strutturaService;
+    private Stage primaryStage; // Riferimento allo Stage principale dell'applicazione JavaFX.
+
+    private OperatoreService operatoreService;          // Servizio Singleton per autenticazione e gestione sessione operatore.
+    private DocenteService docenteService;              // Servizio applicativo di dominio per l'anagrafica docenti.
+    private AulaService aulaService;                    // Servizio applicativo di dominio per l'anagrafica aule.
+    private PrenotazioneService prenotazioneService;    // Servizio applicativo di dominio per le prenotazioni.
+    private StrutturaService strutturaService;          // Servizio applicativo di dominio per la gerarchia delle strutture.
 
     /**
      * @brief Metodo di avvio dell'applicazione JavaFX invocato automaticamente dopo l'inizializzazione del runtime.
      *
-     * @details Istanzia i componenti DAO e Service dell'architettura nell'ordine delle dipendenze,
-     * carica la schermata iniziale di Login e mostra lo Stage principale a schermo.
+     * @details Memorizza lo Stage principale, istanzia i componenti DAO e Service dell'architettura,
+     * carica la schermata iniziale di Login e mostra la finestra desktop.
+     * In caso di eccezioni fatali di I/O o persistenza, mostra un Alert bloccante e termina l'esecuzione.
      *
      * @param primaryStage Lo Stage principale (finestra della GUI) fornito dall'ambiente runtime JavaFX.
      */
     @Override
     public void start(Stage primaryStage) {
         this.primaryStage = primaryStage;
+
         try {
-            // 1. Inizializzazione dello strato di persistenza (DAO)
-            OperatoreCsvDao operatoreDao = new OperatoreCsvDao();
-            StrutturaCsvDao strutturaDao = new StrutturaCsvDao();
-            DocenteCsvDao docenteDao = new DocenteCsvDao();
-            AulaCsvDao aulaDao = new AulaCsvDao(strutturaDao);
-            PrenotazioneCsvDao prenotazioneDao = new PrenotazioneCsvDao();
-
-            // 2. Inizializzazione dello strato dei servizi applicativi (Service Layer)
-            this.operatoreService = OperatoreService.getInstance();
-            this.operatoreService.init(operatoreDao);
-
-            this.docenteService = new DocenteService(docenteDao, prenotazioneDao);
-            this.aulaService = new AulaService(aulaDao);
-            this.strutturaService = new StrutturaService(strutturaDao, aulaService);
-            this.prenotazioneService = new PrenotazioneService(prenotazioneDao, aulaDao, docenteDao);
-
-            // 3. Caricamento della schermata iniziale di Login e visualizzazione Stage
+            inizializzaServizi();
             mostraLogin();
             this.primaryStage.show();
-
-        } catch (PersistenceException | IOException e) {
-            showAlertErroreAvvio(
-                    "Errore critico di avvio",
-                    "Impossibile inizializzare gli archivi locali o caricare l'interfaccia grafica:\n" + e.getMessage()
-            );
-            Platform.exit();
-        } catch (Exception e) {
-            showAlertErroreAvvio(
-                    "Errore imprevisto di avvio",
-                    "Si è verificato un errore inatteso durante l'avvio di UniHub:\n" + e.getMessage()
-            );
+        } catch (UniHubException | IOException e) {
+            showAlertErroreAvvio("Errore critico di avvio", "Impossibile avviare l'applicazione UniHub:\n" + e.getMessage());
             Platform.exit();
         }
     }
 
     /**
-     * @brief Carica e imposta nello Stage principale la scena compatta di Login.
+     * @brief Istanzia i DAO CSV e inizializza tutti i servizi applicativi dell'architettura.
      *
-     * @throws IOException Se il file Login.fxml non è presente nel classpath o non può essere caricato.
+     * @throws UniHubException Se si verifica un errore durante l'inizializzazione dei repository o dei servizi.
+     */
+    private void inizializzaServizi() throws UniHubException {
+        Dao<Operatore, String> operatoreDao = new OperatoreCsvDao();
+        Dao<Docente, String> docenteDao = new DocenteCsvDao();
+        Dao<Campus, String> strutturaDao = new StrutturaCsvDao();
+        Dao<Aula, String> aulaDao = new AulaCsvDao(strutturaDao);
+        Dao<Prenotazione, String> prenotazioneDao = new PrenotazioneCsvDao();
+
+        this.operatoreService = OperatoreService.getInstance();
+        this.operatoreService.init(operatoreDao);
+
+        this.docenteService = new DocenteService(docenteDao, prenotazioneDao);
+        this.aulaService = new AulaService(aulaDao);
+        this.strutturaService = new StrutturaService(strutturaDao, this.aulaService);
+        this.prenotazioneService = new PrenotazioneService(prenotazioneDao, aulaDao, docenteDao);
+    }
+
+    /**
+     * @brief Carica e visualizza la schermata iniziale di autenticazione sullo Stage principale.
+     *
+     * @details Ripristina le dimensioni non ridimensionabili adatte al form di login e inietta
+     * OperatoreService e il riferimento a UniHubApp nel LoginController.
+     *
+     * @throws IOException Se il file FXML di Login non viene trovato nel classpath o non è caricabile.
      */
     public void mostraLogin() throws IOException {
         URL fxmlUrl = getClass().getResource(LOGIN_FXML_PATH);
@@ -133,23 +140,21 @@ public class UniHubApp extends Application {
         loginController.setOperatoreService(operatoreService);
         loginController.setMainApp(this);
 
-        // Ripristina le dimensioni compatte (necessario quando si rientra dal Logout)
-        primaryStage.setFullScreen(false);
         primaryStage.setMaximized(false);
-        primaryStage.setMinWidth(0);
-        primaryStage.setMinHeight(0);
-
-        primaryStage.setTitle("UniHub - Gestione Prenotazioni Aule");
+        primaryStage.setTitle("UniHub - Accesso Segreteria Didattica");
         primaryStage.setScene(new Scene(root));
         primaryStage.setResizable(false);
-        primaryStage.sizeToScene();
         primaryStage.centerOnScreen();
     }
 
     /**
-     * @brief Carica e imposta nello Stage principale l'area gestionale (Navbar) a tutto schermo.
+     * @brief Carica e visualizza l'area gestionale principale (Navbar) sullo Stage principale.
      *
-     * @throws IOException Se il file Navbar.fxml non è presente nel classpath o non può essere caricato.
+     * @details Invocato al termine dell'autenticazione riuscita. Inietta il riferimento a UniHubApp
+     * e tutti i servizi applicativi in NavbarController, abilitando il ridimensionamento e la
+     * visualizzazione massimizzata della finestra principale.
+     *
+     * @throws IOException Se il file FXML della Navbar non viene trovato nel classpath o non è caricabile.
      */
     public void mostraAreaPrincipale() throws IOException {
         URL fxmlUrl = getClass().getResource(NAVBAR_FXML_PATH);
@@ -162,23 +167,12 @@ public class UniHubApp extends Application {
 
         NavbarController navbarController = loader.getController();
         navbarController.setMainApp(this);
-        navbarController.initServices(
-                operatoreService,
-                docenteService,
-                aulaService,
-                prenotazioneService,
-                strutturaService
-        );
-
-        Rectangle2D visualBounds = Screen.getPrimary().getVisualBounds();
+        navbarController.initServices(operatoreService, docenteService, aulaService, prenotazioneService, strutturaService);
 
         primaryStage.setTitle("UniHub - Area Gestionale Segreteria Didattica");
-        primaryStage.setScene(new Scene(root, visualBounds.getWidth(), visualBounds.getHeight()));
-        primaryStage.setX(visualBounds.getMinX());
-        primaryStage.setY(visualBounds.getMinY());
-        primaryStage.setWidth(visualBounds.getWidth());
-        primaryStage.setHeight(visualBounds.getHeight());
-        primaryStage.setResizable(false);
+        primaryStage.setScene(new Scene(root));
+        primaryStage.setResizable(true);
+        primaryStage.setMaximized(true);
     }
 
     /**
@@ -190,13 +184,15 @@ public class UniHubApp extends Application {
     private void showAlertErroreAvvio(String titolo, String messaggio) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(titolo);
-        alert.setHeaderText("Avvio di UniHub interrotto");
+        alert.setHeaderText("Inizializzazione non riuscita");
         alert.setContentText(messaggio);
         alert.showAndWait();
     }
 
     /**
      * @brief Punto d'ingresso standard del programma per la JVM.
+     *
+     * @details Invoca il metodo statico Application.launch() fornito dal framework JavaFX.
      *
      * @param args Eventuali argomenti passati da riga di comando all'avvio.
      */

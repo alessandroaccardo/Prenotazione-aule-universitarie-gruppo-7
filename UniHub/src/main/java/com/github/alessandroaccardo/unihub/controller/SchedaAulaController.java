@@ -34,7 +34,7 @@ public class SchedaAulaController {
     private AulaService aulaService;
     private StrutturaService strutturaService;
     private PrenotazioneService prenotazioneService;
-    private AuleController auleController;
+    private AulaController aulaController;
 
     /*  -------------------- INIZIALIZZAZIONE --------------------  */
     
@@ -45,9 +45,9 @@ public class SchedaAulaController {
      * @param aulaService Servizio applicativo per le aule.
      * @param strutturaService Servizio applicativo per le strutture.
      * @param prenotazioneService Servizio applicativo per le prenotazioni.
-     * @param auleController Controller principale per l'aggiornamento della tabella.
+     * @param aulaController Controller principale per l'aggiornamento della tabella.
      */
-    public void initData(Aula aula, AulaService aulaService, StrutturaService strutturaService, PrenotazioneService prenotazioneService, AuleController auleController) {
+    public void initData(Aula aula, AulaService aulaService, StrutturaService strutturaService, PrenotazioneService prenotazioneService, AulaController aulaController) {
         // DA IMPLEMENTARE
     }
     
