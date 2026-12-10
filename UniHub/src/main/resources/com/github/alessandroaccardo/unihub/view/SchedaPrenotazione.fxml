@@ -1,11 +1,232 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.github.alessandroaccardo.unihub.controller.SchedaPrenotazioneController">
-    
-</AnchorPane>
+<BorderPane prefHeight="580.0" prefWidth="650.0"
+            style="-fx-background-color: #ffffff; -fx-background-radius: 16; -fx-border-color: #e2e8f0; -fx-border-radius: 16; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 24, 0.0, 0, 8);"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.github.alessandroaccardo.unihub.controller.SchedaPrenotazioneController">
+
+    <!-- Intestazione con bottone freccia e Titolo Schermata -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="14.0"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 16 16 0 0; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;">
+            <padding>
+                <Insets bottom="16.0" left="28.0" right="28.0" top="20.0" />
+            </padding>
+            <children>
+                <Button fx:id="btnIndietro" mnemonicParsing="false" onAction="#handleIndietro"
+                        prefHeight="38.0" prefWidth="44.0"
+                        style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1; -fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-font-size: 14px; -fx-cursor: hand;"
+                        text="←">
+                    <tooltip>
+                        <Tooltip text="Torna all'agenda prenotazioni" />
+                    </tooltip>
+                </Button>
+                <Label style="-fx-text-fill: #0f172a;" text="Dettaglio Prenotazione">
+                    <font>
+                        <Font name="System Bold" size="20.0" />
+                    </font>
+                </Label>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- Corpo Centrale: Sezioni Dati Attività, Orario e Ricorrenza, Aula, Docente -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #ffffff;">
+            <content>
+                <VBox spacing="14.0" style="-fx-background-color: #ffffff;">
+                    <padding>
+                        <Insets bottom="20.0" left="28.0" right="28.0" top="18.0" />
+                    </padding>
+                    <children>
+
+                        <!-- Sezione 1: Dati Attività -->
+                        <VBox spacing="10.0"
+                              style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1;">
+                            <padding>
+                                <Insets bottom="14.0" left="18.0" right="18.0" top="14.0" />
+                            </padding>
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12.5px;" text="DATI ATTIVITÀ" />
+                                <Separator style="-fx-background-color: #e2e8f0;" />
+                                <GridPane hgap="12.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="155.0" prefWidth="165.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Tipologia:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <Label fx:id="lblTipoAttivita" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Denominazione:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <Label fx:id="lblNomeAttivita" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                        <!-- Sezione 2: Dettaglio Orario e Ricorrenza -->
+                        <VBox spacing="10.0"
+                              style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1;">
+                            <padding>
+                                <Insets bottom="14.0" left="18.0" right="18.0" top="14.0" />
+                            </padding>
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12.5px;" text="DETTAGLIO ORARIO E RICORRENZA" />
+                                <Separator style="-fx-background-color: #e2e8f0;" />
+                                <GridPane hgap="12.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="155.0" prefWidth="165.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Data:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <Label fx:id="lblData" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Fascia Oraria:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                            <children>
+                                                <Label fx:id="lblOraInizio" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="--:--" />
+                                                <Label style="-fx-text-fill: #64748b; -fx-font-size: 13px;" text="-" />
+                                                <Label fx:id="lblOraFine" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="--:--" />
+                                            </children>
+                                        </HBox>
+
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Ricorrenza:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <Label fx:id="lblRicorrenza" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="Singola (non ricorrente)" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                        <Label fx:id="lblTitleDataFineRicorrenza" style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Data Termine Serie:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                        <Label fx:id="lblDataFineRicorrenza" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                        <!-- Sezione 3: Dati Aula -->
+                        <VBox spacing="10.0"
+                              style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1;">
+                            <padding>
+                                <Insets bottom="14.0" left="18.0" right="18.0" top="14.0" />
+                            </padding>
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12.5px;" text="DATI AULA" />
+                                <Separator style="-fx-background-color: #e2e8f0;" />
+                                <GridPane hgap="12.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="155.0" prefWidth="165.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Nome Aula e ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                            <children>
+                                                <Label fx:id="lblNomeAula" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" />
+                                                <Label fx:id="lblIdAula" style="-fx-text-fill: #64748b; -fx-font-size: 13px;" text="(ID: -)" />
+                                            </children>
+                                        </HBox>
+
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Campus:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <Label fx:id="lblCampusAula" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Edificio e Piano:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                            <children>
+                                                <Label fx:id="lblEdificioAula" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" />
+                                                <Label style="-fx-text-fill: #64748b; -fx-font-size: 13px;" text="—" />
+                                                <Label fx:id="lblPianoAula" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" />
+                                            </children>
+                                        </HBox>
+
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Capienza:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                        <Label fx:id="lblCapienzaAula" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                        <!-- Sezione 4: Dati Docente -->
+                        <VBox spacing="10.0"
+                              style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1;">
+                            <padding>
+                                <Insets bottom="14.0" left="18.0" right="18.0" top="14.0" />
+                            </padding>
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-font-size: 12.5px;" text="DATI DOCENTE RESPONSABILE" />
+                                <Separator style="-fx-background-color: #e2e8f0;" />
+                                <GridPane hgap="12.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="155.0" prefWidth="165.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Nome e Cognome:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <Label fx:id="lblNomeCognomeDocente" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="E-mail Istituzionale:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <Label fx:id="lblEmailDocente" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                        <Label style="-fx-font-weight: bold; -fx-text-fill: #475569; -fx-font-size: 12.5px;" text="Dipartimento:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <Label fx:id="lblDipartimentoDocente" style="-fx-text-fill: #0f172a; -fx-font-size: 13px;" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <!-- Footer: Bottone Elimina -->
+    <bottom>
+        <HBox alignment="CENTER"
+              style="-fx-background-color: #ffffff; -fx-background-radius: 0 0 16 16; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets bottom="20.0" left="28.0" right="28.0" top="16.0" />
+            </padding>
+            <children>
+                <Button fx:id="btnElimina" mnemonicParsing="false" onAction="#handleEliminaPrenotazioneAction"
+                        prefHeight="40.0" prefWidth="150.0"
+                        style="-fx-background-color: #fef2f2; -fx-text-fill: #b91c1c; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 10; -fx-border-color: #fecaca; -fx-border-radius: 10; -fx-border-width: 1; -fx-cursor: hand;"
+                        text="ELIMINA" />
+            </children>
+        </HBox>
+    </bottom>
+
+</BorderPane>
