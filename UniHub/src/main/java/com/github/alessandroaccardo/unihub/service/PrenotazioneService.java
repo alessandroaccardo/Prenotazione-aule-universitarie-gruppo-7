@@ -22,6 +22,7 @@ import com.github.alessandroaccardo.unihub.model.Prenotazione;
 import com.github.alessandroaccardo.unihub.model.Strumentazione;
 import com.github.alessandroaccardo.unihub.model.TipoAttivita;
 import com.github.alessandroaccardo.unihub.persistence.Dao;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -89,6 +90,10 @@ public class PrenotazioneService {
         checkParametriInput(idAula, emailDocente, data, oraInizio, oraFine, tipoAttivita, denominazione);
         checkInizioNonNelPassato(data, oraInizio);
 
+        if (data.getDayOfWeek() == DayOfWeek.SUNDAY || isGiornoFestivo(data)) {
+            throw new DatiNonValidiException("Non è possibile effettuare prenotazioni di domenica o nei giorni festivi.");
+        }
+
         TipoAttivita tipo = parseTipoAttivita(tipoAttivita);
         Aula aula = findAndCheckAula(idAula);
         Docente docente = findAndCheckDocente(emailDocente);
@@ -155,7 +160,10 @@ public class PrenotazioneService {
         int indice = 1;
 
         while (!dataCorrente.isAfter(dataTermine)) {
-            if (!hasSovrapposizione(aula.getId(), docente.getEmail(), dataCorrente, oraInizio, oraFine, null)) {
+            boolean giornoNonValido = dataCorrente.getDayOfWeek() == DayOfWeek.SUNDAY
+                    || isGiornoFestivo(dataCorrente);
+
+            if (!giornoNonValido && !hasSovrapposizione(aula.getId(), docente.getEmail(), dataCorrente, oraInizio, oraFine, null)) {
                 String idOccorrenza = PREFIX_SERIE + serieToken + "_" + indice;
                 Prenotazione occorrenza = new Prenotazione(
                         aula,
@@ -177,7 +185,7 @@ public class PrenotazioneService {
         }
 
         if (create.isEmpty()) {
-            throw new SovrapposizioneOrariaException("Impossibile creare la serie ricorrente: tutte le date nell'intervallo risultano già occupate.");
+            throw new SovrapposizioneOrariaException("Impossibile creare la serie ricorrente: tutte le date nell'intervallo risultano già occupate o festive.");
         }
 
         return create;
@@ -449,21 +457,35 @@ public class PrenotazioneService {
                 .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER));
         return disponibili;
     }
+
+    /**
+     * @brief Verifica se la data indicata corrisponde a una festività nazionale fissa o mobile (Pasqua e Pasquetta).
+     *
+     * @param day Data da verificare.
+     * @return true se la data è un giorno festivo; false altrimenti.
+     */
+    public boolean isGiornoFestivo(LocalDate day) {
+        if (day == null) {
+            return false;
+        }
+        int m = day.getMonthValue();
+        int d = day.getDayOfMonth();
+        boolean fisso = (m == 1 && d == 1) || (m == 1 && d == 6)
+                || (m == 4 && d == 25) || (m == 5 && d == 1)
+                || (m == 6 && d == 2) || (m == 8 && d == 15)
+                || (m == 11 && d == 1) || (m == 12 && d == 8)
+                || (m == 12 && d == 25) || (m == 12 && d == 26);
+        if (fisso) {
+            return true;
+        }
+        LocalDate pasqua = calcolaPasqua(day.getYear());
+        return day.equals(pasqua) || day.equals(pasqua.plusDays(1));
+    }
     
     // METODI PRIVATI
     
     /**
      * @brief Verifica la validità formale e la coerenza logica dei parametri di una prenotazione.
-     *
-     * @param idAula Codice identificativo dell'aula.
-     * @param emailDocente Indirizzo e-mail del docente.
-     * @param data Data della prenotazione.
-     * @param oraInizio Orario di inizio.
-     * @param oraFine Orario di fine.
-     * @param tipoAttivita Tipologia dell'attività.
-     * @param denominazione Denominazione dell'attività.
-     *
-     * @throws DatiNonValidiException Se uno dei parametri è nullo, vuoto o se oraFine non è successiva a oraInizio.
      */
     private void checkParametriInput(String idAula, String emailDocente, LocalDate data, LocalTime oraInizio, LocalTime oraFine, String tipoAttivita, String denominazione)
             throws DatiNonValidiException {
@@ -654,6 +676,27 @@ public class PrenotazioneService {
             }
         }
         return idInput;
+    }
+
+    /**
+     * @brief Calcola la data della domenica di Pasqua per l'anno specificato (algoritmo gregoriano).
+     */
+    private LocalDate calcolaPasqua(int anno) {
+        int a = anno % 19;
+        int b = anno / 100;
+        int c = anno % 100;
+        int d = b / 4;
+        int e = b % 4;
+        int f = (b + 8) / 25;
+        int n = (b - f + 1) / 3;
+        int h = (19 * a + b - d - n + 15) % 30;
+        int i = c / 4;
+        int k = c % 4;
+        int l = (32 + 2 * e + 2 * i - h - k) % 7;
+        int m = (a + 11 * h + 22 * l) / 451;
+        int giorno = ((h + l - 7 * m + 114) % 31) + 1;
+        int mese = (h + l - 7 * m + 114) / 31;
+        return LocalDate.of(anno, mese, giorno);
     }
     
 }
