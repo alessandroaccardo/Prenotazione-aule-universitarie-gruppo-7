@@ -63,6 +63,9 @@ public class LoginController implements Initializable {
 
     /**
      * @brief Inietta l'istanza del servizio applicativo OperatoreService.
+     * 
+     * @details Permette al controller di delegare la verifica delle credenziali senza accoppiarsi
+     * direttamente allo strato di persistenza.
      *
      * @param operatoreService Istanza del servizio di gestione della sessione utente.
      *
@@ -84,6 +87,9 @@ public class LoginController implements Initializable {
     /**
      * @brief Inizializza i componenti grafici della schermata di login e la gestione dei binding sugli input.
      *
+     * @details Nasconde l'etichetta di errore iniziale, vincola l'abilitazione del pulsante di accesso
+     * alla compilazione di entrambi i campi e registra i listener per la pulizia dinamica degli errori.
+     * 
      * @param location Percorso relativo delle risorse FXML.
      * @param resources Bundle di risorse localizzate.
      */
@@ -94,15 +100,9 @@ public class LoginController implements Initializable {
         errorLabel.setVisible(false);
         errorLabel.setManaged(false);
 
-        // FI1.2 / UC1 (2a): il pulsante Accedi è abilitato solo se username e password non sono vuoti
-        loginButton.disableProperty().bind(
-                Bindings.createBooleanBinding(
-                        () -> usernameField.getText() == null || usernameField.getText().trim().isEmpty()
-                           || passwordField.getText() == null || passwordField.getText().isEmpty(),
-                        usernameField.textProperty(),
-                        passwordField.textProperty()
-                )
-        );
+        // Il pulsante Accedi è abilitato solo se username e password non sono vuoti
+        loginButton.disableProperty().bind(Bindings.createBooleanBinding(() -> usernameField.getText() == null || usernameField.getText().trim().isEmpty()
+                || passwordField.getText() == null || passwordField.getText().isEmpty(), usernameField.textProperty(), passwordField.textProperty()));
 
         // Ripulisce l'errore visivo appena l'operatore modifica uno dei due campi
         usernameField.textProperty().addListener((obs, oldVal, newVal) -> hideLoginError());

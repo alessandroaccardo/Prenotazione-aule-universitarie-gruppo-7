@@ -3,14 +3,14 @@
  *
  * @brief Controller per la barra di navigazione fissa e il cambio delle viste principali.
  *
- * @details Gestisce il passaggio tra le schermate Docenti, Aule e Prenotazioni e la terminazione
- * della sessione tramite Logout.
+ * @details Gestisce il passaggio tra le schermate Docenti, Aule e Prenotazioni, l'evidenziazione
+ * della sezione attiva e la terminazione della sessione tramite Logout.
  *
  * @see com.github.alessandroaccardo.unihub.UniHubApp
  * @see com.github.alessandroaccardo.unihub.service.OperatoreService
- * @see com.github.alessandroaccardo.unihub.controller.DocentiController
- * @see com.github.alessandroaccardo.unihub.controller.AuleController
- * @see com.github.alessandroaccardo.unihub.controller.PrenotazioniController
+ * @see com.github.alessandroaccardo.unihub.controller.DocenteController
+ * @see com.github.alessandroaccardo.unihub.controller.AulaController
+ * @see com.github.alessandroaccardo.unihub.controller.PrenotazioneController
  * @see com.github.alessandroaccardo.unihub.controller.LoginController
  *
  * @author Alessandro Accardo, Francesca Catena, Francesco D'Amora
@@ -32,6 +32,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 
 /**
@@ -40,9 +41,21 @@ import javafx.scene.layout.StackPane;
  * @brief Gestore della barra di navigazione laterale post-login.
  */
 public class NavbarController implements Initializable {
-    private static final String DOCENTI_FXML = "/com/github/alessandroaccardo/unihub/view/Docenti.fxml";
-    private static final String AULE_FXML = "/com/github/alessandroaccardo/unihub/view/Aule.fxml";
-    private static final String PRENOTAZIONI_FXML = "/com/github/alessandroaccardo/unihub/view/Prenotazioni.fxml";
+    private static final String DOCENTE_FXML = "/com/github/alessandroaccardo/unihub/view/Docente.fxml";
+    private static final String AULA_FXML = "/com/github/alessandroaccardo/unihub/view/Aula.fxml";
+    private static final String PRENOTAZIONE_FXML = "/com/github/alessandroaccardo/unihub/view/Prenotazione.fxml";
+
+    private static final String ACTIVE_BUTTON_STYLE = "-fx-background-color: #eff6ff; -fx-background-radius: 10; -fx-border-color: #bfdbfe; -fx-border-radius: 10; -fx-text-fill: #1d4ed8; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 0 14 0 14; -fx-cursor: hand;";
+    private static final String INACTIVE_BUTTON_STYLE = "-fx-background-color: transparent; -fx-background-radius: 10; -fx-text-fill: #334155; -fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 0 14 0 14; -fx-cursor: hand;";
+
+    @FXML
+    private Button docentiButton;
+
+    @FXML
+    private Button auleButton;
+
+    @FXML
+    private Button prenotazioniButton;
 
     @FXML
     private StackPane contentArea;
@@ -83,8 +96,8 @@ public class NavbarController implements Initializable {
         this.prenotazioneService = prenotazioneService;
         this.strutturaService = strutturaService;
 
-        // UC1 / FI1.2: dopo il login l'operatore viene indirizzato alla schermata Docenti
-        loadView(DOCENTI_FXML);
+        // Dopo il login l'operatore viene indirizzato alla schermata Docenti
+        loadView(DOCENTE_FXML);
     }
 
     /**
@@ -99,6 +112,7 @@ public class NavbarController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         // Nessuna operazione dipendente dai servizi qui: i servizi arrivano subito dopo in initServices(...)
+        aggiornaStatoPulsanti(DOCENTE_FXML);
     }
 
     /*  -------------------- HANDLER --------------------  */
@@ -108,11 +122,11 @@ public class NavbarController implements Initializable {
      *
      * @param event L'evento di azione generato dalla pressione del bottone nella vista FXML.
      *
-     * @see com.github.alessandroaccardo.unihub.controller.DocentiController
+     * @see com.github.alessandroaccardo.unihub.controller.DocenteController
      */
     @FXML
     private void handleDocenti(ActionEvent event) {
-        loadView(DOCENTI_FXML);
+        loadView(DOCENTE_FXML);
     }
 
     /**
@@ -122,7 +136,7 @@ public class NavbarController implements Initializable {
      */
     @FXML
     private void handleAule(ActionEvent event) {
-        loadView(AULE_FXML);
+        loadView(AULA_FXML);
     }
 
     /**
@@ -132,7 +146,7 @@ public class NavbarController implements Initializable {
      */
     @FXML
     private void handlePrenotazioni(ActionEvent event) {
-        loadView(PRENOTAZIONI_FXML);
+        loadView(PRENOTAZIONE_FXML);
     }
 
     /**
@@ -174,17 +188,35 @@ public class NavbarController implements Initializable {
             Parent view = loader.load();
             Object controller = loader.getController();
 
-            if (controller instanceof DocentiController) {
-                ((DocentiController) controller).setServices(docenteService, prenotazioneService);
-            } else if (controller instanceof AuleController) {
-                ((AuleController) controller).setServices(aulaService, strutturaService, prenotazioneService);
-            } else if (controller instanceof PrenotazioniController) {
-                ((PrenotazioniController) controller).setServices(prenotazioneService, aulaService, docenteService, this);
+            if (controller instanceof DocenteController) {
+                ((DocenteController) controller).setServices(docenteService, prenotazioneService);
+            } else if (controller instanceof AulaController) {
+                ((AulaController) controller).setServices(aulaService, strutturaService, prenotazioneService);
+            } else if (controller instanceof PrenotazioneController) {
+                ((PrenotazioneController) controller).setServices(prenotazioneService, aulaService, docenteService, this);
             }
 
             contentArea.getChildren().setAll(view);
+            aggiornaStatoPulsanti(fxmlPath);
         } catch (IOException e) {
             mostraErroreNavigazione("Impossibile caricare la vista richiesta (" + fxmlPath + "):\n" + e.getMessage());
+        }
+    }
+
+    /**
+     * @brief Evidenzia il pulsante corrispondente alla sezione attiva e riporta gli altri allo stato inattivo.
+     *
+     * @param fxmlPath Percorso della vista attualmente caricata.
+     */
+    private void aggiornaStatoPulsanti(String fxmlPath) {
+        if (docentiButton != null) {
+            docentiButton.setStyle(DOCENTE_FXML.equals(fxmlPath) ? ACTIVE_BUTTON_STYLE : INACTIVE_BUTTON_STYLE);
+        }
+        if (auleButton != null) {
+            auleButton.setStyle(AULA_FXML.equals(fxmlPath) ? ACTIVE_BUTTON_STYLE : INACTIVE_BUTTON_STYLE);
+        }
+        if (prenotazioniButton != null) {
+            prenotazioniButton.setStyle(PRENOTAZIONE_FXML.equals(fxmlPath) ? ACTIVE_BUTTON_STYLE : INACTIVE_BUTTON_STYLE);
         }
     }
 
