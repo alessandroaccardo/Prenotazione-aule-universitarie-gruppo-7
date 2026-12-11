@@ -7,7 +7,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -95,11 +94,6 @@
 
       <TabPane fx:id="campusTabPane" tabClosingPolicy="UNAVAILABLE"
                style="-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1;">
-         <tabs>
-            <Tab fx:id="fiscianoTab" style="-fx-font-weight: bold; -fx-font-size: 12.5px; -fx-cursor: hand;" text="FISCIANO" />
-            <Tab fx:id="baronissiTab" style="-fx-font-weight: bold; -fx-font-size: 12.5px; -fx-cursor: hand;" text="BARONISSI" />
-            <Tab fx:id="avellinoTab" style="-fx-font-weight: bold; -fx-font-size: 12.5px; -fx-cursor: hand;" text="AVELLINO" />
-         </tabs>
       </TabPane>
 
       <TableView fx:id="auleDisponibiliTable" VBox.vgrow="ALWAYS"

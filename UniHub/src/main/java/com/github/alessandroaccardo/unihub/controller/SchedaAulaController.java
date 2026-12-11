@@ -192,6 +192,14 @@ public class SchedaAulaController {
                 controller.richiediChiusuraConConferma();
             });
             modalStage.showAndWait();
+            
+            if (controller.isChiusaPerRimozioneStruttura()) {
+                if (aulaController != null) {
+                    aulaController.refreshTable();
+                }
+                chiudiFinestra();
+                return;
+            }
 
             aggiornaSchedaDopoModifica();
             if (aulaController != null) {
@@ -203,7 +211,7 @@ public class SchedaAulaController {
     }
 
     /**
-     * @brief Richiede conferma bloccante ed elimina l'aula con cancellazione a cascata delle prenotazioni (FI3.20-FI3.23).
+     * @brief Richiede conferma bloccante ed elimina l'aula con cancellazione a cascata delle prenotazioni.
      *
      * @details Verifica preventivamente tramite PrenotazioneService l'eventuale presenza di prenotazioni
      * associate all'aula, mostra l'Alert di conferma e, in caso di conferma,

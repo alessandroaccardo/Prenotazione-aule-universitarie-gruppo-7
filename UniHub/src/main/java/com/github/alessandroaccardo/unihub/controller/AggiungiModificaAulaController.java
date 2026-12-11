@@ -130,6 +130,7 @@ public class AggiungiModificaAulaController {
     private Aula aulaDaModificare;                      // Riferimento all'aula esistente in modalità modifica; null in inserimento.
     private AulaController aulaController;              // Controller della vista principale per il refresh della tabella.
     private boolean isEditMode;                         // Flag di stato: true in modalità modifica, false in inserimento.
+    private boolean chiusaPerRimozioneStruttura;
 
     /*  -------------------- INIZIALIZZAZIONE --------------------  */
 
@@ -200,6 +201,7 @@ public class AggiungiModificaAulaController {
         this.aulaDaModificare = aulaDaModificare;
         this.aulaController = aulaController;
         this.isEditMode = (aulaDaModificare != null);
+        this.chiusaPerRimozioneStruttura = false;
 
         caricaCampus(null);
 
@@ -264,14 +266,18 @@ public class AggiungiModificaAulaController {
         if (!confermaRimozioneStruttura("Elimina Campus", "Campus")) {
             return;
         }
-
         try {
             rimuoviPrenotazioniPerStruttura(selezionato.getNome(), null, null);
             strutturaService.removeCampus(selezionato.getNome());
-            caricaCampus(null);
             if (aulaController != null) {
                 aulaController.refreshTable();
             }
+            if (isEditMode) {
+                this.chiusaPerRimozioneStruttura = true;
+                chiudiFinestra();
+                return;
+            }
+            caricaCampus(null);
         } catch (UniHubException e) {
             showErrorAlert("Errore rimozione Campus", e.getMessage());
         }
@@ -321,14 +327,18 @@ public class AggiungiModificaAulaController {
         if (!confermaRimozioneStruttura("Elimina Edificio", "Edificio")) {
             return;
         }
-
         try {
             rimuoviPrenotazioniPerStruttura(campus.getNome(), edificio.getNome(), null);
             strutturaService.removeEdificio(campus.getNome(), edificio.getNome());
-            caricaEdifici(campus.getNome(), null);
             if (aulaController != null) {
                 aulaController.refreshTable();
             }
+            if (isEditMode) {
+                this.chiusaPerRimozioneStruttura = true;
+                chiudiFinestra();
+                return;
+            }
+            caricaEdifici(campus.getNome(), null);
         } catch (UniHubException e) {
             showErrorAlert("Errore rimozione Edificio", e.getMessage());
         }
@@ -380,14 +390,18 @@ public class AggiungiModificaAulaController {
         if (!confermaRimozioneStruttura("Elimina Piano", "Piano")) {
             return;
         }
-
         try {
             rimuoviPrenotazioniPerStruttura(campus.getNome(), edificio.getNome(), piano.getNome());
             strutturaService.removePiano(campus.getNome(), edificio.getNome(), piano.getNome());
-            caricaPiani(campus.getNome(), edificio.getNome(), null);
             if (aulaController != null) {
                 aulaController.refreshTable();
             }
+            if (isEditMode) {
+                this.chiusaPerRimozioneStruttura = true;
+                chiudiFinestra();
+                return;
+            }
+            caricaPiani(campus.getNome(), edificio.getNome(), null);
         } catch (UniHubException e) {
             showErrorAlert("Errore rimozione Piano", e.getMessage());
         }
@@ -859,8 +873,7 @@ public class AggiungiModificaAulaController {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle(titolo);
         alert.setHeaderText(null);
-        alert.setContentText(
-                "Vuoi rimuovere questo " + tipoStruttura
+        alert.setContentText("Vuoi rimuovere questo " + tipoStruttura
                         + "? Questa azione comporterà l’eliminazione della struttura e di tutte quelle che dipendono da essa, incluse le aule e le prenotazioni ad esse associate."
         );
         if (confermaButton != null && confermaButton.getScene() != null) {
@@ -954,4 +967,15 @@ public class AggiungiModificaAulaController {
         Stage stage = (Stage) confermaButton.getScene().getWindow();
         stage.close();
     }
+    
+    /**
+     * @brief Indica se la finestra è stata chiusa automaticamente a seguito dell'eliminazione
+     *        di una struttura durante la modalità modifica.
+     *
+     * @return true se la chiusura è avvenuta per rimozione struttura in modifica; false altrimenti.
+     */
+    public boolean isChiusaPerRimozioneStruttura() {
+        return chiusaPerRimozioneStruttura;
+    }
+    
 }

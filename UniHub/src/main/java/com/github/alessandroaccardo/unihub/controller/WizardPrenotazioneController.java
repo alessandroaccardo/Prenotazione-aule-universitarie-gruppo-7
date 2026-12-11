@@ -4,37 +4,38 @@
  * @brief Controller JavaFX per la schermata di procedura guidata di prenotazione in due step.
  *
  * @details Coordina la navigazione interna della procedura guidata a tutto schermo:
- * Step 1 (SelezionaAulaPrenotazione.fxml): Selezione Aula disponibile per data, orario, capienza minima e strumentazioni richieste.
+ * Step 1 (SelezionaAulaPrenotazione.fxml): Selezione Aula disponibile per data, orario, capienza minima e strumentazioni richieste,
+ * con TabPane dei Campus popolata dinamicamente tramite StrutturaService.
  * Step 2 (SelezionaDocentePrenotazione.fxml): Selezione Docente libero, tipo attività, denominazione e gestione della ricorrenza periodica.
  *
  * @see com.github.alessandroaccardo.unihub.service.PrenotazioneService
  * @see com.github.alessandroaccardo.unihub.service.AulaService
  * @see com.github.alessandroaccardo.unihub.service.DocenteService
+ * @see com.github.alessandroaccardo.unihub.service.StrutturaService
  * @see com.github.alessandroaccardo.unihub.model.Aula
- * @see com.github.alessandroaccardo.unihub.model.Docente
  * @see com.github.alessandroaccardo.unihub.model.Prenotazione
  * @see com.github.alessandroaccardo.unihub.controller.NavbarController
  * @see com.github.alessandroaccardo.unihub.controller.PrenotazioneController
- *
- * @author Alessandro Accardo, Francesca Catena, Francesco D'Amora
  */
-
 package com.github.alessandroaccardo.unihub.controller;
 
 import com.github.alessandroaccardo.unihub.exception.PrenotazioneScadutaException;
 import com.github.alessandroaccardo.unihub.exception.UniHubException;
 import com.github.alessandroaccardo.unihub.model.Aula;
+import com.github.alessandroaccardo.unihub.model.Campus;
 import com.github.alessandroaccardo.unihub.model.Docente;
 import com.github.alessandroaccardo.unihub.model.Strumentazione;
 import com.github.alessandroaccardo.unihub.model.TipoAttivita;
 import com.github.alessandroaccardo.unihub.service.AulaService;
 import com.github.alessandroaccardo.unihub.service.DocenteService;
 import com.github.alessandroaccardo.unihub.service.PrenotazioneService;
+import com.github.alessandroaccardo.unihub.service.StrutturaService;
 import java.io.IOException;
 import java.net.URL;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -70,22 +71,14 @@ import javafx.scene.control.TextField;
  * @class WizardPrenotazioneController
  *
  * @brief Controller della schermata di creazione guidata delle prenotazioni.
- *
- * @details Gestisce l'avanzamento sequenziale della procedura di creazione guidata di una nuova prenotazione,
- * dividendo l'acquisizione dei dati in due fasi distinte e garantendo l'assenza di sovrapposizioni orarie.
  */
 public class WizardPrenotazioneController implements Initializable {
-
     private static final String PRENOTAZIONE_FXML = "/com/github/alessandroaccardo/unihub/view/Prenotazione.fxml";
     private static final String SELEZIONA_AULA_FXML = "/com/github/alessandroaccardo/unihub/view/SelezionaAulaPrenotazione.fxml";
     private static final String SELEZIONA_DOCENTE_FXML = "/com/github/alessandroaccardo/unihub/view/SelezionaDocentePrenotazione.fxml";
 
-    /*  -------------------- COMPONENTI COMUNI --------------------  */
-
     @FXML
     private Button backButton;
-
-    /*  -------------------- COMPONENTI STEP 1: SELEZIONE AULA --------------------  */
 
     @FXML
     private DatePicker dataPicker;
@@ -106,15 +99,6 @@ public class WizardPrenotazioneController implements Initializable {
     private TabPane campusTabPane;
 
     @FXML
-    private Tab fiscianoTab;
-
-    @FXML
-    private Tab baronissiTab;
-
-    @FXML
-    private Tab avellinoTab;
-
-    @FXML
     private TableView<Aula> auleDisponibiliTable;
 
     @FXML
@@ -128,8 +112,6 @@ public class WizardPrenotazioneController implements Initializable {
 
     @FXML
     private TableColumn<Aula, Number> capienzaColumn;
-
-    /*  -------------------- COMPONENTI STEP 2: SELEZIONE DOCENTE --------------------  */
 
     @FXML
     private TextField docenteSearchField;
@@ -161,33 +143,27 @@ public class WizardPrenotazioneController implements Initializable {
     @FXML
     private Button confermaButton;
 
-    /*  -------------------- COLLEGAMENTI CONDIVISI TRA STEP 1 E STEP 2 --------------------  */
-
     @FXML
     private TableColumn<Object, String> nomeColumn;
-
-    /*  -------------------- STATO DEL WIZARD E SERVIZI --------------------  */
 
     private PrenotazioneService prenotazioneService;
     private AulaService aulaService;
     private DocenteService docenteService;
+    private StrutturaService strutturaService;
     private NavbarController navbarController;
-
     private Aula aulaSelezionata;
     private Docente docenteSelezionato;
     private LocalDate dataPrenotazione;
     private LocalTime oraInizio;
     private LocalTime oraFine;
-
     private final Label emptyAuleLabel = new Label("Nessuna aula disponibile corrispondente ai criteri di ricerca");
-
-    /*  -------------------- INIZIALIZZAZIONE --------------------  */
 
     /**
      * @brief Inizializza il wizard iniettando i Servizi applicativi di dominio e il controller della shell principale.
      *
      * @details Imposta lo stato iniziale della procedura guidata sullo Step 1 ("Seleziona Aula"),
-     * applica i vincoli temporali di default (data odierna, orari consentiti 8:00 - 19:00) ed inietta i riferimenti ai servizi.
+     * sincronizza dinamicamente i tab dei Campus tramite StrutturaService, applica i vincoli temporali
+     * di default ed esegue il filtraggio iniziale delle aule disponibili.
      *
      * @param prenotazioneService Servizio applicativo di dominio per la gestione prenotazioni.
      * @param aulaService Servizio applicativo di dominio per la gestione delle aule.
@@ -199,18 +175,33 @@ public class WizardPrenotazioneController implements Initializable {
         this.aulaService = aulaService;
         this.docenteService = docenteService;
         this.navbarController = navbarController;
+        this.strutturaService = (navbarController != null) ? navbarController.getStrutturaService() : null;
 
         if (isStep1()) {
+            sincronizzaTabCampus();
             inizializzaValoriDefaultStep1();
             handleFilterAvailableAule();
         }
     }
 
+    /**
+     * @brief Inizializza i dati e i riferimenti necessari allo Step 2 del wizard.
+     *
+     * @param prenotazioneService Servizio applicativo per le prenotazioni
+     * @param aulaService Servizio applicativo per le aule
+     * @param docenteService Servizio applicativo per i docenti
+     * @param navbarController Controller della barra di navigazione principale
+     * @param aulaSelezionata Aula selezionata nello Step 1
+     * @param dataPrenotazione Data selezionata nello Step 1
+     * @param oraInizio Orario di inizio selezionato nello Step 1
+     * @param oraFine Orario di fine selezionato nello Step 1
+     */
     private void initStep2Data(PrenotazioneService prenotazioneService, AulaService aulaService, DocenteService docenteService, NavbarController navbarController, Aula aulaSelezionata, LocalDate dataPrenotazione, LocalTime oraInizio, LocalTime oraFine) {
         this.prenotazioneService = prenotazioneService;
         this.aulaService = aulaService;
         this.docenteService = docenteService;
         this.navbarController = navbarController;
+        this.strutturaService = (navbarController != null) ? navbarController.getStrutturaService() : null;
         this.aulaSelezionata = aulaSelezionata;
         this.dataPrenotazione = dataPrenotazione;
         this.oraInizio = oraInizio;
@@ -221,13 +212,18 @@ public class WizardPrenotazioneController implements Initializable {
         aggiornaStatoBottoneConferma();
     }
 
+    /**
+     * @brief Inizializza i componenti grafici dello Step 1 o dello Step 2 in base all'FXML caricato.
+     *
+     * @param location Percorso relativo delle risorse FXML.
+     * @param resources Bundle di risorse localizzate.
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         if (isStep1()) {
             configuraColonneTabellaAule();
             configuraFiltriStep1();
             configuraSelezioneRigaAula();
-
             emptyAuleLabel.setStyle("-fx-text-fill: #b91c1c; -fx-font-weight: bold; -fx-font-size: 13px;");
             auleDisponibiliTable.setPlaceholder(emptyAuleLabel);
         } else if (isStep2()) {
@@ -236,16 +232,29 @@ public class WizardPrenotazioneController implements Initializable {
         }
     }
 
+    /**
+     * @brief Verifica se il controller è associato alla vista dello Step 1.
+     *
+     * @return true se la tabella delle aule disponibili è presente; false altrimenti.
+     */
     private boolean isStep1() {
         return auleDisponibiliTable != null;
     }
 
+    /**
+     * @brief Verifica se il controller è associato alla vista dello Step 2.
+     *
+     * @return true se la tabella dei docenti disponibili è presente; false altrimenti.
+     */
     private boolean isStep2() {
         return docentiTable != null;
     }
 
-    /*  -------------------- HANDLER COMUNI (FXML) --------------------  */
-
+    /**
+     * @brief Gestisce il pulsante indietro in base allo step corrente del wizard.
+     *
+     * @param event Evento di azione generato dal pulsante indietro.
+     */
     @FXML
     private void handleBack(ActionEvent event) {
         if (isStep1()) {
@@ -255,19 +264,22 @@ public class WizardPrenotazioneController implements Initializable {
         }
     }
 
-    /*  ******************** STEP 1: SELEZIONE AULA ********************  */
-
+    /**
+     * @brief Richiama il filtraggio delle aule disponibili al variare dei controlli nello Step 1.
+     */
     @FXML
     private void handleFilter() {
         handleFilterAvailableAule();
     }
 
+    /**
+     * @brief Filtra reattivamente la tabella delle aule disponibili nello Step 1 del wizard.
+     */
     private void handleFilterAvailableAule() {
         if (prenotazioneService == null || !isStep1()) {
             return;
         }
 
-        // Validazione capienza minima
         int capienzaMinima = 0;
         String capienzaText = (capienzaMinimaField.getText() != null) ? capienzaMinimaField.getText().trim() : "";
         if (!capienzaText.isEmpty()) {
@@ -284,10 +296,16 @@ public class WizardPrenotazioneController implements Initializable {
         }
         ripristinaStileCapienzaValida();
 
+        String campusFiltro = getCampusSelezionato();
+        if (campusFiltro == null || campusFiltro.trim().isEmpty()) {
+            auleDisponibiliTable.getItems().clear();
+            emptyAuleLabel.setText("Nessun Campus presente nel sistema");
+            return;
+        }
+
         LocalDate data = dataPicker.getValue();
         LocalTime inizio = oraInizioComboBox.getValue();
         LocalTime fine = oraFineComboBox.getValue();
-
         if (data == null || inizio == null || fine == null) {
             auleDisponibiliTable.getItems().clear();
             emptyAuleLabel.setText("Seleziona data, ora di inizio e ora di fine per visualizzare le aule libere");
@@ -301,9 +319,6 @@ public class WizardPrenotazioneController implements Initializable {
                     data, inizio, fine, capienzaMinima, strumentazioniRichieste
             );
 
-            Tab tabSelezionato = campusTabPane.getSelectionModel().getSelectedItem();
-            String campusFiltro = (tabSelezionato != null) ? tabSelezionato.getText().trim() : "";
-
             List<Aula> auleFiltratePerCampus = auleLibere.stream()
                     .filter(a -> a.getCampus() != null && a.getCampus().getNome().equalsIgnoreCase(campusFiltro))
                     .collect(Collectors.toList());
@@ -316,6 +331,11 @@ public class WizardPrenotazioneController implements Initializable {
         }
     }
 
+    /**
+     * @brief Memorizza l'aula selezionata dall'operatore ed effettua il passaggio allo Step 2 del wizard.
+     *
+     * @param aula L'aula selezionata dalla TableView delle aule disponibili nello Step 1.
+     */
     private void handleSelectAula(Aula aula) {
         LocalDate data = dataPicker.getValue();
         LocalTime inizio = oraInizioComboBox.getValue();
@@ -351,23 +371,33 @@ public class WizardPrenotazioneController implements Initializable {
         }
     }
 
+    /**
+     * @brief Annulla la procedura guidata di prenotazione e ritorna all'agenda dipartimentale.
+     *
+     * @param event L'evento generato dalla pressione del pulsante indietro nello Step 1.
+     */
     private void handleAnnullaPrenotazione(ActionEvent event) {
         if (navbarController != null) {
             navbarController.loadView(PRENOTAZIONE_FXML);
         }
     }
 
-    /*  ******************** STEP 2: SELEZIONE DOCENTE E ATTIVITÀ ********************  */
-
+    /**
+     * @brief Richiama la ricerca dei docenti disponibili alla digitazione nella barra di ricerca.
+     */
     @FXML
     private void handleSearch() {
         handleSearchDocentiDisponibili();
     }
 
+    /**
+     * @brief Cerca e filtra i docenti non occupati nello Step 2 del wizard.
+     */
     private void handleSearchDocentiDisponibili() {
         if (prenotazioneService == null || !isStep2() || dataPrenotazione == null || oraInizio == null || oraFine == null) {
             return;
         }
+
         try {
             String testoRicerca = (docenteSearchField.getText() != null) ? docenteSearchField.getText().trim() : "";
             List<Docente> disponibili = prenotazioneService.findDocentiDisponibili(
@@ -381,21 +411,28 @@ public class WizardPrenotazioneController implements Initializable {
     /**
      * @brief Assegna il docente referente selezionato per la nuova prenotazione.
      *
-     * @details Memorizza il riferimento al docente selezionato dalla tabella dei docenti liberi nello Step 2.
-     *
      * @param docente Il docente selezionato dalla lista dei docenti disponibili.
-     *
      */
     private void handleSelectDocente(Docente docente) {
         this.docenteSelezionato = docente;
         aggiornaStatoBottoneConferma();
     }
 
+    /**
+     * @brief Handler FXML per la CheckBox di prenotazione ricorrente.
+     *
+     * @param event Evento generato dalla CheckBox della ricorrenza.
+     */
     @FXML
     private void handleRicorrenteToggle(ActionEvent event) {
         handleToggleRicorrenza(event);
     }
 
+    /**
+     * @brief Gestisce l'abilitazione della prenotazione ricorrente e notifica l'avviso di gestione delle sovrapposizioni.
+     *
+     * @param event L'evento generato dall'interazione con la CheckBox della ricorrenza.
+     */
     private void handleToggleRicorrenza(ActionEvent event) {
         boolean ricorrente = ricorrenteCheckBox.isSelected();
         dataTerminePicker.setDisable(!ricorrente);
@@ -417,9 +454,15 @@ public class WizardPrenotazioneController implements Initializable {
             dataTerminePicker.setValue(null);
             nascondiErroreDataTermine();
         }
+
         aggiornaStatoBottoneConferma();
     }
 
+    /**
+     * @brief Ritorna allo Step 1 del wizard ("Seleziona Aula") mantenendo invariati i parametri temporali impostati.
+     *
+     * @param event L'evento generato dalla pressione del pulsante "Indietro".
+     */
     private void handleBackToStep1(ActionEvent event) {
         try {
             URL fxmlUrl = getClass().getResource(SELEZIONA_AULA_FXML);
@@ -442,11 +485,21 @@ public class WizardPrenotazioneController implements Initializable {
         }
     }
 
+    /**
+     * @brief Handler FXML del pulsante di conferma della prenotazione.
+     *
+     * @param event Evento generato dal click su "CONFERMA".
+     */
     @FXML
     private void handleConferma(ActionEvent event) {
         handleConfermaPrenotazione(event);
     }
 
+    /**
+     * @brief Effettua la validazione finale dei dati e salva la nuova prenotazione o serie ricorrente.
+     *
+     * @param event L'evento generato dalla pressione del pulsante "CONFERMA".
+     */
     private void handleConfermaPrenotazione(ActionEvent event) {
         Docente docente = (docenteSelezionato != null) ? docenteSelezionato : docentiTable.getSelectionModel().getSelectedItem();
         TipoAttivita tipoAttivita = tipoAttivitaComboBox.getValue();
@@ -462,9 +515,13 @@ public class WizardPrenotazioneController implements Initializable {
                 if (!validaDataTermine()) {
                     return;
                 }
-                prenotazioneService.addPrenotazioneRicorrente(aulaSelezionata.getId(), docente.getEmail(), dataPrenotazione, dataTermine, oraInizio, oraFine, tipoAttivita.name(), nomeAttivita);
+                prenotazioneService.addPrenotazioneRicorrente(
+                        aulaSelezionata.getId(), docente.getEmail(), dataPrenotazione, dataTermine,
+                        oraInizio, oraFine, tipoAttivita.name(), nomeAttivita);
             } else {
-		prenotazioneService.addPrenotazioneSingola(aulaSelezionata.getId(), docente.getEmail(), dataPrenotazione, oraInizio, oraFine, tipoAttivita.name(), nomeAttivita);
+                prenotazioneService.addPrenotazioneSingola(
+                        aulaSelezionata.getId(), docente.getEmail(), dataPrenotazione,
+                        oraInizio, oraFine, tipoAttivita.name(), nomeAttivita);
             }
 
             if (navbarController != null) {
@@ -488,13 +545,25 @@ public class WizardPrenotazioneController implements Initializable {
         }
     }
 
-    /*  -------------------- METODI PRIVATI DI SUPPORTO STEP 1 --------------------  */
-
+    /**
+     * @brief Ripristina lo Step 1 con i parametri temporali selezionati prima del passaggio allo Step 2.
+     *
+     * @param prenotazioneService Servizio applicativo per le prenotazioni.
+     * @param aulaService Servizio applicativo per le aule.
+     * @param docenteService Servizio applicativo per i docenti.
+     * @param navbarController Controller della barra di navigazione principale.
+     * @param dataPrecedente Data impostata nello Step 1.
+     * @param inizioPrecedente Orario di inizio impostato nello Step 1.
+     * @param finePrecedente Orario di fine impostato nello Step 1.
+     */
     private void ripristinaStep1(PrenotazioneService prenotazioneService, AulaService aulaService, DocenteService docenteService, NavbarController navbarController, LocalDate dataPrecedente, LocalTime inizioPrecedente, LocalTime finePrecedente) {
         this.prenotazioneService = prenotazioneService;
         this.aulaService = aulaService;
         this.docenteService = docenteService;
         this.navbarController = navbarController;
+        this.strutturaService = (navbarController != null) ? navbarController.getStrutturaService() : null;
+
+        sincronizzaTabCampus();
 
         if (dataPrecedente != null && !dataPrecedente.isBefore(LocalDate.now())) {
             dataPicker.setValue(dataPrecedente);
@@ -511,6 +580,72 @@ public class WizardPrenotazioneController implements Initializable {
         handleFilterAvailableAule();
     }
 
+    /**
+     * @brief Sincronizza i Tab del TabPane con i Campus effettivamente registrati in StrutturaService.
+     *
+     * @details Se StrutturaService non contiene alcun Campus, svuota completamente campusTabPane.
+     */
+    private void sincronizzaTabCampus() {
+        if (strutturaService == null || campusTabPane == null) {
+            return;
+        }
+        try {
+            List<Campus> campusList = strutturaService.getTuttiCampus();
+            if (campusList.isEmpty()) {
+                campusTabPane.getTabs().clear();
+                return;
+            }
+
+            Tab tabSelezionato = campusTabPane.getSelectionModel().getSelectedItem();
+            String nomeSelezionato = (tabSelezionato != null && tabSelezionato.getUserData() instanceof String)
+                    ? (String) tabSelezionato.getUserData()
+                    : ((tabSelezionato != null) ? tabSelezionato.getText() : null);
+
+            List<Tab> nuoviTab = new ArrayList<>();
+            Tab tabDaSelezionare = null;
+
+            for (Campus c : campusList) {
+                Tab tab = new Tab(c.getNome().toUpperCase());
+                tab.setUserData(c.getNome());
+                nuoviTab.add(tab);
+                if (nomeSelezionato != null && c.getNome().equalsIgnoreCase(nomeSelezionato)) {
+                    tabDaSelezionare = tab;
+                }
+            }
+
+            campusTabPane.getTabs().setAll(nuoviTab);
+            if (tabDaSelezionare != null) {
+                campusTabPane.getSelectionModel().select(tabDaSelezionare);
+            } else if (!nuoviTab.isEmpty()) {
+                campusTabPane.getSelectionModel().selectFirst();
+            }
+        } catch (UniHubException e) {
+            showErrorAlert("Errore caricamento strutture", e.getMessage());
+        }
+    }
+
+    /**
+     * @brief Restituisce il nome del Campus corrispondente al Tab correntemente selezionato.
+     *
+     * @return Nome del Campus selezionato, oppure null se la TabPane è vuota o nessun Tab è selezionato.
+     */
+    private String getCampusSelezionato() {
+        if (campusTabPane == null || campusTabPane.getTabs().isEmpty()) {
+            return null;
+        }
+        Tab selected = campusTabPane.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            return null;
+        }
+        if (selected.getUserData() instanceof String) {
+            return (String) selected.getUserData();
+        }
+        return selected.getText();
+    }
+
+    /**
+     * @brief Configura il binding delle colonne della tabella delle aule disponibili.
+     */
     @SuppressWarnings("unchecked")
     private void configuraColonneTabellaAule() {
         idColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getId()));
@@ -523,6 +658,9 @@ public class WizardPrenotazioneController implements Initializable {
         capienzaColumn.setCellValueFactory(cell -> new SimpleIntegerProperty(cell.getValue().getCapienza()));
     }
 
+    /**
+     * @brief Configura i filtri temporali, le strumentazioni e il listener sui tab dei Campus dello Step 1.
+     */
     private void configuraFiltriStep1() {
         dataPicker.setDayCellFactory(picker -> new DateCell() {
             @Override
@@ -575,9 +713,19 @@ public class WizardPrenotazioneController implements Initializable {
             strumentazioniMenuButton.getItems().add(item);
         }
 
-        campusTabPane.getSelectionModel().selectedItemProperty().addListener((obs, oldTab, newTab) -> handleFilterAvailableAule());
+        if (campusTabPane != null) {
+            campusTabPane.getTabs().clear();
+            campusTabPane.getSelectionModel().selectedItemProperty().addListener((obs, oldTab, newTab) -> {
+                if (prenotazioneService != null && newTab != null) {
+                    handleFilterAvailableAule();
+                }
+            });
+        }
     }
 
+    /**
+     * @brief Imposta i valori temporali predefiniti validi all'avvio dello Step 1.
+     */
     private void inizializzaValoriDefaultStep1() {
         LocalDate oggi = LocalDate.now();
         while (oggi.getDayOfWeek() == DayOfWeek.SUNDAY
@@ -591,6 +739,11 @@ public class WizardPrenotazioneController implements Initializable {
         }
     }
 
+    /**
+     * @brief Aggiorna gli orari di inizio selezionabili in funzione della data scelta.
+     *
+     * @param dataSelezionata Data selezionata nel DatePicker.
+     */
     private void aggiornaOrariInizioDisponibili(LocalDate dataSelezionata) {
         LocalTime precedente = oraInizioComboBox.getValue();
         oraInizioComboBox.getItems().clear();
@@ -618,6 +771,11 @@ public class WizardPrenotazioneController implements Initializable {
         }
     }
 
+    /**
+     * @brief Raccoglie l'insieme delle strumentazioni selezionate nel MenuButton.
+     *
+     * @return Insieme delle costanti Strumentazione selezionate.
+     */
     private Set<Strumentazione> getStrumentazioniSelezionate() {
         Set<Strumentazione> selezionate = EnumSet.noneOf(Strumentazione.class);
         strumentazioniMenuButton.getItems().forEach(menuItem -> {
@@ -630,7 +788,10 @@ public class WizardPrenotazioneController implements Initializable {
         });
         return selezionate;
     }
-
+    
+    /**
+     * @brief Configura la RowFactory della tabella aule per avanzare allo Step 2 al click su una riga.
+     */
     private void configuraSelezioneRigaAula() {
         auleDisponibiliTable.setRowFactory(tv -> {
             TableRow<Aula> row = new TableRow<>();
@@ -643,18 +804,25 @@ public class WizardPrenotazioneController implements Initializable {
         });
     }
 
+    /**
+     * @brief Evidenzia l'errore di capienza minima non valida e svuota la tabella aule.
+     */
     private void segnalaCapienzaNonValida() {
         capienzaMinimaField.setStyle("-fx-background-color: #fef2f2; -fx-background-radius: 10; -fx-border-color: #dc2626; -fx-border-radius: 10; -fx-border-width: 1.5; -fx-padding: 0 12 0 12; -fx-text-fill: #b91c1c; -fx-font-size: 13px;");
         auleDisponibiliTable.getItems().clear();
         emptyAuleLabel.setText("Capienza non valida");
     }
 
+    /**
+     * @brief Ripristina lo stile predefinito del campo capienza minima.
+     */
     private void ripristinaStileCapienzaValida() {
         capienzaMinimaField.setStyle("-fx-background-color: #f8fafc; -fx-background-radius: 10; -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1; -fx-padding: 0 12 0 12; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-font-size: 13px;");
     }
 
-    /*  -------------------- METODI PRIVATI DI SUPPORTO STEP 2 --------------------  */
-
+    /**
+     * @brief Configura il binding delle colonne della tabella dei docenti disponibili nello Step 2.
+     */
     @SuppressWarnings("unchecked")
     private void configuraColonneTabellaDocenti() {
         cognomeColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getCognome()));
@@ -663,6 +831,9 @@ public class WizardPrenotazioneController implements Initializable {
         emailColumn.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getEmail()));
     }
 
+    /**
+     * @brief Configura i controlli e i listener di validazione dello Step 2.
+     */
     private void configuraControlliStep2() {
         Label emptyDocentiLabel = new Label("Nessun docente corrispondente ai criteri di ricerca");
         emptyDocentiLabel.setStyle("-fx-text-fill: #b91c1c; -fx-font-weight: bold; -fx-font-size: 13px;");
@@ -679,6 +850,9 @@ public class WizardPrenotazioneController implements Initializable {
         });
     }
 
+    /**
+     * @brief Configura i vincoli sulle date selezionabili nel DatePicker di fine ricorrenza.
+     */
     private void configuraDatePickerTermine() {
         dataTerminePicker.setDayCellFactory(picker -> new DateCell() {
             @Override
@@ -699,6 +873,11 @@ public class WizardPrenotazioneController implements Initializable {
         });
     }
 
+    /**
+     * @brief Verifica la validità della data di termine per una prenotazione ricorrente.
+     *
+     * @return true se la data è valida o la ricorrenza non è attiva; false altrimenti.
+     */
     private boolean validaDataTermine() {
         if (!ricorrenteCheckBox.isSelected()) {
             nascondiErroreDataTermine();
@@ -714,11 +893,17 @@ public class WizardPrenotazioneController implements Initializable {
         return true;
     }
 
+    /**
+     * @brief Nasconde la label di errore della data di termine ricorrenza.
+     */
     private void nascondiErroreDataTermine() {
         dataTermineErrorLabel.setVisible(false);
         dataTermineErrorLabel.setManaged(false);
     }
 
+    /**
+     * @brief Aggiorna lo stato di abilitazione del pulsante di conferma nello Step 2.
+     */
     private void aggiornaStatoBottoneConferma() {
         boolean docenteScelto = docentiTable.getSelectionModel().getSelectedItem() != null;
         boolean tipoScelto = tipoAttivitaComboBox.getValue() != null;
@@ -730,6 +915,12 @@ public class WizardPrenotazioneController implements Initializable {
         confermaButton.setDisable(!(docenteScelto && tipoScelto && nomeValido && ricorrenzaValida));
     }
 
+    /**
+     * @brief Mostra una finestra di dialogo bloccante di errore.
+     *
+     * @param header Intestazione sintetica dell'errore.
+     * @param message Messaggio descrittivo dell'anomalia.
+     */
     private void showErrorAlert(String header, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Prenotazione");

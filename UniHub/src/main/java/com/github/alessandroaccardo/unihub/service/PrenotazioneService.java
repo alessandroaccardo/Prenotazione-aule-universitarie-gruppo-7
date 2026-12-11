@@ -414,7 +414,7 @@ public class PrenotazioneService {
      * @param data Data della richiesta.
      * @param oraInizio Orario di inizio richiesto.
      * @param oraFine Orario di termine richiesto.
-     * @param testoRicerca Filtro testuale su nome, cognome o e-mail (opzionale, null o vuoto per ignorare).
+     * @param testoRicerca Filtro testuale su cognome o e-mail (opzionale, null o vuoto per ignorare).
      *
      * @return Lista dei docenti disponibili nella fascia oraria specificata.
      */
@@ -429,10 +429,9 @@ public class PrenotazioneService {
 
         for (Docente d : docenteDao.findAll()) {
             if (filtro != null) {
-                boolean matchNome = d.getNome() != null && d.getNome().toLowerCase().contains(filtro);
                 boolean matchCognome = d.getCognome() != null && d.getCognome().toLowerCase().contains(filtro);
                 boolean matchEmail = d.getEmail() != null && d.getEmail().toLowerCase().contains(filtro);
-                if (!matchNome && !matchCognome && !matchEmail) {
+                if (!matchCognome && !matchEmail) {
                     continue;
                 }
             }

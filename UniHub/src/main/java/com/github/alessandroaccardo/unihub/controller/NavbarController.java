@@ -41,6 +41,7 @@ import javafx.scene.layout.StackPane;
  * @brief Gestore della barra di navigazione laterale post-login.
  */
 public class NavbarController implements Initializable {
+
     private static final String DOCENTE_FXML = "/com/github/alessandroaccardo/unihub/view/Docente.fxml";
     private static final String AULA_FXML = "/com/github/alessandroaccardo/unihub/view/Aula.fxml";
     private static final String PRENOTAZIONE_FXML = "/com/github/alessandroaccardo/unihub/view/Prenotazione.fxml";
@@ -66,8 +67,6 @@ public class NavbarController implements Initializable {
     private PrenotazioneService prenotazioneService;
     private StrutturaService strutturaService;
     private UniHubApp mainApp;
-
-    /*  -------------------- INIZIALIZZAZIONE --------------------  */
 
     /**
      * @brief Inietta il riferimento all'applicazione principale per gestire il ritorno al Login al Logout.
@@ -96,8 +95,16 @@ public class NavbarController implements Initializable {
         this.prenotazioneService = prenotazioneService;
         this.strutturaService = strutturaService;
 
-        // Dopo il login l'operatore viene indirizzato alla schermata Docenti
         loadView(DOCENTE_FXML);
+    }
+
+    /**
+     * @brief Restituisce l'istanza condivisa di StrutturaService.
+     *
+     * @return Il servizio applicativo per la gestione delle strutture.
+     */
+    public StrutturaService getStrutturaService() {
+        return strutturaService;
     }
 
     /**
@@ -111,11 +118,8 @@ public class NavbarController implements Initializable {
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Nessuna operazione dipendente dai servizi qui: i servizi arrivano subito dopo in initServices(...)
         aggiornaStatoPulsanti(DOCENTE_FXML);
     }
-
-    /*  -------------------- HANDLER --------------------  */
 
     /**
      * @brief Mostra la schermata di gestione dell'anagrafica Docenti.
@@ -170,8 +174,6 @@ public class NavbarController implements Initializable {
         }
     }
 
-    /*  -------------------- CARICAMENTO VISTA SELEZIONATA --------------------  */
-
     /**
      * @brief Carica dinamicamente la vista FXML selezionata nell'area centrale e inietta i servizi di dominio al controller figlio.
      *
@@ -202,7 +204,7 @@ public class NavbarController implements Initializable {
             mostraErroreNavigazione("Impossibile caricare la vista richiesta (" + fxmlPath + "):\n" + e.getMessage());
         }
     }
-    
+
     /**
      * @brief Sostituisce direttamente la vista corrente nell'area centrale della shell.
      *
