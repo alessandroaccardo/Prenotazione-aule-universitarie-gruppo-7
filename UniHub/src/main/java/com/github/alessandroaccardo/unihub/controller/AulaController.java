@@ -66,7 +66,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 /**
- * lass AulaController
+ * @class AulaController
  *
  * @brief Controller della vista principale dell'anagrafica Aule.
  */
