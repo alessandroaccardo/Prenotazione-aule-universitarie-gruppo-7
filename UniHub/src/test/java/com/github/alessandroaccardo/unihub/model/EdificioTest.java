@@ -15,6 +15,8 @@
  *
  * @see com.github.alessandroaccardo.unihub.model.Edificio
  * @see com.github.alessandroaccardo.unihub.model.Piano
+ * 
+ * @author Alessandro Accardo
  */
 package com.github.alessandroaccardo.unihub.model;
 

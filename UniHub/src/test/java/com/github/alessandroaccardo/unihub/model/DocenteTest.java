@@ -14,6 +14,8 @@
  * - Uguaglianza logica e rappresentazione testuale (equals, hashCode, toString).
  *
  * @see com.github.alessandroaccardo.unihub.model.Docente
+ * 
+ * @author Alessandro Accardo
  */
 package com.github.alessandroaccardo.unihub.model;
 

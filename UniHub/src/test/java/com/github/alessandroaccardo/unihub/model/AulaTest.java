@@ -11,6 +11,8 @@
  * - Verifica del contratto di immutabilità della vista restituita da getStrumentazioni().
  *
  * @see com.github.alessandroaccardo.unihub.model.Aula
+ * 
+ * @author Alessandro Accardo
  */
 package com.github.alessandroaccardo.unihub.model;
 

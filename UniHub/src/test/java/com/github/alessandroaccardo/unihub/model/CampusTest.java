@@ -14,7 +14,9 @@
  *
  * @see com.github.alessandroaccardo.unihub.model.Campus
  * @see com.github.alessandroaccardo.unihub.model.Edificio
- */
+ * 
+ * @author Alessandro Accardo
+ */ 
 package com.github.alessandroaccardo.unihub.model;
 
 import java.util.List;
