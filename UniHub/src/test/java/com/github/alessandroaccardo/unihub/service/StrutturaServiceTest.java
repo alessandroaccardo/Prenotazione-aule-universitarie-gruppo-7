@@ -17,6 +17,8 @@
  * @see com.github.alessandroaccardo.unihub.service.StrutturaService
  * @see com.github.alessandroaccardo.unihub.service.AulaService
  * @see com.github.alessandroaccardo.unihub.persistence.Dao
+ * 
+ * @author Francesco D'Amora
  */
 package com.github.alessandroaccardo.unihub.service;
 
