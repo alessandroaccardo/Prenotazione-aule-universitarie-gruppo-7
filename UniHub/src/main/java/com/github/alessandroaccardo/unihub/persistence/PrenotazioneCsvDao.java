@@ -42,7 +42,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     private static final String DEFAULT_PATH = "prenotazioni.csv";
     private final String filePath;
     
-    private static final String CSV_HEADER = "id;idAula;nomeAula;campus;edificio;piano;capienza;agibile;emailDocente;nomeDocente;cognomeDocente;tipoAttivita;nomeAttivita;data;oraInizio;oraFine;ricorrente;dataFineRicorrenza";
+    private static final String CSV_HEADER = "id;idAula;nomeAula;campus;edificio;piano;capienza;agibile;" + "emailDocente;nomeDocente;cognomeDocente;dipartimentoDocente;" + "tipoAttivita;nomeAttivita;data;oraInizio;oraFine;ricorrente;dataFineRicorrenza";
     private static final char SEPARATORE = ';';
 
     /*  -------------------- COSTRUTTORI --------------------  */
@@ -206,14 +206,14 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws PersistenceException In caso di errore di lettura o parsing.
      */
     private List<Prenotazione> loadListFromCsv() {
-      Path path = java.nio.file.Paths.get(filePath);
+        Path path = Paths.get(filePath);
         if (!Files.exists(path)) {
             createCsv();
             return new ArrayList<>();
         }
 
         List<Prenotazione> lista = new ArrayList<>();
-        try (BufferedReader reader = Files.newBufferedReader(path,StandardCharsets.UTF_8)) {
+        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
             String line;
             boolean firstLine = true;
             int lineaCurr = 0;
@@ -231,7 +231,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
                 }
 
                 List<String> col = parseCsvLine(line);
-                if (col.size() != 18) {
+                if (col.size() != 19) {
                     throw new PersistenceException("Formato CSV non valido alla riga " + lineaCurr + " in " + filePath);
                 }
 
@@ -247,17 +247,22 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
                         Boolean.parseBoolean(col.get(7).trim())
                 );
                 Docente docente = new Docente(
-                        col.get(9),
-                        col.get(10),
-                        col.get(8)
+                        col.get(9),    // nomeDocente
+                        col.get(10),   // cognomeDocente
+                        col.get(8),    // emailDocente
+                        col.get(11),   // dipartimentoDocente
+                        "",            // descrizione (non presente in prenotazioni.csv)
+                        ""             // fotoPath (non presente in prenotazioni.csv)
                 );
-                TipoAttivita tipo = parseTipoAttivita(col.get(11));
-                String nomeAttivita = col.get(12);
-                LocalDate data = LocalDate.parse(col.get(13).trim());
-                LocalTime oraInizio = LocalTime.parse(col.get(14).trim());
-                LocalTime oraFine = LocalTime.parse(col.get(15).trim());
-                boolean ricorrente = Boolean.parseBoolean(col.get(16).trim());
-                LocalDate dataFineRicorrenza = col.get(17).trim().isEmpty() ? null : java.time.LocalDate.parse(col.get(17).trim());
+                TipoAttivita tipo = parseTipoAttivita(col.get(12));
+                String nomeAttivita = col.get(13);
+                LocalDate data = LocalDate.parse(col.get(14).trim());
+                LocalTime oraInizio = LocalTime.parse(col.get(15).trim());
+                LocalTime oraFine = LocalTime.parse(col.get(16).trim());
+                boolean ricorrente = Boolean.parseBoolean(col.get(17).trim());
+                LocalDate dataFineRicorrenza = col.get(18).trim().isEmpty()
+                        ? null
+                        : LocalDate.parse(col.get(18).trim());
 
                 lista.add(new Prenotazione(aula, docente, tipo, nomeAttivita, id, data, oraInizio, oraFine, ricorrente, dataFineRicorrenza));
             }
@@ -277,7 +282,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
      * @throws PersistenceException In caso di errore di scrittura su file.
      */
     private void saveListToCsv(List<Prenotazione> lista) {
-       Path path = Paths.get(filePath);
+        Path path = Paths.get(filePath);
         try (BufferedWriter writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
             writer.write(CSV_HEADER);
             writer.newLine();
@@ -295,6 +300,7 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
                         + escapeCsv(d.getEmail()) + SEPARATORE
                         + escapeCsv(d.getNome()) + SEPARATORE
                         + escapeCsv(d.getCognome()) + SEPARATORE
+                        + escapeCsv(d.getDipartimento()) + SEPARATORE
                         + escapeCsv(formatTipoAttivita(p.getTipoAttivita())) + SEPARATORE
                         + escapeCsv(p.getNomeAttivita()) + SEPARATORE
                         + p.getData().toString() + SEPARATORE

@@ -213,6 +213,8 @@ public class DocenteCsvDao implements Dao<Docente, String> {
             String line;
             boolean firstLine = true;
             int currLine = 0;
+            StringBuilder recordBuffer = new StringBuilder();
+            boolean inQuotes = false;
 
             while ((line = reader.readLine()) != null) {
                 currLine++;
@@ -222,17 +224,42 @@ public class DocenteCsvDao implements Dao<Docente, String> {
                         continue;
                     }
                 }
-                if (line.trim().isEmpty()) {
+                if (!inQuotes && line.trim().isEmpty()) {
                     continue;
                 }
 
-                List<String> colonne = parseCsvLine(line);
+                if (recordBuffer.length() > 0) {
+                    recordBuffer.append('\n');
+                }
+                recordBuffer.append(line);
+
+                for (int i = 0; i < line.length(); i++) {
+                    if (line.charAt(i) == '"') {
+                        if (inQuotes && i + 1 < line.length() && line.charAt(i + 1) == '"') {
+                            i++;
+                        } else {
+                            inQuotes = !inQuotes;
+                        }
+                    }
+                }
+
+                if (inQuotes) {
+                    continue;
+                }
+
+                List<String> colonne = parseCsvLine(recordBuffer.toString());
+                recordBuffer.setLength(0);
+
                 if (colonne.size() != 6) {
                     throw new PersistenceException("Formato CSV non valido alla riga " + currLine + " in " + filePath + ": attese 6 colonne.");
                 }
 
                 Docente docente = new Docente(colonne.get(0), colonne.get(1), colonne.get(2), colonne.get(3), colonne.get(4), colonne.get(5));
                 lista.add(docente);
+            }
+
+            if (inQuotes) {
+                throw new PersistenceException("Riga CSV malformata (virgolette non chiuse) in " + filePath + ".");
             }
         } catch (IOException e) {
             throw new PersistenceException("Errore durante la lettura del file docenti: " + filePath, e);
@@ -241,7 +268,7 @@ public class DocenteCsvDao implements Dao<Docente, String> {
         } catch (UniHubException e) {
             throw new PersistenceException("Dati corrotti nel file docenti: " + e.getMessage(), e);
         }
-        
+
         return lista;
     }
 
