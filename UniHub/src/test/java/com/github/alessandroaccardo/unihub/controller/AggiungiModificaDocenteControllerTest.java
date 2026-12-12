@@ -3,7 +3,7 @@
  *
  * @brief Suite di unit test Black-Box per il controller JavaFX AggiungiModificaDocenteController.
  *
- * @details Verifica il comportamento pubblico di AggiungiModificaDocenteController su JDK 8 / JavaFX 8
+ * @details Verifica il comportamento pubblico di AggiungiModificaDocenteController
  * caricando il layout FXML reale tramite FXMLLoader (senza aprire alcuno Stage visibile) e isolando
  * DocenteService tramite uno stub in memoria dell'interfaccia Dao:
  * - initData(DocenteService, Docente, DocenteController):
@@ -14,11 +14,13 @@
  *      dei campi (incluso stripping di "@unisa.it" dal prefisso e-mail ed estrazione del nome file
  *      dal percorso foto), campo e-mail disabilitato e pulsante salvataggio abilitato.
  *   3) Boundary: docenteService == null -> pulsante conferma disabilitato in sicurezza.
- * - richiediChiusuraConConferma(): annotato con @Disabled in quanto mostra un Alert.showAndWait()
+ * - richiediChiusuraConConferma(): annotato con Disabled in quanto mostra un Alert.showAndWait()
  *   bloccante che richiederebbe interazione manuale dell'utente (verificato nei test di sistema).
  *
  * @see com.github.alessandroaccardo.unihub.controller.AggiungiModificaDocenteController
  * @see com.github.alessandroaccardo.unihub.service.DocenteService
+ * 
+ * @author Alessandro Accardo
  */
 package com.github.alessandroaccardo.unihub.controller;
 
@@ -55,7 +57,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * @class AggiungiModificaDocenteControllerTest
  *
- * @brief Classe di test JUnit 5 per AggiungiModificaDocenteController (JDK 8 / JavaFX 8).
+ * @brief Classe di test JUnit 5 per AggiungiModificaDocenteController.
  */
 public class AggiungiModificaDocenteControllerTest {
 

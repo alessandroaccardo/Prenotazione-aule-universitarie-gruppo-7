@@ -79,11 +79,11 @@ public class AggiungiModificaDocenteController {
     @FXML
     private Button confermaButton; // Pulsante per la conferma dell'inserimento ("CONFERMA") o della modifica ("SALVA").
 
-    private Docente docenteDaModificare; // Riferimento al docente esistente in modalità modifica; null in inserimento.
-    private DocenteService docenteService; // Servizio applicativo di dominio per validazione e persistenza docenti.
-    private DocenteController docenteController; // Controller della vista principale per il refresh della tabella.
-    private boolean isEditMode; // Flag di stato: true in modalità modifica, false in modalità inserimento.
-    private String selectedFotoPath = ""; // Percorso assoluto dell'immagine profilo selezionata o preesistente.
+    private Docente docenteDaModificare;            // Riferimento al docente esistente in modalità modifica; null in inserimento.
+    private DocenteService docenteService;          // Servizio applicativo di dominio per validazione e persistenza docenti.
+    private DocenteController docenteController;    // Controller della vista principale per il refresh della tabella.
+    private boolean isEditMode;                     // Flag di stato: true in modalità modifica, false in modalità inserimento.
+    private String selectedFotoPath = "";           // Percorso assoluto dell'immagine profilo selezionata o preesistente.
 
     /*  -------------------- INIZIALIZZAZIONE --------------------  */
 

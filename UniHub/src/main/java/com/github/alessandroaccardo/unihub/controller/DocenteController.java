@@ -75,8 +75,8 @@ public class DocenteController implements Initializable {
     @FXML
     private TableColumn<Docente, String> emailColumn; // Colonna della tabella associata all'e-mail istituzionale.
 
-    private DocenteService docenteService; // Servizio applicativo di dominio per la gestione dei docenti.
-    private PrenotazioneService prenotazioneService; // Servizio applicativo di dominio per la gestione delle prenotazioni.
+    private DocenteService docenteService;              // Servizio applicativo di dominio per la gestione dei docenti.
+    private PrenotazioneService prenotazioneService;    // Servizio applicativo di dominio per la gestione delle prenotazioni.
 
     /*  -------------------- INIZIALIZZAZIONE --------------------  */
 

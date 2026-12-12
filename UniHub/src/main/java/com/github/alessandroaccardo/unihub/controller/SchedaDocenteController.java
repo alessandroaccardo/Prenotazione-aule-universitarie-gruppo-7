@@ -74,10 +74,10 @@ public class SchedaDocenteController {
     @FXML
     private Button modificaButton; // Pulsante per aprire il form di modifica anagrafica.
 
-    private Docente docenteSelezionato; // Riferimento al docente attualmente visualizzato nella scheda.
-    private DocenteService docenteService; // Servizio applicativo per la gestione dell'anagrafica docenti.
-    private PrenotazioneService prenotazioneService; // Servizio applicativo per la gestione delle prenotazioni.
-    private DocenteController docentiController; // Controller della vista principale per il refresh della tabella.
+    private Docente docenteSelezionato;                 // Riferimento al docente attualmente visualizzato nella scheda.
+    private DocenteService docenteService;              // Servizio applicativo per la gestione dell'anagrafica docenti.
+    private PrenotazioneService prenotazioneService;    // Servizio applicativo per la gestione delle prenotazioni.
+    private DocenteController docentiController;        // Controller della vista principale per il refresh della tabella.
 
     /*  -------------------- INIZIALIZZAZIONE --------------------  */
 
