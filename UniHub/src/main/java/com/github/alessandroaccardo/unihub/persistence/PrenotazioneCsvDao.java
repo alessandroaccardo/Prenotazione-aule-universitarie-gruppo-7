@@ -42,7 +42,9 @@ public class PrenotazioneCsvDao implements Dao<Prenotazione, String> {
     private static final String DEFAULT_PATH = "prenotazioni.csv";
     private final String filePath;
     
-    private static final String CSV_HEADER = "id;idAula;nomeAula;campus;edificio;piano;capienza;agibile;" + "emailDocente;nomeDocente;cognomeDocente;dipartimentoDocente;" + "tipoAttivita;nomeAttivita;data;oraInizio;oraFine;ricorrente;dataFineRicorrenza";
+    private static final String CSV_HEADER = "id;idAula;nomeAula;campus;edificio;piano;capienza;agibile;"
+            + "emailDocente;nomeDocente;cognomeDocente;dipartimentoDocente;"
+            + "tipoAttivita;nomeAttivita;data;oraInizio;oraFine;ricorrente;dataFineRicorrenza";
     private static final char SEPARATORE = ';';
 
     /*  -------------------- COSTRUTTORI --------------------  */
