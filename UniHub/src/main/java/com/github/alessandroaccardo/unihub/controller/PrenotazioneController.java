@@ -202,16 +202,6 @@ public class PrenotazioneController implements Initializable {
     }
 
     @FXML
-    private void handleResetFiltriAgenda() {
-        aulaSearchField.clear();
-        docenteSearchField.clear();
-        dataFilterPicker.setValue(null);
-        oraInizioFilterComboBox.setValue(null);
-        oraFineFilterComboBox.setValue(null);
-        refreshTable();
-    }
-
-    @FXML
     private void handleAddPrenotazione(ActionEvent event) {
         try {
             URL fxmlUrl = getClass().getResource(SELEZIONA_AULA_FXML);
