@@ -16,19 +16,19 @@ package com.github.alessandroaccardo.unihub.model;
 
 import com.github.alessandroaccardo.unihub.exception.CaratteriNonValidiException;
 import com.github.alessandroaccardo.unihub.exception.FormatoEmailNonValidoException;
-import java.io.Serializable;
 import java.util.Objects;
 
 /**
  * @class Docente
- * 
+ *
  * @brief Entità che rappresenta un docente registrato nel sistema UniHub.
- * 
- * @details Garantisce che l'indirizzo e-mail istituzionale funga da chiave primaria immutabile
- * e implementa Comparable<Docente> per l'ordinamento alfabetico predefinito
- * per cognome e nome. Implementa Serializable per la persistenza su file locale.
+ *
+ * @details Garantisce che l'indirizzo e-mail istituzionale (@unisa.it) funga da chiave
+ * primaria immutabile (normalizzata in minuscolo) su cui si basano equals() e hashCode()
+ * in modalità case-insensitive. Esegue la validazione sintattica dei campi obbligatori
+ * (nome, cognome, e-mail) e normalizza a stringa vuota i campi facoltativi non valorizzati.
  */
-public class Docente implements Serializable {
+public class Docente {
     
     /* Espressione regolare per la validazione di nome e cognome (lettere, accenti, spazi, apostrofi). */
     private static final String REGEX_NOME_COGNOME = "^[a-zA-ZÀ-ÿ'\\s]+$";
